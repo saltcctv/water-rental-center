@@ -49,28 +49,28 @@ var PRODUCTS = [
   { name: "더퓨어 나노 S 카운터", tag: "사업장 추천", type: "냉수·온수·정수 / 카운터형",
     img: "https://hdquming.com/web/product/big/202501/fa5d6cdcfcbfd808c621b67a3476fda7.png",
     features: ["가로 23cm 슬림 사이즈", "4단계 나노 필터", "풀 스테인리스 저수조"],
-    prices: [["36개월 약정", 23900], ["60개월 약정", 22900], ["72개월 약정", 20900]], half: true },
+    prices: [["36개월 약정", 23900], ["60개월 약정", 22900], ["72개월 약정", 20900]] },
   { name: "더퓨어 나노 S 스탠드", tag: "사업장 추천", type: "냉수·온수·정수 / 스탠드형",
     img: "https://hdquming.com/web/product/big/202412/2f1cf1498822fd0a92460b6862a8f43f.png",
     features: ["가로 23cm 슬림 사이즈", "4단계 나노 필터", "서서 받기 편한 스탠드 높이"],
-    prices: [["36개월 약정", 24900], ["60개월 약정", 23900], ["72개월 약정", 21900]], half: true },
+    prices: [["36개월 약정", 24900], ["60개월 약정", 23900], ["72개월 약정", 21900]] },
   { name: "딜라이트2 직수형", tag: "가정 추천", type: "냉수·온수·정수 / 직수형",
     img: "https://hdquming.com/web/product/big/202606/dbb756e12360a326d62c1ee244122bef.png",
     features: ["물탱크 없는 직수 방식", "냉온수 살균 기능", "방문 관리형·셀프형 선택"],
     prices: [["60개월 약정", 33900], ["72개월 약정", 31900], ["84개월 약정", 29900]],
-    note: "방문 관리형 기준입니다. 필터를 직접 교체하는 셀프형은 월 3,000원 낮습니다.", half: true },
+    note: "방문 관리형 기준입니다. 필터를 직접 교체하는 셀프형은 월 3,000원 낮습니다.", stickers: ["최대\n5개월\n반값", "최대 5개월\n5.5천원"], half: "렌탈료 최대 5개월 반값" },
   { name: "딜라이트 아이스", tag: "가정 얼음", type: "얼음·냉수·온수·정수 / 직수형",
     img: "https://hdquming.com/web/product/big/202405/38285f7e6e269151958c722d63f5e718.png",
     features: ["얼음까지 한 대로", "냉수·온수·정수", "방문 관리형"],
-    prices: [["36개월 약정", 51900], ["60개월 약정", 46900], ["72개월 약정", 44900]], half: true },
+    prices: [["36개월 약정", 51900], ["60개월 약정", 46900], ["72개월 약정", 44900]], stickers: ["최대\n6개월\n반값"], half: "렌탈료 최대 6개월 반값" },
   { name: "더퓨어 베이직", tag: "알뜰형", type: "냉수·온수·정수",
     img: "https://hdquming.com/web/product/big/202405/b9f927fe59271cccfb808f8f5d840a21.png",
     features: ["꼭 필요한 기능만 갖춘 실속형", "풀 스테인리스 저수조", "카운터형·스탠드형 선택"],
-    prices: [["36개월 약정", 19900], ["60개월 약정", 18900], ["72개월 약정", 16900]], half: true },
+    prices: [["36개월 약정", 19900], ["60개월 약정", 18900], ["72개월 약정", 16900]] },
   { name: "더퓨어 아이스 플로", tag: "대용량 얼음", type: "얼음·냉수·온수·정수",
     img: "https://hdquming.com/web/product/big/202604/0163564ff62edbacc6a755f4750bae1c.png",
     features: ["대용량 얼음정수기", "냉수·온수·정수", "방문 관리형"],
-    prices: [["36개월 약정", 60900], ["60개월 약정", 53900]], half: true }
+    prices: [["36개월 약정", 60900], ["60개월 약정", 53900]] }
 ];
 
 /* 더 저렴한 정수기 — 한 줄로만 */
@@ -155,6 +155,21 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .prices .chk{display:block;margin:2px 0 0;text-align:center}
 .prices b{font-size:25px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
 .prices b small{font-size:17px;font-weight:600}
+.stk{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.stk span{width:74px;height:74px;border-radius:50%;background:#A07E63;color:#fff;font-size:15px;font-weight:800;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.stk span.g{background:#8C8A3E}
+.cardrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);margin:-14px 0 14px;font-size:17px}
+.cardrow span{color:var(--sub);white-space:nowrap}
+.cardrow b{color:#C62828;font-size:18px;text-align:right}
+.benefit{background:#111;color:#fff;border-top:0;padding:30px 20px}
+.benefit h2{color:#fff;text-align:center;margin-bottom:4px}
+.benefit .sub{text-align:center;color:#ddd;font-size:16px;margin-bottom:18px}
+.benefit .it{display:flex;gap:12px;border-bottom:1px solid #444;padding:14px 0}
+.benefit .it i{font-style:normal;color:#aaa;font-size:16px;min-width:24px;padding-top:4px}
+.benefit .it div{flex:1;text-align:right}
+.benefit .it b{font-size:22px;color:#D4E157;font-weight:800}
+.benefit .it small{display:block;color:#bbb;font-size:14px;margin-top:2px}
+.benefit .foot{font-size:14px;color:#aaa;margin-top:12px;line-height:1.5}
 .half{background:var(--gold-l);border-radius:12px;padding:12px 14px;font-size:17px;margin-bottom:16px;line-height:1.5}
 .half b{color:#8A5E00}
 .chk{display:inline-block;background:#FFE9A8;color:#6B4A00;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap}
@@ -287,11 +302,21 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
   </div>
 </section>
 
+<!-- 1-2. 현대렌탈케어 이달 행사 (본사 다이렉트몰 표기와 동일) -->
+<section class="benefit" id="benefit">
+  <h2>현대렌탈케어 11월 행사</h2>
+  <p class="sub">2026.11.01 ~ 11.30</p>
+  <div class="it"><i>01</i><div>렌탈료 <b>최대 18개월 반값 할인</b><small>* 일부 모델</small></div></div>
+  <div class="it"><i>02</i><div>제휴카드 <b>최대 2만 5천원 할인</b><small>* 카드사별 상이</small></div></div>
+  <div class="it"><i>03</i><div>월 2.5천원 <b>추가 결합할인</b><small>* 2대 이상 렌탈 시 월 2.5천원 추가 할인 (특정제품)</small></div></div>
+  <p class="foot">* 모델별 반값 기간: 딜라이트2 직수형 최대 5개월 · 딜라이트 아이스 최대 6개월 · 딜라이트 직수형 최대 13개월 · 딜라이트 에어(공기청정기) 세트형 최대 18개월<br>* 각 제품별 최대 혜택 기준이며, 해당 행사는 현대렌탈케어 사정에 따라 조기 종료될 수 있습니다.</p>
+</section>
+
 <!-- 2. 신뢰 요약 -->
 <div class="trust">
   <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg><b>기본 설치비 무료</b><span>설치 기사 방문 설치</span></div>
   <div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M6 10v.01M18 15v.01"/></svg><b>지원금 현금 지급</b><span>상품권이 아닌 현금</span></div>
-  <div><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>제휴카드 할인</b><span>카드 쓰면 렌탈료 할인</span></div>
+  <div><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>제휴카드 할인</b><span>최대 월 2만 5천원</span></div>
   <div><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M2 8.5a14.5 14.5 0 0 1 20 0"/></svg><b>인터넷·TV 묶음</b><span>한 번에 상담·신청</span></div>
 </div>
 
@@ -388,8 +413,7 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
     <details><summary>관리는 얼마나 자주 오나요?</summary><p>방문 관리형은 기본 4개월마다 관리 직원이 방문해 필터를 교체하고 점검합니다. 필터를 직접 교체하는 셀프형 모델도 있습니다.</p></details>
     <details><summary>지원금은 언제, 어떻게 받나요?</summary><p>설치가 끝난 것을 확인한 뒤 고객님 계좌로 현금 입금해 드립니다. 정확한 지급일은 상담 때 약속드립니다.<span class="chk">확인 필요</span></p></details>
     <details><summary>지원금은 왜 금액을 적어 두지 않나요?</summary><p>모델, 약정 기간, 함께 신청하는 상품에 따라 금액이 다르고 통신사 조건은 매주 바뀝니다. 틀린 금액을 적어 두는 것보다 상담일 기준으로 정확한 금액을 알려 드리는 것이 맞다고 봅니다.</p></details>
-    <details><summary>제휴카드 할인은 어떻게 받나요?</summary><p>현대렌탈케어 제휴카드를 고객님이 카드사에 직접 신청해 발급받고, 렌탈료를 그 카드로 내시면 됩니다. 할인액은 카드사와 전월 사용 금액에 따라 달라집니다. 어느 카드가 유리한지 상담 때 먼저 확인해 드립니다.</p></details>
-    <details><summary>반값 행사는 여기서 신청해도 적용되나요?</summary><p>네. 현대렌탈케어가 진행하는 렌탈료 반값 행사는 저희를 통해 신청하셔도 똑같이 적용됩니다. 반값이 적용되는 개월 수는 모델과 약정에 따라 다릅니다.</p></details>
+    <details><summary>제휴카드 할인은 어떻게 받나요?</summary><p>현대렌탈케어 제휴카드를 고객님이 카드사에 직접 신청해 발급받고, 렌탈료를 그 카드로 내시면 됩니다. 할인액은 카드사와 전월 사용 금액에 따라 달라지며, 최대 월 2만 5천원입니다(카드사별 상이). 어느 카드가 유리한지 상담 때 먼저 확인해 드립니다.</p></details>
     <details><summary>설치 후 고장이 나면 어디로 연락하나요?</summary><p>제품 관리와 수리는 현대렌탈케어 고객센터에서 맡습니다. 연락이 어려우시면 저희에게 전화 주셔도 접수를 도와 드립니다.</p></details>
   </div>
 </section>
@@ -502,14 +526,17 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
       ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.outerHTML=\'<div class=ph>제품 사진 자리</div>\'">'
       : '<div class="ph">제품 사진 자리<br>(현대렌탈케어 제품 사진)</div>';
     return '<article class="card">'
-      + '<div class="photo"><span class="tagx">' + esc(p.tag) + '</span>' + photo + '</div>'
+      + '<div class="photo"><span class="tagx">' + esc(p.tag) + '</span>'
+      + (p.stickers ? '<div class="stk">' + p.stickers.map(function(s, k){ return '<span' + (k ? ' class="g"' : '') + '>' + esc(s) + '</span>'; }).join("") + '</div>' : "")
+      + photo + '</div>'
       + '<div class="body"><h3>' + esc(p.name) + '</h3><p class="type">' + esc(p.type) + '</p>'
       + '<ul>' + p.features.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>'
       + '<div class="prices">' + p.prices.map(function(r){
           return '<div><span>' + esc(r[0]) + '</span><b>월 ' + won(r[1]) + '<small>원</small></b></div>';
         }).join("") + '</div>'
+      + '<div class="cardrow"><span>제휴카드</span><b>월 최대 25,000원 할인<br><small style="color:var(--sub);font-size:14px;font-weight:600">카드사별 상이</small></b></div>'
       + (p.note ? '<p class="small" style="margin:-4px 0 14px">' + esc(p.note) + '</p>' : "")
-      + (p.half ? '<div class="half"><b>렌탈료 반값 행사 적용</b><br>현대렌탈케어 반값 행사가 똑같이 적용됩니다. 적용 개월 수는 상담 시 안내합니다.</div>' : "")
+      + (p.half ? '<div class="half"><b>' + esc(p.half) + ' (현대렌탈케어 11월 행사)</b><br>관리유형·약정에 따라 달라질 수 있어 상담 때 정확히 안내해 드립니다.</div>' : "")
       + '<a class="btn btn-main js-apply" data-pos="카드:' + esc(p.name) + '" href="#apply">지원금 확인</a>'
       + '</div></article>';
   }).join("");
