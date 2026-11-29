@@ -262,7 +262,7 @@ var DETAIL = {
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:210px;word-break:keep-all;overflow-wrap:anywhere}
+body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:92px;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:720px;margin:0 auto;background:var(--white);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
 section{padding:44px 20px;border-top:10px solid var(--bg);scroll-margin-top:96px}
 h1{font-size:32px;line-height:1.32;font-weight:800;letter-spacing:-.5px}
@@ -477,16 +477,32 @@ body.detail-mode #detail{display:block}
 .care div{border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;font-size:18px;font-weight:700;line-height:1.35}
 .care div span{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:4px}
 
-/* 하단 고정 안내문 */
-.dock > .dockmsg{display:block;max-width:696px;margin:0 auto 8px}
-.dockmsg .dt{text-align:center;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px}
-.dockmsg .dbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.dockmsg .dbox a{display:block;text-align:center;text-decoration:none;border:2px solid var(--green);border-radius:12px;background:var(--green-l);padding:5px 4px;line-height:1.2}
-.dockmsg .dbox a + a{border-color:#E39400;background:#FFF6DF}
-.dockmsg .dbox small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
-.dockmsg .dbox b{display:block;font-size:22px;font-weight:900;color:var(--green-d);letter-spacing:-.6px;margin:1px 0}
-.dockmsg .dbox a + a b{color:#B06F00}
-@media(max-width:360px){.dockmsg .dbox b{font-size:19px}}
+/* 첫 화면 선물상자 */
+.htitle{font-size:34px;line-height:1.3;text-align:center;margin:4px 0 26px}
+.htitle span{color:var(--green-d)}
+.hero{text-align:left}
+.hero .eyebrow{display:table;margin:0 auto 14px}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.gift{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;padding-top:30px;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.gift:active{transform:scale(.97)}
+.gift .bow{position:absolute;top:0;left:50%;width:84px;height:42px;transform:translateX(-50%);z-index:3;fill:#D32F2F;stroke:#D32F2F;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.gift .lid{position:relative;height:30px;margin:0 -5px;border-radius:8px;z-index:2;
+  background:linear-gradient(90deg,transparent 42%,#E53935 42%,#E53935 58%,transparent 58%),linear-gradient(180deg,#26A69A,#00796B);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 6px rgba(0,0,0,.25)}
+.gift .gbody{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:200px;padding:14px 6px 16px;border-radius:0 0 12px 12px;
+  background:linear-gradient(90deg,transparent 42%,rgba(229,57,53,.92) 42%,rgba(229,57,53,.92) 58%,transparent 58%),linear-gradient(180deg,#00897B,#00695C);
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 8px 14px rgba(0,77,67,.3)}
+.gift.g2 .lid{background:linear-gradient(90deg,transparent 42%,#E53935 42%,#E53935 58%,transparent 58%),linear-gradient(180deg,#F6C24A,#E39400)}
+.gift.g2 .gbody{background:linear-gradient(90deg,transparent 42%,rgba(229,57,53,.92) 42%,rgba(229,57,53,.92) 58%,transparent 58%),linear-gradient(180deg,#E8A317,#C27A00);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 8px 14px rgba(138,88,0,.3)}
+.gift .gbody > span{position:relative;background:rgba(0,0,0,.22);border-radius:8px;padding:2px 9px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.gift .gbody > span + span{margin-top:6px}
+.gift .gno{font-size:14px;font-weight:800;letter-spacing:1px}
+.gift .gs{font-size:14px;font-weight:700;line-height:1.35}
+.gift .gamt{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-1px;padding:4px 8px !important}
+.gift .gamt small{display:block;font-size:16px;font-weight:800;letter-spacing:0}
+.gift .gl{font-size:19px;font-weight:800}
+@media(min-width:721px){.htitle{font-size:44px}.gift .gamt{font-size:40px}.gift .gs{font-size:17px}}
+@media(max-width:360px){.gift .gamt{font-size:26px}.gift .gs{font-size:13px}}
 
 /* 바로가기 버튼 — 입체(3D) 버튼 */
 .qnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 20px 30px}
@@ -558,12 +574,20 @@ body.detail-mode #detail{display:block}
 <!-- 1. 첫 화면 -->
 <section class="hero">
   <span class="eyebrow">현대큐밍 정수기 렌탈 상담</span>
-  <h1>
-    <span class="combo"><span>정수기</span><i>+</i><span>인터넷</span><i>+</i><span>TV</span><i>+</i><span>CCTV</span></span>
-    <span style="display:block;margin-top:12px">묶음 신청 시</span>
-    <span class="amount"><span data-c="MAX_TEXT"></span> <em>현금 지원</em></span>
-  </h1>
-  <p class="note">조합·약정에 따라 달라집니다. <a href="#bundle">조건표 보기</a></p>
+  <h1 class="htitle"><span>2가지 혜택</span>을<br>모두 드립니다</h1>
+  <div class="gifts">
+    <a class="gift" href="#bundle"><svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 46C44 20 14 8 10 26c-3 14 24 20 50 20z"/><path d="M60 46C76 20 106 8 110 26c3 14-24 20-50 20z"/><path d="M60 46l-16 14M60 46l16 14" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="60" cy="44" r="9"/></svg><div class="lid"></div><div class="gbody">
+      <span class="gno">혜택 1</span>
+      <span class="gs">정수기+인터넷<br>+TV+CCTV<br>묶음 신청 시</span>
+      <span class="gamt" id="g-amt"></span>
+      <span class="gl">현금 지원</span></div></a>
+    <a class="gift g2" href="#cards-dc"><svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 46C44 20 14 8 10 26c-3 14 24 20 50 20z"/><path d="M60 46C76 20 106 8 110 26c3 14-24 20-50 20z"/><path d="M60 46l-16 14M60 46l16 14" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="60" cy="44" r="9"/></svg><div class="lid"></div><div class="gbody">
+      <span class="gno">혜택 2</span>
+      <span class="gs">현대렌탈케어<br>제휴카드로<br>렌탈료를 내시면</span>
+      <span class="gamt"><small>월 최대</small>2.5만원</span>
+      <span class="gl">렌탈료 할인</span></div></a>
+  </div>
+  <p class="note">지원금은 조합·약정에 따라, 카드 할인은 카드사별로 달라집니다. <a href="#bundle">조건표 보기</a></p>
   <div class="btns">
     <a class="btn btn-main js-apply" data-pos="첫화면" href="#apply">내 지원금 확인</a>
     <a class="btn btn-line js-call" data-pos="첫화면" href="#">전화 상담 <span data-c="PHONE"></span></a>
@@ -837,10 +861,7 @@ body.detail-mode #detail{display:block}
 </div>
 
 <!-- 항상 떠 있는 버튼 -->
-<div class="dock"><div class="dockmsg"><p class="dt">2가지 혜택을 모두 드립니다</p><div class="dbox">
-  <a href="#bundle"><small>묶음 신청 시</small><b><span data-c="MAX_TEXT"></span></b><small>현금 지원</small></a>
-  <a href="#cards-dc"><small>제휴카드 할인</small><b>월 최대 2.5만원</b><small>카드사별 상이</small></a>
-</div></div><div>
+<div class="dock"><div>
   <a class="btn btn-line js-call" data-pos="하단고정" href="#">전화</a>
   <a class="btn btn-main js-apply" data-pos="하단고정" href="#apply">지원금 확인</a>
 </div></div>
@@ -872,6 +893,8 @@ body.detail-mode #detail{display:block}
   if(!C.REVIEW_MARKS) document.body.className += " noreview";
   $$("[data-c]").forEach(function(el){ el.textContent = C[el.getAttribute("data-c")] || ""; });
   document.title = C.SITE_NAME + " | " + C.SITE_TAG;
+  (function(){ var m = (C.MAX_TEXT || "").match(/^(최대)\s*(.+)$/); var g = $("#g-amt");
+    if(g){ if(m) g.innerHTML = "<small>" + esc(m[1]) + "</small>" + esc(m[2]); else g.textContent = C.MAX_TEXT; } })();
   $$(".js-call").forEach(function(a){ a.setAttribute("href", "tel:" + C.PHONE.replace(/[^0-9]/g, "")); });
   var none = "확인 후 기재";
   $("#b-name").textContent = C.BIZ.NAME; $("#b-name2").textContent = C.BIZ.NAME; $("#b-name3").textContent = C.BIZ.NAME;
