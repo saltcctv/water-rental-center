@@ -262,7 +262,7 @@ var DETAIL = {
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:92px;word-break:keep-all;overflow-wrap:anywhere}
+body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:168px;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:720px;margin:0 auto;background:var(--white);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
 section{padding:44px 20px;border-top:10px solid var(--bg);scroll-margin-top:96px}
 h1{font-size:32px;line-height:1.32;font-weight:800;letter-spacing:-.5px}
@@ -476,6 +476,12 @@ body.detail-mode #detail{display:block}
 .care{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
 .care div{border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;font-size:18px;font-weight:700;line-height:1.35}
 .care div span{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:4px}
+
+/* 하단 고정 안내문 */
+.dockmsg{max-width:696px;margin:0 auto 8px;text-align:center;line-height:1.2}
+.dockmsg b{display:block;font-size:26px;font-weight:900;color:var(--green-d);letter-spacing:-.6px}
+.dockmsg small{display:block;font-size:15px;font-weight:700;color:var(--sub);margin-top:3px}
+@media(max-width:360px){.dockmsg b{font-size:23px}.dockmsg small{font-size:14px}}
 
 /* 바로가기 버튼 — 입체(3D) 버튼 */
 .qnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 20px 30px}
@@ -826,7 +832,7 @@ body.detail-mode #detail{display:block}
 </div>
 
 <!-- 항상 떠 있는 버튼 -->
-<div class="dock"><div>
+<div class="dock"><p class="dockmsg"><b><span data-c="MAX_TEXT"></span> 현금 지원</b><small>정수기 + 인터넷 + TV + CCTV 묶음 신청 시</small></p><div>
   <a class="btn btn-line js-call" data-pos="하단고정" href="#">전화</a>
   <a class="btn btn-main js-apply" data-pos="하단고정" href="#apply">지원금 확인</a>
 </div></div>
