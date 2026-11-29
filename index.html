@@ -515,6 +515,31 @@ body.detail-mode #detail{display:block}
 .dockmsg .dbox a + a b{color:#B06F00}
 @media(max-width:360px){.dockmsg .dbox b{font-size:19px}}
 
+/* 오른쪽 바로가기 */
+.grp,#cards{scroll-margin-top:110px}
+.sidetab{position:fixed;right:0;top:42%;z-index:40;display:flex;flex-direction:column;align-items:center;gap:6px;width:34px;padding:12px 0 14px;border:0;border-radius:12px 0 0 12px;
+  background:linear-gradient(90deg,#1FA592,#00695C);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+  box-shadow:-3px 3px 10px rgba(0,0,0,.25),inset 1px 1px 0 rgba(255,255,255,.35);-webkit-tap-highlight-color:transparent}
+.sidetab span{writing-mode:vertical-rl;letter-spacing:3px}
+.sidetab svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.sidetab:active{width:30px}
+.sideback{display:none;position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.35)}
+.sidemenu{position:fixed;right:0;top:50%;z-index:45;width:250px;max-width:78vw;max-height:78vh;overflow-y:auto;background:#fff;border-radius:16px 0 0 16px;
+  box-shadow:-6px 6px 24px rgba(0,0,0,.3);transform:translate(110%,-50%);transition:transform .2s ease;padding:0 0 10px}
+body.side-open .sidemenu{transform:translate(0,-50%)}
+body.side-open .sideback{display:block}
+body.side-open .sidetab{display:none}
+.sm-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--green);color:#fff;font-size:18px}
+.sm-head button{border:0;background:none;color:#fff;font-size:22px;width:40px;height:40px;cursor:pointer}
+.sidemenu a{display:block;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.sidemenu .sm-main{font-size:19px;font-weight:800;padding:13px 16px}
+.sidemenu .sm-sub{font-size:17px;font-weight:600;color:var(--sub);padding:10px 16px 10px 32px;background:var(--bg)}
+.sidemenu .sm-sub:before{content:"· "}
+.sidemenu .sm-top{font-size:16px;font-weight:700;color:var(--green-d);padding:11px 16px}
+.sidemenu .sm-hot{color:#B06F00}
+.sidemenu .sm-apply{margin:10px 12px 0;border:0;border-radius:12px;background:var(--green);color:#fff;text-align:center}
+.sidemenu a:active{background:var(--green-l)}
+
 /* 바로가기 버튼 — 입체(3D) 버튼 */
 .qnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 20px 30px}
 .qnav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:118px;padding:14px 8px 12px;border-radius:18px;
@@ -562,7 +587,7 @@ body.detail-mode #detail{display:block}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
 
 <div class="reviewbox" id="reviewbox">검수용 샘플입니다. 노란 <span class="chk" style="margin:0">확인 필요</span> 표시는 정식으로 올릴 때 사라집니다.</div>
 
@@ -871,6 +896,29 @@ body.detail-mode #detail{display:block}
 </footer>
 </div>
 
+<!-- 오른쪽 바로가기 (항상 따라다님) -->
+<button type="button" class="sidetab" id="sidetab" aria-expanded="false" aria-controls="sidemenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>바로가기</span></button>
+<div class="sideback" id="sideback"></div>
+<nav class="sidemenu" id="sidemenu" aria-label="바로가기 메뉴">
+  <div class="sm-head"><b>바로가기</b><button type="button" id="sideclose" aria-label="닫기">✕</button></div>
+  <a href="#top" class="sm-top">▲ 맨 위로</a>
+  <a href="#water" class="sm-main">정수기</a>
+  <a href="#cards" class="sm-sub">추천 모델</a>
+  <a href="#wg0" class="sm-sub">직수형 정수기</a>
+  <a href="#wg1" class="sm-sub">일반형 정수기</a>
+  <a href="#wg2" class="sm-sub">대용량 정수기</a>
+  <a href="#others" class="sm-main">공기청정기·환기·비데</a>
+  <a href="#ag0" class="sm-sub">딜라이트 에어</a>
+  <a href="#ag1" class="sm-sub">더케어</a>
+  <a href="#ag2" class="sm-sub">환기시스템</a>
+  <a href="#ag3" class="sm-sub">비데</a>
+  <a href="#etc" class="sm-main">그 밖의 렌탈 제품</a>
+  <a href="#events" class="sm-main sm-hot">이벤트 혜택</a>
+  <a href="#bundle" class="sm-main sm-hot">지원금 안내</a>
+  <a href="#faq" class="sm-main">자주 묻는 질문</a>
+  <a href="#apply" class="sm-main sm-apply">상담 신청하기</a>
+</nav>
+
 <!-- 항상 떠 있는 버튼 -->
 <div class="dock"><div class="dockmsg"><p class="dt">2가지 혜택을 모두 드립니다</p><div class="dbox">
   <a href="#bundle"><small>묶음 신청 시</small><b><span data-c="MAX_TEXT"></span></b><small>현금 지원</small></a>
@@ -966,9 +1014,9 @@ body.detail-mode #detail{display:block}
       + '<div class="mid"><div class="k">' + esc(o.kind) + '</div><div class="n">' + esc(o.name) + '</div><div class="l">' + esc(o.line) + '</div>'
       + '<div class="pp">' + smallPrice(o) + '</div><span class="go">자세히 보기 ›</span></div></a>';
   }).join(""); }
-  function groups(list){ return list.map(function(g){ return '<h3 class="grp">' + esc(g.group) + '</h3>' + rows(g.items); }).join(""); }
-  $("#water-more").innerHTML = groups(WATER_MORE);
-  $("#others-list").innerHTML = groups(AIRS);
+  function groups(list, pre){ return list.map(function(g, i){ return '<h3 class="grp" id="' + pre + i + '">' + esc(g.group) + '</h3>' + rows(g.items); }).join(""); }
+  $("#water-more").innerHTML = groups(WATER_MORE, "wg");
+  $("#others-list").innerHTML = groups(AIRS, "ag");
   $("#etc-list").innerHTML = ETC.map(function(c){
     return '<a class="js-apply" data-pos="기타:' + esc(c.name) + '" href="#apply">'
       + '<div class="im"><img src="' + esc(c.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></div>'
@@ -1111,6 +1159,13 @@ body.detail-mode #detail{display:block}
   }, true);
   window.addEventListener("hashchange", route);
 
+
+  /* ---------- 오른쪽 바로가기 메뉴 ---------- */
+  function sideOpen(on){ document.body.classList.toggle("side-open", on); $("#sidetab").setAttribute("aria-expanded", on ? "true" : "false"); }
+  $("#sidetab").addEventListener("click", function(){ sideOpen(true); });
+  $("#sideclose").addEventListener("click", function(){ sideOpen(false); });
+  $("#sideback").addEventListener("click", function(){ sideOpen(false); });
+  $$("#sidemenu a").forEach(function(a){ a.addEventListener("click", function(){ sideOpen(false); }); });
   /* ---------- 시트로 보내기 ---------- */
   function send(payload){
     if(!C.FORM_ENDPOINT) return Promise.resolve("sample");
