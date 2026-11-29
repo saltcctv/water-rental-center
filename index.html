@@ -46,28 +46,28 @@ var CONFIG = {
 
 /* 정수기 모델 — 렌탈료는 부가세 포함, 2026년 11월 정책 기준. 달이 바뀌면 여기 숫자만 고칩니다 */
 var PRODUCTS = [
-  { name: "더퓨어 나노 S 카운터", tag: "사업장 추천", type: "냉수·온수·정수 / 카운터형",
+  { id: "nano-s-counter", name: "더퓨어 나노 S 카운터", tag: "사업장 추천", type: "냉수·온수·정수 / 카운터형",
     img: "https://hdquming.com/web/product/big/202501/fa5d6cdcfcbfd808c621b67a3476fda7.png",
     features: ["가로 23cm 슬림 사이즈", "4단계 나노 필터", "풀 스테인리스 저수조"],
     prices: [["36개월 약정", 23900], ["60개월 약정", 22900], ["72개월 약정", 20900]] },
-  { name: "더퓨어 나노 S 스탠드", tag: "사업장 추천", type: "냉수·온수·정수 / 스탠드형",
+  { id: "nano-s-stand", name: "더퓨어 나노 S 스탠드", tag: "사업장 추천", type: "냉수·온수·정수 / 스탠드형",
     img: "https://hdquming.com/web/product/big/202412/2f1cf1498822fd0a92460b6862a8f43f.png",
     features: ["가로 23cm 슬림 사이즈", "4단계 나노 필터", "서서 받기 편한 스탠드 높이"],
     prices: [["36개월 약정", 24900], ["60개월 약정", 23900], ["72개월 약정", 21900]] },
-  { name: "딜라이트2 직수형", tag: "가정 추천", type: "냉수·온수·정수 / 직수형",
+  { id: "delight2", name: "딜라이트2 직수형", tag: "가정 추천", type: "냉수·온수·정수 / 직수형",
     img: "https://hdquming.com/web/product/big/202606/dbb756e12360a326d62c1ee244122bef.png",
     features: ["물탱크 없는 직수 방식", "냉온수 살균 기능", "방문 관리형·셀프형 선택"],
     prices: [["60개월 약정", 33900], ["72개월 약정", 31900], ["84개월 약정", 29900]],
     note: "방문 관리형 기준입니다. 필터를 직접 교체하는 셀프형은 월 3,000원 낮습니다.", stickers: ["최대\n5개월\n반값", "최대 5개월\n5.5천원"], half: "렌탈료 최대 5개월 반값" },
-  { name: "딜라이트 아이스", tag: "가정 얼음", type: "얼음·냉수·온수·정수 / 직수형",
+  { id: "delight-ice", name: "딜라이트 아이스", tag: "가정 얼음", type: "얼음·냉수·온수·정수 / 직수형",
     img: "https://hdquming.com/web/product/big/202405/38285f7e6e269151958c722d63f5e718.png",
     features: ["얼음까지 한 대로", "냉수·온수·정수", "방문 관리형"],
     prices: [["36개월 약정", 51900], ["60개월 약정", 46900], ["72개월 약정", 44900]], stickers: ["최대\n6개월\n반값"], half: "렌탈료 최대 6개월 반값" },
-  { name: "더퓨어 베이직", tag: "알뜰형", type: "냉수·온수·정수",
+  { id: "pure-basic", name: "더퓨어 베이직", tag: "알뜰형", type: "냉수·온수·정수",
     img: "https://hdquming.com/web/product/big/202405/b9f927fe59271cccfb808f8f5d840a21.png",
     features: ["꼭 필요한 기능만 갖춘 실속형", "풀 스테인리스 저수조", "카운터형·스탠드형 선택"],
     prices: [["36개월 약정", 19900], ["60개월 약정", 18900], ["72개월 약정", 16900]] },
-  { name: "더퓨어 아이스 플로", tag: "대용량 얼음", type: "얼음·냉수·온수·정수",
+  { id: "ice-flow", name: "더퓨어 아이스 플로", tag: "대용량 얼음", type: "얼음·냉수·온수·정수",
     img: "https://hdquming.com/web/product/big/202604/0163564ff62edbacc6a755f4750bae1c.png",
     features: ["대용량 얼음정수기", "냉수·온수·정수", "방문 관리형"],
     prices: [["36개월 약정", 60900], ["60개월 약정", 53900]] }
@@ -75,18 +75,70 @@ var PRODUCTS = [
 
 /* 더 저렴한 정수기 — 한 줄로만 */
 var BUDGET = [
-  { kind: "정수기", name: "더슬림 미니", price: 16900, term: "60개월 약정", line: "작은 자리에 놓는 소형 모델 · 자가관리형은 월 12,900원" }
+  { kind: "정수기", id: "slim-mini", img: "https://hdquming.com/web/product/big/202405/885ad113b76bed4c2a270bbff6b5c7c2.png", name: "더슬림 미니", price: 16900, term: "60개월 약정", line: "작은 자리에 놓는 소형 모델 · 자가관리형은 월 12,900원" }
 ];
 
 /* 비데·공기청정기 — 요점만 */
 var OTHERS = [
-  { kind: "비데", name: "더클린 라이트", price: 16900, term: "60개월 · 방문 관리형", line: "기본형 비데" },
-  { kind: "비데", name: "더클린 살균케어", price: 21900, term: "72개월 · 방문 관리형", line: "살균 기능 비데" },
-  { kind: "공기청정기", name: "딜라이트 에어 14평형", price: 19900, term: "84개월 · 방문 관리형", line: "방·작은 사무실용" },
-  { kind: "공기청정기", name: "딜라이트 에어 23평형", price: 25900, term: "84개월 · 방문 관리형", line: "거실·매장용" },
-  { kind: "공기청정기 세트", name: "딜라이트 에어 세트형 (14평+14평)", price: 35900, term: "84개월 · 방문 관리형", line: "2대 세트 · 11월 행사 렌탈료 최대 18개월 반값" },
-  { kind: "공기청정기 세트", name: "딜라이트 에어 세트형 (14평+23평)", price: 41900, term: "84개월 · 방문 관리형", line: "2대 세트 · 11월 행사 렌탈료 최대 18개월 반값" }
+  { kind: "비데", id: "clean-lite", img: "https://hdquming.com/web/product/big/202209/e7bd214e85b2359fa220bb1c50eb0a4b.png", name: "더클린 라이트", price: 16900, term: "60개월 · 방문 관리형", line: "기본형 비데" },
+  { kind: "비데", id: "clean-care", img: "https://hdquming.com/web/product/big/202504/44f3520d57cbe1047bd4e291b44f0b16.png", name: "더클린 살균케어", price: 21900, term: "72개월 · 방문 관리형", line: "살균 기능 비데" },
+  { kind: "공기청정기", id: "air-14", img: "https://hdquming.com/web/product/big/202607/e079094b8e91dc9fa514c97c0e9d0b85.png", name: "딜라이트 에어 14평형", price: 19900, term: "84개월 · 방문 관리형", line: "방·작은 사무실용" },
+  { kind: "공기청정기", id: "air-23", img: "https://hdquming.com/web/product/big/202607/fefadc4768dd0001abe66a61a227f9a9.png", name: "딜라이트 에어 23평형", price: 25900, term: "84개월 · 방문 관리형", line: "거실·매장용" },
+  { kind: "공기청정기 세트", id: "air-set-1414", img: "https://hdquming.com/web/product/big/202607/fb6d2bb2ec0c335b89803af9396f1789.png", name: "딜라이트 에어 세트형 (14평+14평)", price: 35900, term: "84개월 · 방문 관리형", line: "2대 세트 · 11월 행사 렌탈료 최대 18개월 반값" },
+  { kind: "공기청정기 세트", id: "air-set-1423", img: "https://hdquming.com/web/product/big/202607/fc3ddcac3ca1dab919e8372893eee6e5.png", name: "딜라이트 에어 세트형 (14평+23평)", price: 41900, term: "84개월 · 방문 관리형", line: "2대 세트 · 11월 행사 렌탈료 최대 18개월 반값" }
 ];
+
+/* =====================================================================
+   제품 상세페이지 — 사진을 누르면 우리 사이트 안에서 열립니다 (본사 사이트로 나가지 않음)
+   no = 현대큐밍 다이렉트몰 상품번호 (hdquming.com/product/rental.html?product_no=번호) — 이미지가 바뀌면 여기서 확인
+   D("…") = 본사 상세 이미지 (hdquming.com/web/upload/NNEditor/ 뒤 주소)
+   spec = 제품사양 표 [항목, 내용]. 비어 있으면 표가 안 보입니다
+   ===================================================================== */
+function D(path){ return "https://hdquming.com/web/upload/NNEditor/" + path; }
+var AIR = "20260716/0715_EB949CEB9DBCEC9DB4ED8AB8-EC9790EC96B4_";
+var DETAIL = {
+  "nano-s-counter": { no: 651, imgs: [D("20241231/EB8D94ED93A8EC96B420EB8298EB85B8S_ECB9B4EC9AB4ED84B0.jpg")] },
+  "nano-s-stand":   { no: 652, imgs: [D("20241231/EB8D94ED93A8EC96B420EB8298EB85B8S_EC8AA4ED83A0EB939C.jpg")] },
+  "delight2": { no: 1161, imgs: [
+      D("20260716/split_0_020281729.png"), D("20260716/split_1_020281729.png"), D("20260716/split_2_020281029.png"), D("20260716/split_3_02028529.png"),
+      D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_02.png"), D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_03.png"), D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_04.webp"),
+      D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_05.png"), D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_06.webp"), D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_07.png"),
+      D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_08.webp"), D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_09.png"), D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_10.webp"),
+      D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_11.png"), D("20260716/0715_EB949CEB9DBCEC9DB4ED8AB82_12.webp"), D("20261112/1112_EB949CEB9DBCEC9DB4ED8AB82_13.png")] },
+  "delight-ice": { no: 602, imgs: [
+      D("20250418/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_01_01.jpg"), D("20250623/EB949CEB9DBCEC9DB4ED8AB8_IF-EAB5ADECA09CEB8BA4ECA780EC9DB8EC96B4EC9B8CEB939C.jpg"),
+      D("20260422/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_01_02.jpg"), D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_02.jpg"),
+      D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_03.gif"), D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_04.gif"),
+      D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_05.jpg"), D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_06.gif"),
+      D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_07.gif"), D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_08.jpg"),
+      D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_09.gif"), D("20240725/EB949CEB9DBCEC9DB4ED8AB8-EC9584EC9DB4EC8AA4_10.jpg")],
+    spec: [["제품 타입","얼음 정수기"],["제품 크기","270(W) x 543.3(D) x 505(H)mm"],["제품 중량","약 19kg"],["에너지효율","에너지 최저소비효율기준 만족"],
+      ["소비전력","온수 2,400W / 냉수 0.7A / 제빙 1.0A / 탈빙 1.1A"],["얼음 저장량","0.6kg"],["하루 얼음 생산량","4.6kg"],["제빙 방식","6구 핑거 제빙 / Hot Gas 탈빙"],
+      ["살균 기능","UV 3종 살균 (파우셋·얼음토출구·얼음 저장고)"],["유효정수량","1,500L"],["온수 온도","45℃ / 70℃ / 80℃"],
+      ["추출 용량","80mL / 120mL / 230mL / 550mL / 1L / 연속출수(2L)"],["설치 수압","147~382kPa (1.5~4kgf/㎠)"]] },
+  "pure-basic": { no: 190, imgs: [D("20250808/EB8D94ED93A8EC96B4EBB2A0EC9DB4ECA781.jpg")],
+    spec: [["제품 크기","230W x 520D x 1200Hmm (스탠드형)"],["정격전력","AC 220V / 60Hz"],["사용 장소","가정용, 사무실용 (특수지역·지하수 적용 불가)"],["유효정수량","1,500L"],
+      ["필터 구성","세디먼트 필터 / 프리코랄 카본블록 필터 / UF멤브레인 필터 / 포스트실버 카본블록 필터"],["특징","풀스테인리스 저수조 / 슬림 & 심플 디자인 / 코랄·실버파우더 함유 필터"]] },
+  "ice-flow": { no: 1129, imgs: [D("20261030/EB8D94ED93A8EC96B4-EC9584EC9DB4EC8AA4-ED948CEBA19C28129.jpg")] },
+  "slim-mini": { no: 186, imgs: [D("20240717/P-M15CB0I_EB8D94EC8AACEBA6BC-EBAFB8EB8B88_PC.jpg")],
+    spec: [["제품 크기","115W x 436D x 341Hmm"],["정격전력","AC 220V / 60Hz"],["사용 장소","가정용"],["유효정수량","약 1,360L"],
+      ["필터 구성","프리 카본블록 필터 / 도레이 올바이오 컷 필터 / 포스트실버 카본블록 필터"],["특징","무전원, 슬림 디자인 / 3필터 4스텝 직수방식"]] },
+  "clean-lite": { no: 177, imgs: [D("20250701/EB8D94ED81B4EBA6B0EB9DBCEC9DB4ED8AB8_PC_EBB380EAB2BDECA084.jpg")],
+    spec: [["제품 크기","476W x 535D x 135Hmm"],["정격전압","AC 220V / 60Hz"],["온수 방식","시즈히터 저탕식"],
+      ["부가 기능","공기방울세정, 스테인리스 노즐, 노즐 자동세척, 어린이 기능, 마사지 기능, 원터치 필터, 2단계 절전모드, 착좌센서"]] },
+  "clean-care": { no: 327, imgs: [
+      D("20251224/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_01.jpg"), D("20250410/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_02.gif"),
+      D("20250410/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_03.jpg"), D("20250410/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_04.gif"),
+      D("20250410/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_05.gif"), D("20250410/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_06.gif"),
+      D("20251224/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_07.jpg"), D("20250410/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_08.gif"),
+      D("20260105/0410_EB8D94ED81B4EBA6B0-EC82B4EAB7A0ECBC80EC96B4_09.jpg")],
+    spec: [["제품 크기","462W x 535D x 142Hmm"],["정격전압","AC 220V / 60Hz"],["온수 방식","저탕식"],
+      ["부가 기능","도기 살균, IPX5 방수 등급, 스테인리스 노즐, 원터치 필터·원터치 착탈, 전해수로 노즐 살균"]] },
+  "air-14": { no: 1159, imgs: [D(AIR+"472B77_01.jpg"), D(AIR+"47_01.jpg"), D(AIR+"47_02.jpg"), D(AIR+"47_03.jpg"), D(AIR+"47_04.webp"), D(AIR+"47_05.jpg"), D(AIR+"47_06.webp"), D(AIR+"47_07.jpg")] },
+  "air-23": { no: 1167, imgs: [D(AIR+"472B77_01.jpg"), D(AIR+"77_01.jpg"), D(AIR+"77_02.jpg"), D(AIR+"77_03.jpg"), D(AIR+"77_04.webp"), D(AIR+"77_05.jpg"), D(AIR+"77_06.webp"), D(AIR+"77_07.jpg")] },
+  "air-set-1414": { no: 1170, imgs: [D(AIR+"472B77_01.jpg"), D(AIR+"472B47_01.jpg"), D(AIR+"472B47_02.jpg"), D(AIR+"472B47_03.jpg"), D(AIR+"472B47_04.webp"), D(AIR+"472B47_05.jpg"), D(AIR+"472B47_06.webp"), D(AIR+"472B47_07.jpg")] },
+  "air-set-1423": { no: 1171, imgs: [D(AIR+"472B77_01.jpg"), D(AIR+"472B77_02.jpg"), D(AIR+"472B77_03.jpg"), D(AIR+"472B77_04.webp"), D(AIR+"472B77_05.jpg"), D(AIR+"472B77_06.webp"), D(AIR+"472B77_07.jpg")] }
+};
 </script>
 
 <style>
@@ -247,6 +299,32 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
 .dock div{max-width:696px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
 .dock .btn{min-height:62px;font-size:21px}
 
+
+/* 제품 상세페이지 */
+.card .photo a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.card h3 a{color:inherit;text-decoration:none}
+.more{margin-bottom:10px}
+a.row{text-decoration:none;color:inherit}
+.row .th{flex:none;width:64px;height:64px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.row .th img{max-width:58px;max-height:58px;object-fit:contain}
+.row .mid{flex:1;min-width:0}
+.row .go{display:inline-block;margin-top:4px;font-size:15px;font-weight:700;color:var(--green-d)}
+body.detail-mode .wrap > section:not(#detail), body.detail-mode .wrap > .trust, body.detail-mode .wrap > .reviewbox{display:none}
+#detail{display:none;border-top:0;padding-top:18px}
+body.detail-mode #detail{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 10px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:16px}
+.dphoto{background:var(--bg);border-radius:18px;height:300px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:18px}
+.dphoto img{max-height:270px;max-width:80%;object-fit:contain}
+.dkind{font-size:16px;font-weight:700;color:var(--green-d)}
+.dtitle{font-size:28px;line-height:1.3;font-weight:800;margin:2px 0 4px}
+.dbtns{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin:18px 0 6px}
+.dsub{font-size:22px;font-weight:800;margin:34px 0 10px;padding-top:24px;border-top:10px solid var(--bg);margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+.dimgs{margin:0 -20px}
+.dimgs img{display:block;width:100%;height:auto;margin:0;background:var(--bg);min-height:120px}
+.dimgs img.ok{min-height:0;background:none}
+.dnote{font-size:15px;color:var(--sub);margin-top:14px}
+@media(min-width:721px){.dsub,.dimgs{margin-left:-36px;margin-right:-36px}.dsub{padding-left:36px;padding-right:36px}}
+
 /* 개인정보처리방침 창 */
 .modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:20px;overflow:auto}
 .modal .in{max-width:640px;margin:20px auto;background:#fff;border-radius:16px;padding:24px 20px}
@@ -288,6 +366,10 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
     <span data-c="PHONE"></span>
   </a>
 </header>
+
+
+<!-- 제품 상세페이지 (제품 사진·이름을 누르면 이 자리에 열림) -->
+<section id="detail"></section>
 
 <!-- 1. 첫 화면 -->
 <section class="hero">
@@ -527,11 +609,12 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
     var photo = p.img
       ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.outerHTML=\'<div class=ph>제품 사진 자리</div>\'">'
       : '<div class="ph">제품 사진 자리<br>(현대렌탈케어 제품 사진)</div>';
+    var href = '#p=' + p.id;
     return '<article class="card">'
       + '<div class="photo"><span class="tagx">' + esc(p.tag) + '</span>'
       + (p.stickers ? '<div class="stk">' + p.stickers.map(function(s, k){ return '<span' + (k ? ' class="g"' : '') + '>' + esc(s) + '</span>'; }).join("") + '</div>' : "")
-      + photo + '</div>'
-      + '<div class="body"><h3>' + esc(p.name) + '</h3><p class="type">' + esc(p.type) + '</p>'
+      + '<a href="' + href + '" aria-label="' + esc(p.name) + ' 자세히 보기">' + photo + '</a></div>'
+      + '<div class="body"><h3><a href="' + href + '">' + esc(p.name) + '</a></h3><p class="type">' + esc(p.type) + '</p>'
       + '<ul>' + p.features.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>'
       + '<div class="prices">' + p.prices.map(function(r){
           return '<div><span>' + esc(r[0]) + '</span><b>월 ' + won(r[1]) + '<small>원</small></b></div>';
@@ -539,13 +622,16 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
       + '<div class="cardrow"><span>제휴카드</span><b>월 최대 25,000원 할인<br><small style="color:var(--sub);font-size:14px;font-weight:600">카드사별 상이</small></b></div>'
       + (p.note ? '<p class="small" style="margin:-4px 0 14px">' + esc(p.note) + '</p>' : "")
       + (p.half ? '<div class="half"><b>' + esc(p.half) + ' (현대렌탈케어 11월 행사)</b><br>관리유형·약정에 따라 달라질 수 있어 상담 때 정확히 안내해 드립니다.</div>' : "")
+      + '<a class="btn btn-line more" href="' + href + '">자세히 보기 ›</a>'
       + '<a class="btn btn-main js-apply" data-pos="카드:' + esc(p.name) + '" href="#apply">지원금 확인</a>'
       + '</div></article>';
   }).join("");
 
   function rows(list){ return list.map(function(o){
-    return '<div class="row"><div><div class="k">' + esc(o.kind) + '</div><div class="n">' + esc(o.name) + '</div><div class="l">' + esc(o.line) + '</div></div>'
-      + '<div class="p"><b>월 ' + won(o.price) + '원</b><span>' + esc(o.term) + '</span></div></div>';
+    return '<a class="row" href="#p=' + o.id + '">'
+      + (o.img ? '<div class="th"><img src="' + esc(o.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></div>' : '')
+      + '<div class="mid"><div class="k">' + esc(o.kind) + '</div><div class="n">' + esc(o.name) + '</div><div class="l">' + esc(o.line) + '</div><span class="go">자세히 보기 ›</span></div>'
+      + '<div class="p"><b>월 ' + won(o.price) + '원</b><span>' + esc(o.term) + '</span></div></a>';
   }).join(""); }
   $("#others-list").innerHTML = rows(OTHERS);
   $("#budget-list").innerHTML = rows(BUDGET);
@@ -614,6 +700,79 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
       if(window.gtag && C.GOOGLE_ADS_ID && C.GOOGLE_ADS_LABEL_CALL) gtag("event", "conversion", { send_to: C.GOOGLE_ADS_ID + "/" + C.GOOGLE_ADS_LABEL_CALL });
     }
   }
+
+
+  /* ---------- 제품 상세페이지 (#p=제품id) ---------- */
+  var ITEMS = {};
+  PRODUCTS.forEach(function(p){ ITEMS[p.id] = p; });
+  BUDGET.concat(OTHERS).forEach(function(o){ ITEMS[o.id] = o; });
+
+  function detailHTML(id){
+    var p = ITEMS[id], d = DETAIL[id] || { imgs: [] };
+    var full = !!p.prices;     /* 정수기 주력 모델 = 약정별 표, 나머지 = 한 줄 가격 */
+    var h = '<button type="button" class="back" id="d-back">‹ 목록으로</button>';
+    h += '<div class="dphoto">'
+      + (p.stickers ? '<div class="stk">' + p.stickers.map(function(s, k){ return '<span' + (k ? ' class="g"' : '') + '>' + esc(s) + '</span>'; }).join("") + '</div>' : "")
+      + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '">' : '') + '</div>';
+    h += '<div class="dkind">' + esc(full ? "현대큐밍 정수기 · " + p.tag : p.kind) + '</div>';
+    h += '<h2 class="dtitle">' + esc(p.name) + '</h2>';
+    h += '<p class="type" style="font-size:17px;color:var(--sub);margin-bottom:14px">' + esc(full ? p.type : p.line) + '</p>';
+    if(full){
+      h += '<ul style="list-style:none;margin-bottom:16px" class="dfeat">' + p.features.map(function(f){ return '<li style="padding-left:26px;position:relative;margin:4px 0">' + '<span style="position:absolute;left:4px;top:10px;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)"></span>' + esc(f) + '</li>'; }).join("") + '</ul>';
+      h += '<div class="prices">' + p.prices.map(function(r){ return '<div><span>' + esc(r[0]) + '</span><b>월 ' + won(r[1]) + '<small>원</small></b></div>'; }).join("") + '</div>';
+    } else {
+      h += '<div class="prices"><div><span>' + esc(p.term) + '</span><b>월 ' + won(p.price) + '<small>원</small></b></div></div>';
+    }
+    h += '<div class="cardrow" style="margin-top:0"><span>제휴카드</span><b>월 최대 25,000원 할인<br><small style="color:var(--sub);font-size:14px;font-weight:600">카드사별 상이</small></b></div>';
+    if(p.note) h += '<p class="small" style="margin:-4px 0 14px">' + esc(p.note) + '</p>';
+    if(p.half) h += '<div class="half"><b>' + esc(p.half) + ' (현대렌탈케어 11월 행사)</b><br>관리유형·약정에 따라 달라질 수 있어 상담 때 정확히 안내해 드립니다.</div>';
+    h += '<p class="small">렌탈료는 부가세 포함 금액입니다. 지원금은 모델과 약정에 따라 달라 상담으로 안내해 드립니다.</p>';
+    h += '<div class="dbtns"><a class="btn btn-line js-call" data-pos="상세:' + esc(p.name) + '" href="tel:' + C.PHONE.replace(/[^0-9]/g, "") + '">전화</a>'
+      + '<a class="btn btn-main js-apply" data-pos="상세:' + esc(p.name) + '" href="#apply">지원금 확인</a></div>';
+    if(d.spec && d.spec.length){
+      h += '<h3 class="dsub">제품 사양</h3><table class="tbl">' + d.spec.map(function(r){ return '<tr><th style="width:34%">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join("") + '</table>';
+    }
+    if(d.imgs.length){
+      h += '<h3 class="dsub">제품 상세 정보</h3><div class="dimgs">'
+        + d.imgs.map(function(u){ return '<img src="' + esc(u) + '" alt="' + esc(p.name) + ' 상세 정보" loading="lazy" onload="this.className=\'ok\'" onerror="this.style.display=\'none\'">'; }).join("")
+        + '</div>';
+    }
+    h += '<h3 class="dsub">이 제품 상담받기</h3><p style="margin-bottom:16px">정수기와 인터넷·TV·CCTV를 함께 신청하시면 지원금이 커집니다. 남겨 주시면 전화로 정확한 금액을 알려 드립니다.</p>'
+      + '<a class="btn btn-main js-apply" data-pos="상세하단:' + esc(p.name) + '" href="#apply">내 지원금 확인</a>'
+      + '<a class="btn btn-line" href="#water" style="margin-top:12px">다른 제품 보기</a>';
+    return h;
+  }
+
+  var listY = 0, inDetail = false, cameFromList = false;
+  function route(){
+    var m = location.hash.match(/^#p=([\w-]+)/);
+    var id = m && ITEMS[m[1]] ? m[1] : null;
+    if(id){
+      if(!inDetail){ listY = window.scrollY || 0; }
+      $("#detail").innerHTML = detailHTML(id);
+      document.body.classList.add("detail-mode");
+      inDetail = true;
+      window.scrollTo(0, 0);
+      document.title = ITEMS[id].name + " | " + C.SITE_NAME;
+      $("#d-back").addEventListener("click", function(){
+        if(cameFromList) history.back(); else location.hash = "#water";
+      });
+      track("view_item", { item: ITEMS[id].name });
+      return;
+    }
+    if(inDetail){
+      document.body.classList.remove("detail-mode");
+      inDetail = false;
+      document.title = C.SITE_NAME + " | " + C.SITE_TAG;
+      var t = location.hash && location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+      if(t) t.scrollIntoView(); else window.scrollTo(0, listY);
+    }
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#p="]') : null;
+    if(a) cameFromList = true;
+  }, true);
+  window.addEventListener("hashchange", route);
 
   /* ---------- 시트로 보내기 ---------- */
   function send(payload){
@@ -684,6 +843,7 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
       $("#e-send").textContent = "전송이 되지 않았습니다. " + C.PHONE + " 로 전화 주세요.";
     });
   });
+  route();
 })();
 </script>
 </body>
