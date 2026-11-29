@@ -422,7 +422,7 @@ a.row{text-decoration:none;color:inherit}
 .row .th img{max-width:58px;max-height:58px;object-fit:contain}
 .row .mid{flex:1;min-width:0}
 .row .go{display:inline-block;margin-top:4px;font-size:15px;font-weight:700;color:var(--green-d)}
-body.detail-mode .wrap > section:not(#detail), body.detail-mode .wrap > .trust, body.detail-mode .wrap > .reviewbox{display:none}
+body.detail-mode .wrap > section:not(#detail), body.detail-mode .wrap > .trust, body.detail-mode .wrap > .qnav, body.detail-mode .wrap > .reviewbox{display:none}
 #detail{display:none;border-top:0;padding-top:18px}
 body.detail-mode #detail{display:block}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 10px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:16px}
@@ -476,6 +476,12 @@ body.detail-mode #detail{display:block}
 .care{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
 .care div{border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;font-size:18px;font-weight:700;line-height:1.35}
 .care div span{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:4px}
+
+/* 바로가기 버튼 */
+.qnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 24px}
+.qnav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:8px 10px;border:2px solid var(--green);border-radius:14px;background:var(--green-l);color:var(--green-d);font-size:19px;font-weight:800;line-height:1.3;text-decoration:none}
+.qnav a:active{background:var(--green);color:#fff}
+@media(min-width:721px){.qnav{grid-template-columns:repeat(3,1fr);padding:0 36px 28px}}
 
 /* 개인정보처리방침 창 */
 .modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:20px;overflow:auto}
@@ -555,6 +561,16 @@ body.detail-mode #detail{display:block}
   <div><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>제휴카드 할인</b><span>최대 월 2만 5천원</span></div>
   <div><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M2 8.5a14.5 14.5 0 0 1 20 0"/></svg><b>인터넷·TV 묶음</b><span>한 번에 상담·신청</span></div>
 </div>
+
+<!-- 2-1. 바로가기 버튼 -->
+<nav class="qnav" aria-label="바로가기">
+  <a href="#water">정수기</a>
+  <a href="#others">공기청정기·<br>환기·비데</a>
+  <a href="#etc">그 밖의<br>렌탈 제품</a>
+  <a href="#events">현대렌탈케어<br>이벤트 혜택</a>
+  <a href="#bundle">지원금 안내</a>
+  <a href="#faq">자주 묻는 질문<br>(FAQ)</a>
+</nav>
 
 <!-- 3. 정수기 -->
 <section id="water">
