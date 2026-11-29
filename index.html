@@ -262,7 +262,7 @@ var DETAIL = {
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:168px;word-break:keep-all;overflow-wrap:anywhere}
+body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);padding-bottom:210px;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:720px;margin:0 auto;background:var(--white);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
 section{padding:44px 20px;border-top:10px solid var(--bg);scroll-margin-top:96px}
 h1{font-size:32px;line-height:1.32;font-weight:800;letter-spacing:-.5px}
@@ -409,7 +409,7 @@ footer .dis{margin-top:14px;font-size:15px;color:#8E98A1}
 
 /* 항상 떠 있는 버튼 */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.dock div{max-width:696px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+.dock > div:last-child{max-width:696px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
 .dock .btn{min-height:62px;font-size:21px}
 
 
@@ -478,10 +478,15 @@ body.detail-mode #detail{display:block}
 .care div span{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:4px}
 
 /* 하단 고정 안내문 */
-.dockmsg{max-width:696px;margin:0 auto 8px;text-align:center;line-height:1.2}
-.dockmsg b{display:block;font-size:26px;font-weight:900;color:var(--green-d);letter-spacing:-.6px}
-.dockmsg small{display:block;font-size:15px;font-weight:700;color:var(--sub);margin-top:3px}
-@media(max-width:360px){.dockmsg b{font-size:23px}.dockmsg small{font-size:14px}}
+.dock > .dockmsg{display:block;max-width:696px;margin:0 auto 8px}
+.dockmsg .dt{text-align:center;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.dockmsg .dbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dockmsg .dbox a{display:block;text-align:center;text-decoration:none;border:2px solid var(--green);border-radius:12px;background:var(--green-l);padding:5px 4px;line-height:1.2}
+.dockmsg .dbox a + a{border-color:#E39400;background:#FFF6DF}
+.dockmsg .dbox small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.dockmsg .dbox b{display:block;font-size:22px;font-weight:900;color:var(--green-d);letter-spacing:-.6px;margin:1px 0}
+.dockmsg .dbox a + a b{color:#B06F00}
+@media(max-width:360px){.dockmsg .dbox b{font-size:19px}}
 
 /* 바로가기 버튼 — 입체(3D) 버튼 */
 .qnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 20px 30px}
@@ -832,7 +837,10 @@ body.detail-mode #detail{display:block}
 </div>
 
 <!-- 항상 떠 있는 버튼 -->
-<div class="dock"><p class="dockmsg"><b><span data-c="MAX_TEXT"></span> 현금 지원</b><small>정수기 + 인터넷 + TV + CCTV 묶음 신청 시</small></p><div>
+<div class="dock"><div class="dockmsg"><p class="dt">2가지 혜택을 모두 드립니다</p><div class="dbox">
+  <a href="#bundle"><small>묶음 신청 시</small><b><span data-c="MAX_TEXT"></span></b><small>현금 지원</small></a>
+  <a href="#cards-dc"><small>제휴카드 할인</small><b>월 최대 2.5만원</b><small>카드사별 상이</small></a>
+</div></div><div>
   <a class="btn btn-line js-call" data-pos="하단고정" href="#">전화</a>
   <a class="btn btn-main js-apply" data-pos="하단고정" href="#apply">지원금 확인</a>
 </div></div>
