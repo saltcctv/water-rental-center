@@ -38,6 +38,10 @@ var CONFIG = {
   },
 
   FORM_ENDPOINT: "https://script.google.com/macros/s/AKfycbwgcnP5OOmWVyokV--s5SZ0smZaGehY060LQAK9vWTYneM2fqtgrZWqOUfAh3j7ylFuzQ/exec",                  // 상담 신청 저장 주소 (구글 앱스 스크립트 웹앱 주소). 비어 있으면 샘플 모드
+  // 문자인증 서버 (틱톡·메타 신청 화면과 같은 서버). 사장님 폰(MacroDroid)에서 4자리 인증번호를 보내고,
+  // 인증이 맞으면 이 서버가 신청 내용을 위 FORM_ENDPOINT로 넘겨 정수기 상담 시트에 저장합니다. 비우면 인증 없이 바로 접수
+  OTP_ENDPOINT: "https://script.google.com/macros/s/AKfycbxlJ-TJxlVSynrMiJKsm9-gILv5AXoWnBjHAhu9PzV2NauttlIujBNFcByCRaskz4I/exec",
+  CODE_LIFE: 300,                     // 인증번호 유효 시간(초) — 서버와 같게
 
   // 추적 코드 ID — 비어 있으면 해당 코드는 실행되지 않습니다
   GA4_ID: "",                         // 예: G-XXXXXXXXXX
@@ -417,6 +421,11 @@ input:focus{outline:0;border-color:var(--green)}
 .agree input{margin-top:2px}
 .err{color:#B3261E;font-size:16px;font-weight:600;min-height:8px;margin-top:6px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.codebox{display:none;margin-top:16px;background:#FFF8D6;border:3px solid #E0B400;border-radius:16px;padding:16px 14px}
+.codebox .msg{font-size:19px;font-weight:800;line-height:1.45;margin-bottom:10px}
+.codebox input.code{text-align:center;letter-spacing:12px;font-size:34px;font-weight:900;height:70px}
+.codebox .timer{font-size:16px;font-weight:700;color:#555;margin-top:8px;text-align:center}
+.codebox .late{font-size:16px;font-weight:700;color:#B3261E;margin-top:8px;text-align:center;display:none}
 .done{display:none;background:#fff;border-radius:18px;padding:30px 20px;text-align:center;border:2px solid var(--green)}
 .done h3{font-size:25px;margin-bottom:10px}
 .done pre{text-align:left;font-size:14px;background:var(--bg);border-radius:10px;padding:12px;margin-top:16px;white-space:pre-wrap;word-break:break-all;font-family:inherit}
@@ -919,6 +928,16 @@ body.side-open .sidetab{display:none}
 
     <button class="btn btn-main" type="submit" id="submit" style="margin-top:14px">지원금 확인 신청</button>
     <div class="err" id="e-send" style="text-align:center"></div>
+
+    <div class="codebox" id="codebox">
+      <div class="msg" id="code-msg">문자로 보낸 인증번호 4자리를 넣어 주세요</div>
+      <input type="text" class="code" id="f-code" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="4" placeholder="····">
+      <div class="timer" id="code-timer"></div>
+      <div class="err" id="e-code" style="text-align:center"></div>
+      <button class="btn btn-main" type="button" id="btn-verify" style="margin-top:10px">인증하고 신청 완료</button>
+      <button class="btn btn-line" type="button" id="btn-again" style="margin-top:10px">번호 고치기 · 인증번호 다시 받기</button>
+      <div class="late" id="code-late">문자가 안 오면 전화 주세요 ☎ <span data-c="PHONE"></span></div>
+    </div>
   </form>
 
   <div class="done" id="done">
@@ -1276,15 +1295,52 @@ body.side-open .sidetab{display:none}
     this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + "-" + d.slice(3) : d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
   });
 
-  /* ---------- 폼 제출 ---------- */
+  /* ---------- 폼 제출 (2026-11-30 문자인증 추가) ----------
+     1) 지원금 확인 신청 → 칸 확인 후 인증번호 문자 발송(사장님 폰)
+     2) 인증번호 4자리 입력 → 서버가 맞는지 확인하고, 맞으면 정수기 상담 시트에 저장 */
+  var V = { stage: 0, busy: false, tick: null, late: null, p: null };
+  function digits(s){ return String(s || "").replace(/[^0-9]/g, ""); }
+  function devId(){
+    var k = "wr_dev", v = "";
+    try { v = localStorage.getItem(k) || ""; } catch(e){}
+    if(!v){ v = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); try { localStorage.setItem(k, v); } catch(e){} }
+    return v;
+  }
+  function otp(data){
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 25000);
+    return fetch(C.OTP_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ clearTimeout(t); return r.json(); });
+  }
+  function lockForm(on){
+    ["#f-name", "#f-phone", "#f-area"].forEach(function(s){ $(s).readOnly = on; });
+    $$("input[name=item]", $("#form")).concat([$("#f-agree")]).forEach(function(i){ i.disabled = on; });
+  }
+  function stopTimers(){ clearInterval(V.tick); clearTimeout(V.late); }
+  function finish(){
+    stopTimers();
+    track("form_submit", { position: V.p.position });
+    var f = $("#form"); f.style.display = "none"; $("#done").style.display = "block";
+    $("#done").scrollIntoView({ block: "center" });
+  }
+  function resetCode(){
+    stopTimers(); V.stage = 0; V.busy = false;
+    $("#codebox").style.display = "none"; $("#submit").style.display = "";
+    var btn = $("#submit"); btn.disabled = false; btn.textContent = "지원금 확인 신청";
+    lockForm(false);
+  }
+  $("#f-code").addEventListener("input", function(){ this.value = digits(this.value).slice(0, 4); });
+  $("#btn-again").addEventListener("click", function(){ resetCode(); $("#f-phone").focus(); });
+
   $("#form").addEventListener("submit", function(e){
     e.preventDefault();
+    if(V.busy || V.stage) return;
     var f = this, ok = true;
     function err(id, msg){ $("#e-" + id).textContent = msg; if(msg && ok){ ok = false; var t = $("#f-" + id); if(t && t.focus) t.focus(); } }
-    var name = f.name.value.trim(), phone = f.phone.value.replace(/[^0-9]/g, ""), area = f.area.value.trim();
+    var name = f.name.value.trim(), phone = digits(f.phone.value), area = f.area.value.trim();
     var items = $$("input[name=item]:checked", f).map(function(i){ return i.value; });
     err("name", name ? "" : "이름을 적어 주세요.");
-    err("phone", /^01[016789][0-9]{7,8}$/.test(phone) || /^0[2-9][0-9]{7,9}$/.test(phone) ? "" : "연락처를 정확히 적어 주세요.");
+    err("phone", /^010[2-9][0-9]{7}$/.test(phone) ? "" : (C.OTP_ENDPOINT ? "인증번호를 받을 휴대폰 번호(010)를 적어 주세요." : "연락처를 정확히 적어 주세요."));
     err("item", items.length ? "" : "관심 상품을 하나 이상 골라 주세요.");
     err("area", area ? "" : "설치 지역을 적어 주세요.");
     err("agree", $("#f-agree").checked ? "" : "개인정보 수집·이용에 동의해 주세요.");
@@ -1293,19 +1349,65 @@ body.side-open .sidetab{display:none}
 
     var p = base("lead");
     p.name = name; p.phone = f.phone.value; p.items = items.join(", "); p.area = area; p.position = lastPos || "직접 이동";
-    var btn = $("#submit"); btn.disabled = true; btn.textContent = "보내는 중…";
+    V.p = p;
+    var btn = $("#submit");
     $("#e-send").textContent = "";
-    send(p).then(function(r){
-      track("form_submit", { position: p.position });
-      f.style.display = "none"; $("#done").style.display = "block";
-      if(r === "sample"){
-        var o = $("#sample-out"); o.style.display = "block";
-        o.textContent = "[샘플 모드] 저장 주소가 아직 없어 실제로 저장되지 않았습니다.\n아래 내용이 구글시트에 한 줄로 들어갑니다.\n\n" + JSON.stringify(p, null, 1);
+
+    if(!C.OTP_ENDPOINT){   /* 인증 서버가 없으면 예전처럼 바로 접수 */
+      btn.disabled = true; btn.textContent = "보내는 중…";
+      send(p).then(finish).catch(function(){ btn.disabled = false; btn.textContent = "지원금 확인 신청"; $("#e-send").textContent = "전송이 되지 않았습니다. " + C.PHONE + " 로 전화 주세요."; });
+      return;
+    }
+
+    V.busy = true; btn.disabled = true; btn.textContent = "인증번호 문자 보내는 중…";
+    otp({ type: "wr_code", name: name, phone: f.phone.value, dev: devId(), hp: f.company.value }).then(function(r){
+      V.busy = false;
+      if(!r || !r.ok){
+        btn.disabled = false; btn.textContent = "지원금 확인 신청";
+        var why = r && r.reason, call = " 전화로 문의해 주세요 ☎ " + C.PHONE;
+        $("#e-send").textContent =
+          why === "bad_phone" ? "휴대폰 번호를 다시 확인해 주세요." :
+          why === "limit_phone" ? "이 번호는 오늘 인증번호를 3번 받으셨습니다." + call :
+          why === "limit_dev" ? "인증번호 요청이 많아 잠시 막혔습니다." + call :
+          why === "cap" ? "오늘은 문자 접수가 마감되었습니다." + call :
+          "인증번호 문자를 보내지 못했습니다." + call;
+        return;
       }
-      $("#done").scrollIntoView({ block: "center" });
+      V.stage = 1; lockForm(true);
+      btn.style.display = "none";
+      $("#code-msg").textContent = f.phone.value + " 번호로 인증번호 4자리를 보냈습니다";
+      $("#f-code").value = ""; $("#e-code").textContent = ""; $("#code-late").style.display = "none";
+      $("#btn-verify").disabled = false;
+      $("#codebox").style.display = "block";
+      $("#codebox").scrollIntoView({ block: "center" });
+      try { $("#f-code").focus(); } catch(e){}
+      var left = C.CODE_LIFE || 300;
+      function show(){ $("#code-timer").textContent = "남은 시간 " + Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2); }
+      show(); stopTimers();
+      V.tick = setInterval(function(){ left--; if(left <= 0){ clearInterval(V.tick); $("#code-timer").textContent = "시간이 지났습니다. 인증번호를 다시 받아 주세요"; $("#btn-verify").disabled = true; return; } show(); }, 1000);
+      V.late = setTimeout(function(){ if(digits($("#f-code").value).length < 4) $("#code-late").style.display = "block"; }, 30000);
     }).catch(function(){
-      btn.disabled = false; btn.textContent = "지원금 확인 신청";
-      $("#e-send").textContent = "전송이 되지 않았습니다. " + C.PHONE + " 로 전화 주세요.";
+      V.busy = false; btn.disabled = false; btn.textContent = "지원금 확인 신청";
+      $("#e-send").textContent = "인증번호 문자를 보내지 못했습니다. 전화로 문의해 주세요 ☎ " + C.PHONE;
+    });
+  });
+
+  $("#btn-verify").addEventListener("click", function(){
+    if(V.busy || V.stage !== 1) return;
+    var code = digits($("#f-code").value);
+    if(code.length !== 4){ $("#e-code").textContent = "인증번호 4자리를 넣어 주세요"; $("#f-code").focus(); return; }
+    var b = this; V.busy = true; b.disabled = true; b.textContent = "확인 중…"; $("#e-code").textContent = "";
+    otp({ type: "wr_verify", phone: V.p.phone, code: code, dev: devId(), lead: V.p }).then(function(r){
+      V.busy = false; b.textContent = "인증하고 신청 완료";
+      if(r && r.ok){ finish(); return; }
+      var why = r && r.reason;
+      if(why === "wrong"){ b.disabled = false; $("#e-code").textContent = "인증번호가 맞지 않습니다" + (r.left ? " (남은 기회 " + r.left + "번)" : ""); $("#f-code").value = ""; $("#f-code").focus(); }
+      else if(why === "retry"){ $("#e-code").textContent = "5번 틀리셨습니다. 아래 버튼으로 인증번호를 다시 받아 주세요"; }
+      else if(why === "expired"){ $("#e-code").textContent = "시간이 지났습니다. 아래 버튼으로 인증번호를 다시 받아 주세요"; }
+      else { b.disabled = false; $("#e-code").textContent = "접수가 되지 않았습니다. 전화로 문의해 주세요 ☎ " + C.PHONE; }
+    }).catch(function(){
+      V.busy = false; b.disabled = false; b.textContent = "인증하고 신청 완료";
+      $("#e-code").textContent = "접수가 되지 않았습니다. 전화로 문의해 주세요 ☎ " + C.PHONE;
     });
   });
   route();
