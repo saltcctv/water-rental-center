@@ -20,7 +20,7 @@ var CONFIG = {
   HOURS: "전화 상담 평일 10시~19시",    // 상담 가능 시간
   HOURS_AFTER: "그 외 시간에는 신청서를 남겨 주시면 다음 영업일에 전화드립니다.",
 
-  /* 카드 할인 "월 0원" 한 줄 — 본사 LOCA x 현대큐밍 안내 (대상기간 2026.11.01~12.31)
+  /* 카드 할인 "월 0원" 한 줄 — 본사 LOCA x 현대큐밍 안내 (2026년 12월 기준)
      월 렌탈료가 ZERO_MAX 원 이하인 렌탈 제품에만 보입니다. 행사가 끝나면 ZERO_TEXT 를 "" 로 비우면 사라집니다 */
   ZERO_TEXT: "LOCA 카드 전월 150만원 이상 이용 시 월 0원",
   ZERO_MAX: 25000,
@@ -510,7 +510,10 @@ body.detail-mode #detail{display:block}
 .evbox .tbl td b{color:#C62828}
 .evbox ul{padding-left:20px;font-size:16px;color:var(--sub)}
 .evbox ul li{margin:4px 0}
-.cardt td:first-child{font-weight:700}
+.cardt td[rowspan]{font-weight:700;vertical-align:middle}
+.cardt td{vertical-align:middle}
+.cardt td:not([rowspan]){white-space:nowrap}
+.cardt s{color:#8A949E;display:block;font-size:14px}
 .care{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
 .care div{border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;font-size:18px;font-weight:700;line-height:1.35}
 .care div span{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:4px}
@@ -774,30 +777,29 @@ body.side-open .sidetab{display:none}
   <div class="evbox" id="cards-dc">
     <span class="lab">제휴카드</span>
     <h3>렌탈 제휴카드 할인</h3>
-    <p>렌탈료를 제휴카드로 자동납부하시면 매달 할인됩니다.</p>
+    <p>렌탈료를 제휴카드로 자동납부하시면 <b>전월 카드 이용금액</b>에 따라 매달 청구할인됩니다.</p>
     <table class="tbl cardt">
-      <tr><th style="width:40%">카드</th><th>할인 내용</th></tr>
-      <tr><td>LOCA x 현대큐밍<br><span class="small">1577-7605</span></td><td>자동이체 시 <b>월 최대 25,000원</b> 할인</td></tr>
-      <tr><td>현대큐밍 신한카드<br><span class="small">1833-2049</span></td><td>렌탈 자동납부 시 <b>최대 2만원</b> 결제일 할인</td></tr>
-      <tr><td>현대렌탈케어 우리카드Ⅱ<br><span class="small">1800-4256</span></td><td>렌탈 요금 자동납부 시 <b>최대 20,000원</b> 할인</td></tr>
-      <tr><td>현대큐밍 현대카드<br><span class="small">1670-0464</span></td><td>렌탈료 정기결제 시 <b>최대 1만 6천원</b> 청구할인</td></tr>
-      <tr><td>현대큐밍 하나카드</td><td>현대렌탈케어 <b>월 최대 1만 3천원</b> 청구할인</td></tr>
+      <tr><th style="width:38%">카드</th><th>전월 이용</th><th>월 할인</th></tr>
+      <tr><td rowspan="3">롯데카드<br><span class="small">LOCA x 현대큐밍<br>월 최대 25,000원<br><span style="white-space:nowrap">☎ 1588-8100</span></span></td><td>30만원 이상</td><td><s class="small">10,000</s> <b>13,000원</b></td></tr>
+      <tr><td>70만원 이상</td><td><s class="small">15,000</s> <b>17,000원</b></td></tr>
+      <tr><td>150만원 이상</td><td><b>25,000원</b></td></tr>
+      <tr><td rowspan="3">우리카드<br><span class="small">현대렌탈케어 우리카드Ⅱ<br>월 최대 22,000원<br><span style="white-space:nowrap">☎ 1588-9955</span></span></td><td>30만원 이상</td><td><s class="small">10,000</s> <b>15,000원</b></td></tr>
+      <tr><td>70만원 이상</td><td><s class="small">15,000</s> <b>18,000원</b></td></tr>
+      <tr><td>120만원 이상</td><td><s class="small">20,000</s> <b>22,000원</b></td></tr>
+      <tr><td rowspan="3">신한카드<br><span class="small">현대큐밍 신한카드<br>월 최대 20,000원<br><span style="white-space:nowrap">☎ 1833-2049</span></span></td><td>30만원 이상</td><td><s class="small">12,000</s> <b>15,000원</b></td></tr>
+      <tr><td>70만원 이상</td><td><b>15,000원</b></td></tr>
+      <tr><td>120만원 이상</td><td><b>20,000원</b></td></tr>
+      <tr><td rowspan="3">현대카드<br><span class="small">현대큐밍 현대카드<br>월 최대 19,000원<br><span style="white-space:nowrap">☎ 1670-0464</span></span></td><td>40만원 이상</td><td><s class="small">8,000</s> <b>13,000원</b></td></tr>
+      <tr><td>80만원 이상</td><td><s class="small">12,000</s> <b>16,000원</b></td></tr>
+      <tr><td>120만원 이상</td><td><s class="small">16,000</s> <b>19,000원</b></td></tr>
+      <tr><td rowspan="1">하나카드<br><span class="small">현대큐밍 하나카드<br>월 최대 13,000원<br><span style="white-space:nowrap">☎ 1800-1111</span></span></td><td>30만원 이상</td><td><b>13,000원</b></td></tr>
     </table>
-    <h3 style="margin:22px 0 8px">LOCA x 현대큐밍 카드 전월 이용금액별 할인 <span class="small">(단위: 원)</span></h3>
-    <table class="tbl locat">
-      <tr><th>전월<br>이용금액</th><th>결제일<br>할인</th><th>프로<br>모션</th><th>최종<br>할인</th></tr>
-      <tr><td>30만 이상</td><td>10,000</td><td>+3,000</td><td><b>13,000</b></td></tr>
-      <tr><td>70만 이상</td><td>15,000</td><td>+2,000</td><td><b>17,000</b></td></tr>
-      <tr><td>150만 이상</td><td>25,000</td><td>—</td><td><b>25,000</b></td></tr>
-    </table>
+    <p class="small">빨간 금액 = 12월 프로모션 할인 · 줄 그은 금액 = 기존 할인액</p>
     <ul>
-      <li>대상기간: 2026.11.01 ~ 2026.12.31 (현대큐밍 다이렉트몰 LOCA x 현대큐밍 안내 기준)</li>
-      <li>프로모션 추가 할인(+3,000원·+2,000원)은 행사기간 직전 6개월 동안 롯데 신용카드 결제 이력이 없고, 행사기간 중 LOCA x 현대큐밍으로 렌탈료 자동납부를 처음 등록해 자동납부 매출이 발생한 고객이 대상입니다.</li>
-      <li>렌탈료가 할인 금액보다 적으면 렌탈료만큼만 할인됩니다. 그래서 월 렌탈료 25,000원 이하 제품은 전월 150만원 이상 이용 시 월 0원이 됩니다.</li>
-      <li>본사 "최대혜택가"는 전월 30만원 이상 구간(13,000원 할인) 기준입니다.</li>
-    </ul>
-    <ul>
-      <li>할인액은 카드사별 전월 이용실적에 따라 달라집니다.</li>
+      <li>2026년 12월 기준입니다.</li>
+      <li>프로모션 할인은 최근 6개월간 해당 카드사 이용 실적이 없는 분이 대상입니다(가족카드 제외).</li>
+      <li>렌탈료가 할인 금액보다 적으면 렌탈료만큼만 할인됩니다. 그래서 월 렌탈료 25,000원 이하 제품은 LOCA x 현대큐밍 카드 전월 150만원 이상 이용 시 월 0원이 됩니다.</li>
+      <li>프로모션 혜택은 카드사 정책에 따라 변동될 수 있습니다. 정확한 내용은 각 카드사로 문의해 주세요.</li>
       <li>카드는 고객님이 카드사에 직접 신청해 발급받으시면 됩니다. 어느 카드가 유리한지 상담 때 함께 확인해 드립니다.</li>
     </ul>
   </div>
