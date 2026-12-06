@@ -714,6 +714,12 @@ body.side-open .sidetab{display:none}
 /* 하단 고정 신청칸 */
 .dock .dform{max-width:696px;margin:0 auto;display:grid;grid-template-columns:1fr 1.45fr 1.25fr;gap:8px}
 .dock .dform input{height:58px;font-size:18px;padding:0 12px}
+.dock .dform > *{min-width:0;width:100%}
+.dock .dagree{flex-wrap:wrap;row-gap:4px}
+.evbox{overflow-x:auto}
+.dock .nw{white-space:nowrap}
+@media(max-width:380px){.cardt th,.cardt td{padding:10px 6px;font-size:15px}}
+.dock .dagree label{flex:1 1 auto;min-width:0}
 .dock .dform .btn{min-height:58px;font-size:19px;padding:6px 8px}
 .dock .dagree{max-width:696px;margin:8px auto 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;font-weight:600}
 .dock .dagree label{display:flex;align-items:center;gap:8px;cursor:pointer}
@@ -1164,7 +1170,7 @@ body{padding-bottom:300px}
 
 <!-- 항상 떠 있는 버튼 -->
 <div class="dock" id="dock">
-  <p class="dt2">설치 당일 <em>현금 최대 50만원</em> · 카드면 <i>렌탈료 월 0원</i></p>
+  <p class="dt2"><span class="nw">설치 당일 <em>현금 최대 50만원</em></span> · <span class="nw">카드면 <i>렌탈료 월 0원</i></span></p>
   <form class="dform" id="dform" novalidate>
     <input type="text" id="d-name" autocomplete="name" placeholder="성함">
     <input type="tel" id="d-phone" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 번호">
