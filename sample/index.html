@@ -678,6 +678,20 @@ body.side-open .sidetab{display:none}
 .upsell2:active{transform:scale(.98)}
 .upsell{display:block;text-align:center;margin:12px 0 0;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}.upsell b{color:#D84315}
 .hero-more{padding-top:10px}.hero h2.more{font-size:22px;word-break:keep-all;text-align:center;margin:30px 0 14px}
+/* 첫 화면 비교 상자 단순화 (2026-12-06) */
+.luck3{background:#FFF8E1;border-radius:16px;padding:14px 14px 12px;margin:0 0 18px;text-align:center}
+.luck3 b{display:block;font-size:21px;font-weight:900;color:#B06F00;margin-bottom:4px}
+.luck3 p{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
+.luck3 em{font-style:normal;font-weight:800;color:var(--sub)}
+.luck3 .nw2{white-space:nowrap;font-weight:700}
+.vs2{border:2px solid var(--line);border-radius:16px;padding:14px 12px 12px;margin:10px 0 18px;text-align:center;background:#fff}
+.vs2 .row2{display:flex;align-items:center;justify-content:center;gap:12px}
+.vs2 small{display:block;font-size:15px;font-weight:700;color:var(--sub);line-height:1.2}
+.vs2 .ca s{font-size:24px;font-weight:800;color:#9AA5B1}
+.vs2 .arr{font-size:26px;font-weight:900;color:var(--sub)}
+.vs2 .cb b{font-size:30px;font-weight:900;color:#D84315;letter-spacing:-.5px}
+.vs2 p{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:19px;font-weight:700;color:var(--ink)}
+.vs2 p b{color:var(--green-d)}
 @media(min-width:721px){.hk{font-size:40px}.hk em{font-size:58px}}
 
 /* 2026-12-06 경쟁사 장점 반영 */
@@ -764,16 +778,18 @@ body{padding-bottom:300px}
 <section class="hero">
   <span class="eyebrow">현대렌탈케어 12월 행사 <b class="dday" id="dday"></b></span>
   <h1 class="hk">정수기만 신청해도<em>현금 최대 50만원</em>설치 당일 지급</h1>
-  <div class="vs">
-    <div class="vs-a"><small>흔히 보시는 지원금</small><s>30만원</s></div>
-    <div class="vs-b"><small>현대큐밍 렌탈센터</small><b>최대 50만원</b></div>
-    <p class="promise"><span class="pb">저희의 약속</span>판매점 몫을 남기지 않고<br><b>나오는 지원금을 고객님께 그대로</b> 드립니다</p>
+  <div class="vs2">
+    <div class="row2">
+      <span class="ca"><small>흔한 지원금</small><s>30만원</s></span>
+      <span class="arr">→</span>
+      <span class="cb"><small>현대큐밍 렌탈센터</small><b>최대 50만원</b></span>
+    </div>
+    <p>판매점 몫 없이 <b>지원금을 그대로</b> 드립니다</p>
   </div>
 
-  <div class="luck">
+  <div class="luck3">
     <b>지금 신청하시는 분이 행운입니다</b>
-    <div class="drop"><span class="d1"><small>지금 최대</small>50만원</span><span class="ar">→</span><span class="d2"><small>실적 채우면 최대</small>30만원</span></div>
-    <p>저희가 현대렌탈케어 판매 실적을 채우기 전까지만 판매점 몫 없이 지원금을 <u>전부</u> 드립니다. 실적을 채우면 지원금이 줄어듭니다.</p>
+    <p>판매 실적을 채우면 지원금이 <span class="nw2">최대 50만원 → <em>최대 30만원</em></span>으로 줄어듭니다</p>
   </div>
 
   <a class="pick0 js-apply" data-pos="첫화면_대표상품" href="#apply">
