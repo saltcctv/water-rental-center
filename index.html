@@ -678,7 +678,111 @@ body.side-open .sidetab{display:none}
 .upsell2:active{transform:scale(.98)}
 .upsell{display:block;text-align:center;margin:12px 0 0;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}.upsell b{color:#D84315}
 .hero-more{padding-top:10px}.hero h2.more{font-size:22px;word-break:keep-all;text-align:center;margin:30px 0 14px}
+/* 첫 화면 제목을 상자 안에 (2026-12-06) */
+.hk.hkbox{background:linear-gradient(160deg,#D84315,#BF360C);color:#fff;border-radius:20px;padding:18px 26px 18px 10px;margin:4px 0 16px;box-shadow:0 10px 22px rgba(191,54,12,.28)}
+.hk.hkbox .k1{display:block;font-size:24px;font-weight:800;color:#FFE0D6}
+.hk.hkbox em{color:#FFEB3B;font-size:46px;margin:2px 0 4px;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.hk.hkbox .k3{display:inline-block;font-size:24px;font-weight:900;color:#BF360C;background:#fff;border-radius:999px;padding:2px 18px}
+/* 저희의 약속 표시를 녹색 상자 안으로 (2026-12-06) */
+.vs p.promise{padding:14px 12px 14px}
+.vs p.promise .pb{position:static;transform:none;display:table;margin:0 auto 8px;font-size:16px;box-shadow:none}
 @media(min-width:721px){.hk{font-size:40px}.hk em{font-size:58px}}
+
+/* 2026-12-06 경쟁사 장점 반영 */
+.all5{border:2px solid var(--green);border-radius:18px;padding:18px 16px 8px;margin:0 0 26px;background:#fff}
+.all5 .ah{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid var(--green);padding-bottom:10px;margin-bottom:4px}
+.all5 .ah b{font-size:22px;font-weight:900}
+.all5 .ah span{font-size:19px;font-weight:900;color:var(--green)}
+.all5 .ai{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.all5 .ai:last-child{border-bottom:0}
+.all5 .ck{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.all5 .an{flex:1;font-size:19px;font-weight:700;line-height:1.3}
+.all5 .an small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
+.all5 .av{font-size:22px;font-weight:900;text-align:right;line-height:1.2;white-space:nowrap}
+.all5 .av.big{font-size:26px;color:#D84315}
+.all5 .av small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.why{background:#0E1B2C;color:#fff}
+.why .q{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 16px;font-size:17px;color:#D7DCE1;margin-bottom:14px}
+.why h2{color:#fff;font-size:29px}
+.why .lead{color:#C5CCD3}
+.why .lead b{color:#fff}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:8px;font-size:17px}
+.cmp th{font-size:17px;padding:12px 8px;text-align:center}
+.cmp th.us{background:var(--green);border-radius:14px 14px 0 0;color:#fff}
+.cmp th.them{color:#9AA5B1}
+.cmp td{padding:13px 8px;border-top:1px solid #263449;vertical-align:middle;line-height:1.35}
+.cmp td.k{font-weight:800;color:#C5CCD3;width:22%;font-size:16px}
+.cmp td.them{color:#9AA5B1;width:34%}
+.cmp td.them:before{content:"✕ ";color:#FF6B5B;font-weight:900}
+.cmp td.us{background:#13314F;font-weight:800;color:#fff}
+.cmp td.us:before{content:"✔ ";color:#4FD1C5;font-weight:900}
+.cmp tr:last-child td.us{border-radius:0 0 14px 14px}
+.why .note2{margin-top:14px;font-size:15px;color:#8E98A1}
+.care2 li small{display:block;font-size:16px;color:var(--sub);font-weight:500;margin-top:2px}
+/* 하단 고정 신청칸 */
+.dock .dform{max-width:696px;margin:0 auto;display:grid;grid-template-columns:1fr 1.45fr 1.25fr;gap:8px}
+.dock .dform input{height:58px;font-size:18px;padding:0 12px}
+.dock .dform > *{min-width:0;width:100%}
+.dock .dagree{flex-wrap:wrap;row-gap:4px}
+.evbox{overflow-x:auto}
+.dock .nw{white-space:nowrap}
+@media(max-width:380px){.cardt th,.cardt td{padding:10px 6px;font-size:15px}}
+.dock .dagree label{flex:1 1 auto;min-width:0}
+.dock .dform .btn{min-height:58px;font-size:19px;padding:6px 8px}
+.dock .dagree{max-width:696px;margin:8px auto 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.dock .dagree label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.dock .dagree input{width:24px;height:24px;accent-color:var(--green)}
+.dock .dagree a{font-weight:800;text-decoration:none;white-space:nowrap}
+.dock .derr{max-width:696px;margin:4px auto 0;color:#D32F2F;font-size:15px;font-weight:700;text-align:center}
+.dock .derr:empty{display:none}
+.dock .dt2{max-width:696px;margin:0 auto 8px;text-align:center;font-size:18px;font-weight:900;line-height:1.3}
+.dock .dt2 em{font-style:normal;color:#D84315}
+.dock .dt2 i{font-style:normal;color:#B06F00}
+.dock .ddone{max-width:696px;margin:0 auto;text-align:center;font-size:19px;font-weight:800;color:var(--green-d);display:none}
+.dock.dok .dform,.dock.dok .dagree,.dock.dok .derr{display:none}
+.dock > div.ddone{display:none}
+.dock.dok > div.ddone{display:block}
+.dock .dform{border:0;padding:0;background:none;box-shadow:none}
+body{padding-bottom:300px}
+
+/* 하단 고정칸 낮게 (2026-12-06) */
+.dock{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.dock .dt2{font-size:16px;line-height:1.25;margin-bottom:5px}
+.dock .dform{grid-template-columns:1fr 1.35fr 1.15fr;gap:6px}
+.dock .dform input{height:46px;font-size:17px;padding:0 10px;border-radius:10px}
+.dock .dform .btn{min-height:46px;height:46px;font-size:17px;padding:0 6px;border-radius:10px;white-space:nowrap}
+.dock .dagree{margin-top:5px;font-size:15px;flex-wrap:nowrap}
+.dock .dagree input{width:20px;height:20px}
+body{padding-bottom:130px}
+.dock .dagree{display:none}
+.dock.open .dagree{display:flex;flex-wrap:wrap}
+.dock.open .dform input,.dock.open .dform .btn{height:58px;min-height:58px;font-size:19px}
+.dock.open .dagree{font-size:16px}
+.dock.open .dagree input{width:24px;height:24px}
+.hk.hkbox .krow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.hk.hkbox .krow em{display:inline;font-size:34px;margin:0;white-space:nowrap}
+.hk.hkbox .krow .k3{font-size:17px;line-height:1.2;padding:6px 10px;border-radius:12px;flex:none}
+@media(max-width:360px){.hk.hkbox .krow em{font-size:28px}.hk.hkbox .krow .k3{font-size:15px;padding:5px 8px}.hk.hkbox .krow{gap:7px}}
+.hk.hkbox .k2{display:block;font-size:30px;font-weight:900;color:#FFEB3B;line-height:1.2;margin-top:2px}
+.hk.hkbox .krow{margin-top:0}
+.hk.hkbox .krow em{font-size:62px;line-height:1.1}
+.hk.hkbox .krow .k3{font-size:19px;padding:7px 12px}
+@media(max-width:360px){.hk.hkbox .krow em{font-size:54px}.hk.hkbox .krow .k3{font-size:17px}}
+.vs .vs-a{background:#fff;border:2px solid #5F6B76;color:#3D4650;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.vs .vs-a small{color:#3D4650}
+.vs .vs-a s{color:#5F6B76;text-decoration-color:#D84315;text-decoration-thickness:3px}
+.luck .drop .d2{background:#455A64;border:0;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.luck .drop .d2 small{color:#ECEFF1}
+.hk.hkbox{text-align:left;padding-left:22px}
+.hk.hkbox .krow{justify-content:flex-start;gap:22px}
+.hk.hkbox .krow .k3{text-align:center}
+@media(max-width:360px){.hk.hkbox{padding-left:16px}.hk.hkbox .krow{gap:14px}}
+.note a.cardlink{display:inline-block;margin-top:4px;font-size:18px;font-weight:900;color:var(--green-d);text-decoration:underline;text-underline-offset:3px}
+.backtab{position:fixed;right:0;top:calc(42% + 130px);z-index:40;display:none;flex-direction:column;align-items:center;gap:2px;width:34px;padding:10px 0 12px;border:0;border-radius:12px 0 0 12px;background:#D84315;color:#fff;font:inherit;cursor:pointer;box-shadow:-2px 2px 8px rgba(0,0,0,.2)}
+.backtab span{font-size:18px;line-height:1}
+.backtab b{writing-mode:vertical-rl;letter-spacing:3px;font-size:15px;font-weight:800}
+.backtab.on{display:flex}
+body.side-open .backtab{display:none}
 </style>
 </head>
 <body>
@@ -705,7 +809,7 @@ body.side-open .sidetab{display:none}
 <!-- 1. 첫 화면 -->
 <section class="hero">
   <span class="eyebrow">현대렌탈케어 12월 행사 <b class="dday" id="dday"></b></span>
-  <h1 class="hk">정수기만 신청해도<em>현금 최대 50만원</em>설치 당일 지급</h1>
+  <h1 class="hk hkbox"><span class="k1">정수기만 신청해도</span><span class="k2">현금 최대</span><span class="krow"><em>50만원</em><span class="k3">설치 당일<br>지급</span></span></h1>
   <div class="vs">
     <div class="vs-a"><small>흔히 보시는 지원금</small><s>30만원</s></div>
     <div class="vs-b"><small>현대큐밍 렌탈센터</small><b>최대 50만원</b></div>
@@ -715,7 +819,7 @@ body.side-open .sidetab{display:none}
   <div class="luck">
     <b>지금 신청하시는 분이 행운입니다</b>
     <div class="drop"><span class="d1"><small>지금 최대</small>50만원</span><span class="ar">→</span><span class="d2"><small>실적 채우면 최대</small>30만원</span></div>
-    <p>저희가 현대렌탈케어 판매 실적을 채우기 전까지만 판매점 몫 없이 지원금을 <u>전부</u> 드립니다. 실적을 채우면 지원금이 줄어듭니다.</p>
+    <p>판매 실적을 채우기 전까지만 지원금을 <u>전부</u> 드려요.<br>실적을 채우면 줄어듭니다.</p>
   </div>
 
   <a class="pick0 js-apply" data-pos="첫화면_대표상품" href="#apply">
@@ -728,7 +832,7 @@ body.side-open .sidetab{display:none}
       <span class="pc">+ 설치 당일 현금 최대 33만원</span>
     </div>
   </a>
-  <p class="note">현금 최대 50만원: 더퓨어 아이스 플로 60개월 약정 기준이며, 더퓨어 나노 S는 최대 33만원입니다. 월 0원: LOCA x 현대큐밍 카드 전월 150만원 이상 이용 시(월 렌탈료 2만 5천원 이하 제품). 현금 지원은 모델·약정에 따라 달라집니다. <a href="#cards-dc">카드별 할인 보기</a></p>
+  <p class="note">현금 최대 50만원: 더퓨어 아이스 플로 60개월 약정 기준이며, 더퓨어 나노 S는 최대 33만원입니다. 월 0원: LOCA x 현대큐밍 카드 전월 150만원 이상 이용 시(월 렌탈료 2만 5천원 이하 제품). 현금 지원은 모델·약정에 따라 달라집니다. <a class="cardlink" href="#cards-dc">카드별 할인 보기 ›</a></p>
 
   <div class="btns">
     <a class="btn btn-main js-apply" data-pos="첫화면" href="#apply">30초 신청 · 내 지원금 확인</a>
@@ -750,6 +854,15 @@ body.side-open .sidetab{display:none}
   <h2>30초 신청 · 내 지원금 확인</h2>
   <p class="lead">이름과 연락처만 남겨 주시면 전화로 정확한 금액을 알려 드립니다.</p>
   <p class="hours" style="margin:0 0 18px"><b data-c="HOURS"></b><br><span data-c="HOURS_AFTER"></span></p>
+
+  <div class="all5">
+    <div class="ah"><b>지금 신청하면 모두 받아요</b><span>5가지</span></div>
+    <div class="ai"><span class="ck">✓</span><span class="an">현금 지원<small>설치 당일 계좌로 입금</small></span><span class="av big"><small>최대</small>50만원</span></div>
+    <div class="ai"><span class="ck">✓</span><span class="an">렌탈료 반값<small>현대렌탈케어 12월 행사 · 일부 모델</small></span><span class="av"><small>최대</small>18개월</span></div>
+    <div class="ai"><span class="ck">✓</span><span class="an">제휴카드로 렌탈료 내시면<small>렌탈료가 월 0원까지 내려가요 · LOCA 카드 기준, 원하실 때만 안내</small></span><span class="av"><small>렌탈료</small>월 0원</span></div>
+    <div class="ai"><span class="ck">✓</span><span class="an">기본 설치비<small>설치 기사 방문 설치</small></span><span class="av">0원</span></div>
+    <div class="ai"><span class="ck">✓</span><span class="an">인터넷·TV·CCTV 묶음<small>함께 신청 시 현금 지원</small></span><span class="av"><small>최대</small>100만원</span></div>
+  </div>
 
   <form id="form" novalidate>
     <label class="f" for="f-name">이름</label>
@@ -822,6 +935,22 @@ body.side-open .sidetab{display:none}
       <span class="gamt"><small>월 최대</small>2.5만원</span>
       <span class="gl">렌탈료 할인</span></div></a>
   </div>
+</section>
+
+<!-- 1-1. 비교표 (경쟁사 장점 반영) -->
+<section class="why" id="why">
+  <span class="q">"현금 최대 ○○만원 준다더니…"</span>
+  <h2>막상 계약하니<br>조건이 다르셨나요?</h2>
+  <p class="lead">말뿐인 '최대'는 그만. 저희는 <b>설치 당일 현금</b>, <b>금액 먼저 공개</b>가 원칙입니다.</p>
+  <table class="cmp">
+    <tr><th></th><th class="them">흔한 렌탈 상담</th><th class="us">현대큐밍<br>렌탈센터</th></tr>
+    <tr><td class="k">지급 시점</td><td class="them">설치 후 몇 달 뒤, 조건부</td><td class="us">설치 당일 현금 입금</td></tr>
+    <tr><td class="k">지원 금액</td><td class="them">'최대' 금액만 강조</td><td class="us">모델별 금액을 상담 때 먼저 공개</td></tr>
+    <tr><td class="k">판매점 몫</td><td class="them">지원금에서 떼고 지급</td><td class="us">실적 채우기 전까지 몫 없이 전부</td></tr>
+    <tr><td class="k">카드 가입</td><td class="them">가입해야 혜택</td><td class="us">강요 없이 원하실 때만</td></tr>
+    <tr><td class="k">설치 후</td><td class="them">연락이 어려움</td><td class="us">혜택 수령 확인,<br>본사 공식 A/S 연결,<br>계약 후 상담까지 책임</td></tr>
+  </table>
+  <a class="btn btn-main js-apply" data-pos="비교표" href="#apply" style="margin-top:22px">내 지원금 먼저 확인하기</a>
 </section>
 
 <!-- 1-2. 현대렌탈케어 이달 행사 (본사 다이렉트몰 표기와 동일) -->
@@ -1017,12 +1146,13 @@ body.side-open .sidetab{display:none}
 
 <!-- 8. 신청 절차 -->
 <section id="steps">
-  <h2>신청은 이렇게 진행됩니다</h2>
-  <ol class="olist" style="margin-top:22px">
-    <li><b>상담 신청</b>아래 신청서를 남기시거나 전화를 주세요.</li>
-    <li><b>전화 안내</b>모델, 렌탈료, 받으실 지원금을 정확히 알려 드립니다.</li>
-    <li><b>설치</b>현대렌탈케어 설치 기사가 방문해 설치합니다.</li>
-    <li><b>지원금 지급</b>설치 당일 현금으로 보내 드립니다.</li>
+  <h2>상담부터 설치 후까지,<br>이렇게 챙겨 드려요</h2>
+  <ol class="olist care2" style="margin-top:22px">
+    <li><b>딱 맞는 정수기만 추천</b><small>가족 수·설치 공간·필요한 기능만 알려 주세요. 꼭 필요한 모델만 골라 드립니다.</small></li>
+    <li><b>내 상황에 가장 싼 조합</b><small>지원금·반값 행사·카드 할인을 비교해 드립니다. 카드는 원하실 때만 안내합니다.</small></li>
+    <li><b>설치 전 현장 확인</b><small>수도관 연결 같은 추가 공사가 필요한지 미리 확인해 알려 드립니다. 안내만 듣고 안 하셔도 출장비가 없습니다.</small></li>
+    <li><b>설치 당일 현금 지급</b><small>현대렌탈케어 기사님이 설치하는 날, 약속한 금액을 계좌로 보내 드립니다.</small></li>
+    <li><b>설치 후에도 끝까지</b><small>지원금 받으셨는지 확인하고, 고장·관리는 현대렌탈케어 본사 A/S로 바로 연결해 드립니다.</small></li>
   </ol>
 </section>
 
@@ -1062,6 +1192,7 @@ body.side-open .sidetab{display:none}
 
 <!-- 오른쪽 바로가기 (항상 따라다님) -->
 <button type="button" class="sidetab" id="sidetab" aria-expanded="false" aria-controls="sidemenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>바로가기</span></button>
+<button type="button" class="backtab" id="backtab" aria-label="아까 보던 곳으로"><span>↩</span><b>보던 곳</b></button>
 <div class="sideback" id="sideback"></div>
 <nav class="sidemenu" id="sidemenu" aria-label="바로가기 메뉴">
   <div class="sm-head"><b>바로가기</b><button type="button" id="sideclose" aria-label="닫기">✕</button></div>
@@ -1079,18 +1210,23 @@ body.side-open .sidetab{display:none}
   <a href="#etc" class="sm-main">그 밖의 렌탈 제품</a>
   <a href="#events" class="sm-main sm-hot">이벤트 혜택</a>
   <a href="#bundle" class="sm-main sm-hot">지원금 안내</a>
+  <a href="#why" class="sm-main">흔한 렌탈 상담과 비교</a>
   <a href="#faq" class="sm-main">자주 묻는 질문</a>
   <a href="#apply" class="sm-main sm-apply">상담 신청하기</a>
 </nav>
 
 <!-- 항상 떠 있는 버튼 -->
-<div class="dock"><div class="dockmsg"><p class="dt">정수기만 신청해도 이 혜택을 드립니다</p><div class="dbox">
-  <a href="#apply" class="js-apply" data-pos="하단고정_현금"><small>설치 당일</small><b>현금 최대 50만원</b><small>정수기만 신청 시</small></a>
-  <a href="#cards-dc"><small>제휴카드로 내면</small><b>렌탈료 월 0원</b><small>LOCA 카드 기준</small></a>
-</div></div><div>
-  <a class="btn btn-line js-call" data-pos="하단고정" href="#">전화</a>
-  <a class="btn btn-main js-apply" data-pos="하단고정" href="#apply">지원금 확인</a>
-</div></div>
+<div class="dock" id="dock">
+  <p class="dt2"><span class="nw">설치 당일 <em>현금 최대 50만원</em></span> · <span class="nw">제휴카드 발급받아 쓰시면 <i>렌탈료 월 0원</i></span></p>
+  <form class="dform" id="dform" novalidate>
+    <input type="text" id="d-name" autocomplete="name" placeholder="성함">
+    <input type="tel" id="d-phone" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 번호">
+    <button class="btn btn-main" type="submit" id="d-submit">지원금 확인</button>
+  </form>
+  <div class="dagree"><label><input type="checkbox" id="d-agree">[필수] 개인정보 수집·이용 동의</label><a href="#" id="open-privacy3">보기</a><a class="js-call" data-pos="하단고정" href="#">☎ 전화</a></div>
+  <div class="derr" id="d-err"></div>
+  <div class="ddone">신청이 접수되었습니다. 곧 전화드릴게요!</div>
+</div>
 
 <!-- 개인정보처리방침 -->
 <div class="modal" id="privacy"><div class="in">
@@ -1387,6 +1523,7 @@ body.side-open .sidetab{display:none}
   function openP(e){ e.preventDefault(); $("#privacy").style.display = "block"; }
   $("#open-privacy").addEventListener("click", openP);
   $("#open-privacy2").addEventListener("click", openP);
+  $("#open-privacy3").addEventListener("click", openP);
   $("#close-privacy").addEventListener("click", function(){ $("#privacy").style.display = "none"; });
   $("#privacy").addEventListener("click", function(e){ if(e.target === this) this.style.display = "none"; });
 
@@ -1420,6 +1557,7 @@ body.side-open .sidetab{display:none}
   function stopTimers(){ clearInterval(V.tick); clearTimeout(V.late); }
   function finish(){
     stopTimers();
+    $("#dock").classList.add("dok");
     track("form_submit", { position: V.p.position });
     var f = $("#form"); f.style.display = "none"; $("#done").style.display = "block";
     $("#done").scrollIntoView({ block: "center" });
@@ -1430,6 +1568,41 @@ body.side-open .sidetab{display:none}
     var btn = $("#submit"); btn.disabled = false; btn.textContent = "지원금 확인 신청";
     lockForm(false);
   }
+  /* 아까 보던 곳으로 (2026-12-06): 페이지 안 링크를 누르면 그 전 위치를 기억해 오른쪽 '보던 곳' 버튼으로 되돌아감 */
+  var backY = null;
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a || a.getAttribute("href") === "#" || a.closest("#sidemenu") && a.getAttribute("href") === "#top") return;
+    if(a.closest(".dock")) return;
+    backY = window.scrollY; $("#backtab").classList.add("on");
+  }, true);
+  $("#backtab").addEventListener("click", function(){
+    if(backY === null) return;
+    window.scrollTo({ top: backY, behavior: "smooth" }); backY = null; this.classList.remove("on");
+  });
+  /* 하단 신청칸: 평소엔 낮게, 누르면 커지고 동의 줄이 나타남 */
+  ["#d-name","#d-phone","#d-submit"].forEach(function(id){ var el=$(id); ["focus","pointerdown"].forEach(function(ev){ el.addEventListener(ev, function(){ $("#dock").classList.add("open"); }); }); });
+  /* 하단 고정 신청칸 (2026-12-06): 이름·번호·동의만 받고 본 신청서로 넘겨 같은 문자인증 진행 */
+  $("#d-phone").addEventListener("input", function(){
+    var d = this.value.replace(/[^0-9]/g, "").slice(0, 11);
+    this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + "-" + d.slice(3) : d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+  });
+  $("#dform").addEventListener("submit", function(e){
+    e.preventDefault();
+    var de = $("#d-err"), nm = $("#d-name").value.trim(), ph = digits($("#d-phone").value);
+    if(V.stage){ $("#codebox").scrollIntoView({ block: "center" }); return; }
+    if(!nm){ de.textContent = "성함을 적어 주세요."; $("#d-name").focus(); return; }
+    if(!/^010[2-9][0-9]{7}$/.test(ph)){ de.textContent = "휴대폰 번호(010)를 정확히 적어 주세요."; $("#d-phone").focus(); return; }
+    if(!$("#d-agree").checked){ de.textContent = "개인정보 수집·이용 동의에 체크해 주세요."; return; }
+    de.textContent = "";
+    var f = $("#form");
+    f.name.value = nm; f.phone.value = $("#d-phone").value; $("#f-agree").checked = true;
+    if(!$$("input[name=item]:checked", f).length) $("input[name=item][value='정수기']", f).checked = true;
+    lastPos = "하단고정_입력";
+    track("apply_click", { position: lastPos });
+    $("#apply").scrollIntoView({ block: "start" });
+    if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true }));
+  });
   $("#f-code").addEventListener("input", function(){ this.value = digits(this.value).slice(0, 4); });
   $("#btn-again").addEventListener("click", function(){ resetCode(); $("#f-phone").focus(); });
 
