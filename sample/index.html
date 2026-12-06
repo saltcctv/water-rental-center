@@ -744,7 +744,21 @@ body.side-open .sidetab{display:none}
 .dock.dok > div.ddone{display:block}
 .dock .dform{border:0;padding:0;background:none;box-shadow:none}
 body{padding-bottom:300px}
-@media(max-width:360px){.dock .dform{grid-template-columns:1fr 1.3fr;}.dock .dform .btn{grid-column:1 / -1}}
+
+/* 하단 고정칸 낮게 (2026-12-06) */
+.dock{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.dock .dt2{font-size:16px;line-height:1.25;margin-bottom:5px}
+.dock .dform{grid-template-columns:1fr 1.35fr 1.15fr;gap:6px}
+.dock .dform input{height:46px;font-size:17px;padding:0 10px;border-radius:10px}
+.dock .dform .btn{min-height:46px;height:46px;font-size:17px;padding:0 6px;border-radius:10px;white-space:nowrap}
+.dock .dagree{margin-top:5px;font-size:15px;flex-wrap:nowrap}
+.dock .dagree input{width:20px;height:20px}
+body{padding-bottom:130px}
+.dock .dagree{display:none}
+.dock.open .dagree{display:flex;flex-wrap:wrap}
+.dock.open .dform input,.dock.open .dform .btn{height:58px;min-height:58px;font-size:19px}
+.dock.open .dagree{font-size:16px}
+.dock.open .dagree input{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -1529,6 +1543,8 @@ body{padding-bottom:300px}
     var btn = $("#submit"); btn.disabled = false; btn.textContent = "지원금 확인 신청";
     lockForm(false);
   }
+  /* 하단 신청칸: 평소엔 낮게, 누르면 커지고 동의 줄이 나타남 */
+  ["#d-name","#d-phone","#d-submit"].forEach(function(id){ var el=$(id); ["focus","pointerdown"].forEach(function(ev){ el.addEventListener(ev, function(){ $("#dock").classList.add("open"); }); }); });
   /* 하단 고정 신청칸 (2026-12-06): 이름·번호·동의만 받고 본 신청서로 넘겨 같은 문자인증 진행 */
   $("#d-phone").addEventListener("input", function(){
     var d = this.value.replace(/[^0-9]/g, "").slice(0, 11);
