@@ -777,6 +777,12 @@ body{padding-bottom:130px}
 .hk.hkbox .krow{justify-content:flex-start;gap:22px}
 .hk.hkbox .krow .k3{text-align:center}
 @media(max-width:360px){.hk.hkbox{padding-left:16px}.hk.hkbox .krow{gap:14px}}
+.note a.cardlink{display:inline-block;margin-top:4px;font-size:18px;font-weight:900;color:var(--green-d);text-decoration:underline;text-underline-offset:3px}
+.backtab{position:fixed;right:0;top:calc(42% + 130px);z-index:40;display:none;flex-direction:column;align-items:center;gap:2px;width:34px;padding:10px 0 12px;border:0;border-radius:12px 0 0 12px;background:#D84315;color:#fff;font:inherit;cursor:pointer;box-shadow:-2px 2px 8px rgba(0,0,0,.2)}
+.backtab span{font-size:18px;line-height:1}
+.backtab b{writing-mode:vertical-rl;letter-spacing:3px;font-size:15px;font-weight:800}
+.backtab.on{display:flex}
+body.side-open .backtab{display:none}
 </style>
 </head>
 <body>
@@ -826,7 +832,7 @@ body{padding-bottom:130px}
       <span class="pc">+ 설치 당일 현금 최대 33만원</span>
     </div>
   </a>
-  <p class="note">현금 최대 50만원: 더퓨어 아이스 플로 60개월 약정 기준이며, 더퓨어 나노 S는 최대 33만원입니다. 월 0원: LOCA x 현대큐밍 카드 전월 150만원 이상 이용 시(월 렌탈료 2만 5천원 이하 제품). 현금 지원은 모델·약정에 따라 달라집니다. <a href="#cards-dc">카드별 할인 보기</a></p>
+  <p class="note">현금 최대 50만원: 더퓨어 아이스 플로 60개월 약정 기준이며, 더퓨어 나노 S는 최대 33만원입니다. 월 0원: LOCA x 현대큐밍 카드 전월 150만원 이상 이용 시(월 렌탈료 2만 5천원 이하 제품). 현금 지원은 모델·약정에 따라 달라집니다. <a class="cardlink" href="#cards-dc">카드별 할인 보기 ›</a></p>
 
   <div class="btns">
     <a class="btn btn-main js-apply" data-pos="첫화면" href="#apply">30초 신청 · 내 지원금 확인</a>
@@ -1186,6 +1192,7 @@ body{padding-bottom:130px}
 
 <!-- 오른쪽 바로가기 (항상 따라다님) -->
 <button type="button" class="sidetab" id="sidetab" aria-expanded="false" aria-controls="sidemenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>바로가기</span></button>
+<button type="button" class="backtab" id="backtab" aria-label="아까 보던 곳으로"><span>↩</span><b>보던 곳</b></button>
 <div class="sideback" id="sideback"></div>
 <nav class="sidemenu" id="sidemenu" aria-label="바로가기 메뉴">
   <div class="sm-head"><b>바로가기</b><button type="button" id="sideclose" aria-label="닫기">✕</button></div>
@@ -1561,6 +1568,18 @@ body{padding-bottom:130px}
     var btn = $("#submit"); btn.disabled = false; btn.textContent = "지원금 확인 신청";
     lockForm(false);
   }
+  /* 아까 보던 곳으로 (2026-12-06): 페이지 안 링크를 누르면 그 전 위치를 기억해 오른쪽 '보던 곳' 버튼으로 되돌아감 */
+  var backY = null;
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a || a.getAttribute("href") === "#" || a.closest("#sidemenu") && a.getAttribute("href") === "#top") return;
+    if(a.closest(".dock")) return;
+    backY = window.scrollY; $("#backtab").classList.add("on");
+  }, true);
+  $("#backtab").addEventListener("click", function(){
+    if(backY === null) return;
+    window.scrollTo({ top: backY, behavior: "smooth" }); backY = null; this.classList.remove("on");
+  });
   /* 하단 신청칸: 평소엔 낮게, 누르면 커지고 동의 줄이 나타남 */
   ["#d-name","#d-phone","#d-submit"].forEach(function(id){ var el=$(id); ["focus","pointerdown"].forEach(function(ev){ el.addEventListener(ev, function(){ $("#dock").classList.add("open"); }); }); });
   /* 하단 고정 신청칸 (2026-12-06): 이름·번호·동의만 받고 본 신청서로 넘겨 같은 문자인증 진행 */
