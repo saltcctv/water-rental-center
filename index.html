@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>현대큐밍 렌탈센터 | 현대렌탈케어 제품 판매점</title>
 <meta name="description" content="현대큐밍 정수기 렌탈 상담. 정수기와 인터넷, TV, CCTV를 함께 신청하면 현금 지원. 현대렌탈케어 제품 판매점.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -39,7 +39,10 @@ var CONFIG = {
   FORM_ENDPOINT: "https://script.google.com/macros/s/AKfycbwgcnP5OOmWVyokV--s5SZ0smZaGehY060LQAK9vWTYneM2fqtgrZWqOUfAh3j7ylFuzQ/exec",                  // 상담 신청 저장 주소 (구글 앱스 스크립트 웹앱 주소). 비어 있으면 샘플 모드
   // 문자인증 서버 (틱톡·메타 신청 화면과 같은 서버). 사장님 폰(MacroDroid)에서 4자리 인증번호를 보내고,
   // 인증이 맞으면 이 서버가 신청 내용을 위 FORM_ENDPOINT로 넘겨 정수기 상담 시트에 저장합니다. 비우면 인증 없이 바로 접수
-  OTP_ENDPOINT: "https://script.google.com/macros/s/AKfycbxlJ-TJxlVSynrMiJKsm9-gILv5AXoWnBjHAhu9PzV2NauttlIujBNFcByCRaskz4I/exec",
+  // 2026-12-06 사장님 요청: 신청이 없어 당분간 문자인증 끔 → 이름·번호·동의만 하면 바로 접수.
+  // 다시 켤 때는 아래 OTP_ENDPOINT 에 OTP_ENDPOINT_SAVED 값을 다시 넣으면 됩니다
+  OTP_ENDPOINT: "",
+  OTP_ENDPOINT_SAVED: "https://script.google.com/macros/s/AKfycbxlJ-TJxlVSynrMiJKsm9-gILv5AXoWnBjHAhu9PzV2NauttlIujBNFcByCRaskz4I/exec",
   CODE_LIFE: 300,                     // 인증번호 유효 시간(초) — 서버와 같게
 
   // 추적 코드 ID — 비어 있으면 해당 코드는 실행되지 않습니다
@@ -783,6 +786,19 @@ body{padding-bottom:130px}
 .backtab b{writing-mode:vertical-rl;letter-spacing:3px;font-size:15px;font-weight:800}
 .backtab.on{display:flex}
 body.side-open .backtab{display:none}
+/* 입력 모드 (2026-12-06): 폰에서 하단 이름·번호 칸을 누르면 신청칸이 화면 맨 위로 올라가 자판에 가리지 않게 */
+.dock .kx{display:none}
+.dock.kbd{top:0;bottom:auto;border-top:0;border-bottom:3px solid var(--green);padding:12px 14px 14px;box-shadow:0 0 0 200vmax rgba(0,0,0,.6);transform:translateY(var(--vvt,0px))}
+.dock.kbd .kx{display:flex;max-width:696px;margin:0 auto 8px;align-items:center;justify-content:space-between;font-size:20px;font-weight:900;color:var(--ink)}
+.dock.kbd .kx button{border:0;background:#EEF1F0;border-radius:10px;font-size:17px;font-weight:800;padding:8px 14px;color:var(--ink)}
+.dock.kbd .dt2{display:none}
+.dock.kbd .dform{grid-template-columns:1fr;gap:8px}
+.dock.kbd .dform input,.dock.kbd .dform .btn{height:56px;min-height:56px;font-size:21px}
+.dock.kbd .dagree{display:flex;margin-top:10px;font-size:17px}
+.dock.kbd .dagree input{width:26px;height:26px}
+.dock.kbd .dagree .js-call{display:none}
+.dock.kbd .derr{font-size:17px}
+body.typing .sidetab,body.typing #backtab{display:none}
 </style>
 </head>
 <body>
@@ -1217,6 +1233,7 @@ body.side-open .backtab{display:none}
 
 <!-- 항상 떠 있는 버튼 -->
 <div class="dock" id="dock">
+  <div class="kx"><span>지원금 확인 신청</span><button type="button" id="d-close">닫기 ✕</button></div>
   <p class="dt2"><span class="nw">설치 당일 <em>현금 최대 50만원</em></span> · <span class="nw">제휴카드 발급받아 쓰시면 <i>렌탈료 월 0원</i></span></p>
   <form class="dform" id="dform" novalidate>
     <input type="text" id="d-name" autocomplete="name" placeholder="성함">
@@ -1646,7 +1663,19 @@ body.side-open .backtab{display:none}
     window.scrollTo({ top: backY, behavior: "smooth" }); backY = null; this.classList.remove("on");
   });
   /* 하단 신청칸: 평소엔 낮게, 누르면 커지고 동의 줄이 나타남 */
-  ["#d-name","#d-phone","#d-submit"].forEach(function(id){ var el=$(id); ["focus","pointerdown"].forEach(function(ev){ el.addEventListener(ev, function(){ $("#dock").classList.add("open"); }); }); });
+  ["#d-name","#d-phone","#d-submit"].forEach(function(id){ var el=$(id); (id === "#d-submit" ? ["focus","pointerdown"] : ["focus"]).forEach(function(ev){ el.addEventListener(ev, function(){ $("#dock").classList.add("open"); }); }); });
+  /* 입력 모드: 폰(손가락 화면)에서만. 닫기·바깥 누름·신청 진행 시 원래대로 */
+  var TOUCH = (window.matchMedia && matchMedia("(pointer:coarse)").matches) || navigator.maxTouchPoints > 0 || "ontouchstart" in window;
+  function vvSync(){
+    var d = $("#dock"); if(!d.classList.contains("kbd") || !window.visualViewport) return;
+    d.style.setProperty("--vvt", Math.max(0, visualViewport.offsetTop) + "px");
+  }
+  if(window.visualViewport){ visualViewport.addEventListener("resize", vvSync); visualViewport.addEventListener("scroll", vvSync); }
+  function kbdOn(){ if(!TOUCH) return; var d = $("#dock"); if(!d.classList.contains("kbd")){ d.classList.add("kbd", "open"); document.body.classList.add("typing"); vvSync(); } }
+  function kbdOff(){ var d = $("#dock"); d.classList.remove("kbd"); document.body.classList.remove("typing"); d.style.removeProperty("--vvt"); }
+  ["#d-name","#d-phone"].forEach(function(id){ $(id).addEventListener("focus", kbdOn); });
+  $("#d-close").addEventListener("click", function(){ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); kbdOff(); });
+  document.addEventListener("pointerdown", function(e){ var d = $("#dock"); if(d.classList.contains("kbd") && !d.contains(e.target) && !$("#privacy").contains(e.target)) kbdOff(); });
   /* 하단 고정 신청칸 (2026-12-06): 이름·번호·동의만 받고 본 신청서로 넘겨 같은 문자인증 진행 */
   $("#d-phone").addEventListener("input", function(){
     var d = this.value.replace(/[^0-9]/g, "").slice(0, 11);
@@ -1661,6 +1690,8 @@ body.side-open .backtab{display:none}
     if(!/^010[2-9][0-9]{7}$/.test(ph)){ de.textContent = "휴대폰 번호(010)를 정확히 적어 주세요."; $("#d-phone").focus(); return; }
     if(!$("#d-agree").checked){ de.textContent = "개인정보 수집·이용 동의에 체크해 주세요."; return; }
     de.textContent = "";
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    kbdOff();
     var f = $("#form");
     f.name.value = nm; f.phone.value = $("#d-phone").value; $("#f-agree").checked = true;
     if(!$$("input[name=item]:checked", f).length) $("input[name=item][value='정수기']", f).checked = true;
@@ -1695,7 +1726,8 @@ body.side-open .backtab{display:none}
 
     if(!C.OTP_ENDPOINT){   /* 인증 서버가 없으면 예전처럼 바로 접수 */
       btn.disabled = true; btn.textContent = "보내는 중…";
-      send(p).then(finish).catch(function(){ btn.disabled = false; btn.textContent = "지원금 확인 신청"; $("#e-send").textContent = "전송이 되지 않았습니다. " + C.PHONE + " 로 전화 주세요."; });
+      vlog("인증없이접수", p.items + " · " + secs() + "초");
+      send(p).then(function(){ vlog("신청완료", "인증없음 · " + secs() + "초"); finish(); }).catch(function(){ vlog("접수실패", "서버연결안됨"); btn.disabled = false; btn.textContent = "지원금 확인 신청"; $("#e-send").textContent = "전송이 되지 않았습니다. " + C.PHONE + " 로 전화 주세요."; });
       return;
     }
 
