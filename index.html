@@ -1519,6 +1519,71 @@ body.side-open .backtab{display:none}
     track(isCall ? "call_click" : "apply_click", { position: pos });
   });
 
+  /* ---------- 방문 추적 (2026-12-06) ----------
+     '정수기 클릭기록' 탭에 같은 방식(버튼·위치 칸)으로 한 줄씩 남깁니다.
+     위치 칸 맨 앞 [abcd] = 같은 방문자 표시. 사장님 폰은 주소 뒤에 ?me=1 로 한 번 열면 [본인]으로 표시됩니다 */
+  var VS = (function(){
+    var id = "", me = false, src = "";
+    try {
+      var q = new URLSearchParams(location.search);
+      if(q.get("me") === "1") localStorage.setItem("wr_me", "1");
+      if(q.get("me") === "0") localStorage.removeItem("wr_me");
+      me = localStorage.getItem("wr_me") === "1";
+      id = sessionStorage.getItem("wr_vid") || "";
+      if(!id){ id = Math.random().toString(36).slice(2, 6); sessionStorage.setItem("wr_vid", id); }
+      src = sessionStorage.getItem("wr_src") || "";
+      if(!src){
+        var kw = q.get("n_query") || q.get("n_keyword") || q.get("query") || "";
+        var ref = document.referrer || "", host = "";
+        try { host = ref ? new URL(ref).hostname : ""; } catch(e){}
+        if(q.get("n_media") || q.get("n_ad") || q.get("n_ad_group") || /naver/i.test(host)) src = "네이버" + (q.get("n_media") || q.get("n_ad") ? "광고" : "");
+        else if(q.get("fbclid") || /facebook|instagram/i.test(host)) src = "메타";
+        else if(q.get("gclid") || /google/i.test(host)) src = "구글";
+        else if(/daum|kakao/i.test(host)) src = "다음";
+        else src = host ? host : "직접";
+        if(kw) src += " 검색어:" + kw;
+        if(q.get("n_rank")) src += " 순위:" + q.get("n_rank");
+        sessionStorage.setItem("wr_src", src);
+      }
+    } catch(e){ id = id || "x"; }
+    return { id: id, me: me, src: src, t0: Date.now(), maxPct: 0, sent: {} };
+  })();
+  function vlog(what, detail, once){
+    if(once){ if(VS.sent[what]) return; VS.sent[what] = 1; }
+    var p = base("click");
+    p.button = what;
+    p.position = "[" + (VS.me ? "본인" : VS.id) + "] " + (detail || "");
+    try { send(p); } catch(e){}
+  }
+  function secs(){ return Math.round((Date.now() - VS.t0) / 1000); }
+  /* 1) 들어옴 — 첫 방문 때 한 번 */
+  var firstVisit = false;
+  try { firstVisit = !sessionStorage.getItem("wr_in"); sessionStorage.setItem("wr_in", "1"); } catch(e){ firstVisit = true; }
+  if(firstVisit) vlog("들어옴", VS.src);
+  /* 2) 얼마나 내려 봤는지 */
+  function pct(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    return h > 0 ? Math.min(100, Math.round(window.scrollY / h * 100)) : 100;
+  }
+  window.addEventListener("scroll", function(){
+    var v = pct(); if(v > VS.maxPct) VS.maxPct = v;
+    [25, 50, 75, 100].forEach(function(m){ if(VS.maxPct >= m) vlog("내려봄" + m + "%", secs() + "초", true); });
+  }, { passive: true });
+  /* 3) 나감 — 화면을 떠날 때 머문 시간·깊이 */
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") vlog("나감", secs() + "초 머묾 · " + VS.maxPct + "%까지 봄");
+  });
+  /* 4) 신청칸 입력 시작 */
+  ["#f-name", "#f-phone", "#f-area", "#d-name", "#d-phone"].forEach(function(s){
+    var el = $(s); if(!el) return;
+    el.addEventListener("focus", function(){ vlog("입력시작", (s.indexOf("#d-") === 0 ? "하단칸 " : "신청서 ") + s.replace(/#[fd]-/, "") + " · " + secs() + "초", true); });
+  });
+  /* 하단 '지원금 확인' 버튼 누름 (빈칸이어도 기록) */
+  $("#d-submit").addEventListener("pointerdown", function(){
+    var nm = $("#d-name").value.trim(), ph = digits($("#d-phone").value);
+    vlog("하단버튼", (nm ? "이름O" : "이름X") + " · " + (ph.length >= 10 ? "번호O" : "번호X") + " · " + ($("#d-agree").checked ? "동의O" : "동의X"));
+  });
+
   /* ---------- 개인정보처리방침 창 ---------- */
   function openP(e){ e.preventDefault(); $("#privacy").style.display = "block"; }
   $("#open-privacy").addEventListener("click", openP);
@@ -1591,6 +1656,7 @@ body.side-open .backtab{display:none}
     e.preventDefault();
     var de = $("#d-err"), nm = $("#d-name").value.trim(), ph = digits($("#d-phone").value);
     if(V.stage){ $("#codebox").scrollIntoView({ block: "center" }); return; }
+    if(!nm || !/^010[2-9][0-9]{7}$/.test(ph) || !$("#d-agree").checked) vlog("하단칸오류", !nm ? "성함 없음" : !/^010[2-9][0-9]{7}$/.test(ph) ? "번호 틀림" : "동의 안 함");
     if(!nm){ de.textContent = "성함을 적어 주세요."; $("#d-name").focus(); return; }
     if(!/^010[2-9][0-9]{7}$/.test(ph)){ de.textContent = "휴대폰 번호(010)를 정확히 적어 주세요."; $("#d-phone").focus(); return; }
     if(!$("#d-agree").checked){ de.textContent = "개인정보 수집·이용 동의에 체크해 주세요."; return; }
@@ -1618,7 +1684,7 @@ body.side-open .backtab{display:none}
     err("item", items.length ? "" : "관심 상품을 하나 이상 골라 주세요.");
     err("area", "");
     err("agree", $("#f-agree").checked ? "" : "개인정보 수집·이용에 동의해 주세요.");
-    if(!ok) return;
+    if(!ok){ vlog("신청서오류", $$(".err", f).map(function(x){ return x.textContent; }).filter(Boolean).join(" / ").slice(0, 80)); return; }
     if(f.company.value) return;   /* 자동 프로그램 차단 */
 
     var p = base("lead");
@@ -1634,11 +1700,13 @@ body.side-open .backtab{display:none}
     }
 
     V.busy = true; btn.disabled = true; btn.textContent = "인증번호 문자 보내는 중…";
+    vlog("인증문자요청", p.items + " · " + secs() + "초");
     otp({ type: "wr_code", name: name, phone: f.phone.value, dev: devId(), hp: f.company.value }).then(function(r){
       V.busy = false;
       if(!r || !r.ok){
         btn.disabled = false; btn.textContent = "지원금 확인 신청";
         var why = r && r.reason, call = " 전화로 문의해 주세요 ☎ " + C.PHONE;
+        vlog("인증문자실패", why || "이유모름");
         $("#e-send").textContent =
           why === "bad_phone" ? "휴대폰 번호를 다시 확인해 주세요." :
           why === "limit_phone" ? "이 번호는 오늘 인증번호를 3번 받으셨습니다." + call :
@@ -1663,6 +1731,7 @@ body.side-open .backtab{display:none}
     }).catch(function(){
       V.busy = false; btn.disabled = false; btn.textContent = "지원금 확인 신청";
       $("#e-send").textContent = "인증번호 문자를 보내지 못했습니다. 전화로 문의해 주세요 ☎ " + C.PHONE;
+      vlog("인증문자실패", "서버연결안됨");
     });
   });
 
@@ -1673,8 +1742,9 @@ body.side-open .backtab{display:none}
     var b = this; V.busy = true; b.disabled = true; b.textContent = "확인 중…"; $("#e-code").textContent = "";
     otp({ type: "wr_verify", phone: V.p.phone, code: code, dev: devId(), lead: V.p }).then(function(r){
       V.busy = false; b.textContent = "인증하고 신청 완료";
-      if(r && r.ok){ finish(); return; }
+      if(r && r.ok){ vlog("신청완료", secs() + "초"); finish(); return; }
       var why = r && r.reason;
+      vlog("인증실패", why || "이유모름");
       if(why === "wrong"){ b.disabled = false; $("#e-code").textContent = "인증번호가 맞지 않습니다" + (r.left ? " (남은 기회 " + r.left + "번)" : ""); $("#f-code").value = ""; $("#f-code").focus(); }
       else if(why === "retry"){ $("#e-code").textContent = "5번 틀리셨습니다. 아래 버튼으로 인증번호를 다시 받아 주세요"; }
       else if(why === "expired"){ $("#e-code").textContent = "시간이 지났습니다. 아래 버튼으로 인증번호를 다시 받아 주세요"; }
@@ -1682,6 +1752,7 @@ body.side-open .backtab{display:none}
     }).catch(function(){
       V.busy = false; b.disabled = false; b.textContent = "인증하고 신청 완료";
       $("#e-code").textContent = "접수가 되지 않았습니다. 전화로 문의해 주세요 ☎ " + C.PHONE;
+      vlog("인증실패", "서버연결안됨");
     });
   });
   route();
