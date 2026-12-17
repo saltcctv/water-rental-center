@@ -17,6 +17,7 @@ var CONFIG = {
   SITE_TAG: "현대렌탈케어 제품 판매점",
 
   PHONE: "1522-3279",                 // 상담 전화
+  PHONE_DAANGN: "1522-0687",          // 당근 광고(utm_source=daangn)로 온 손님에게 보이는 전화 (2026-12-17)
   HOURS: "전화 상담 평일 10시~19시",    // 상담 가능 시간
   HOURS_AFTER: "그 외 시간에는 신청서를 남겨 주시면 다음 영업일에 전화드립니다.",
 
@@ -1279,6 +1280,20 @@ body{padding-bottom:160px}
 <script>
 (function(){
   var C = CONFIG;
+  /* 2026-12-17 당근 광고로 온 손님은 전화번호를 1522-0687로 (걸려 온 번호로 당근 손님인지 알기 위해) */
+  try {
+    var src0 = new URLSearchParams(location.search).get("utm_source") || "";
+    if(!src0 && !fromNaver()) src0 = JSON.parse(sessionStorage.getItem("hq_utm") || "{}").utm_source || "";
+    if(C.PHONE_DAANGN && /daangn|karrot/i.test(src0)) C.PHONE = C.PHONE_DAANGN;
+  } catch(e){}
+  /* 네이버 광고(자동 추적 n_…)나 네이버 검색에서 들어왔는지 */
+  function fromNaver(){
+    try {
+      var q = new URLSearchParams(location.search), host = "";
+      try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch(e){}
+      return !!(q.get("n_media") || q.get("n_ad") || q.get("n_ad_group") || /(^|\.)naver\.com$/i.test(host));
+    } catch(e){ return false; }
+  }
   function $(s, r){ return (r||document).querySelector(s); }
   function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
   function won(n){ return n.toLocaleString("ko-KR"); }
@@ -1392,6 +1407,7 @@ body{padding-bottom:160px}
     var saved = JSON.parse(sessionStorage.getItem("hq_utm") || "{}");
     var q = new URLSearchParams(location.search), found = false;
     UTM_KEYS.forEach(function(k){ if(q.get(k)){ utm[k] = q.get(k); found = true; } });
+    if(!utm.utm_source && fromNaver()){ utm.utm_source = "naver"; found = true; }   /* 2026-12-17 네이버 손님 표시 */
     if(found) sessionStorage.setItem("hq_utm", JSON.stringify(utm)); else utm = saved;
   } catch(e) {
     try { var q2 = new URLSearchParams(location.search); UTM_KEYS.forEach(function(k){ if(q2.get(k)) utm[k] = q2.get(k); }); } catch(e2){}
