@@ -1534,7 +1534,7 @@ body.typing .sidetab,body.typing #backtab{display:none}
     var pos = a.getAttribute("data-pos") || "";
     var isCall = a.classList.contains("js-call");
     if(!isCall) lastPos = pos;
-    var p = base("click"); p.button = isCall ? "전화" : "지원금 확인"; p.position = pos;
+    var p = base("click"); p.button = isCall ? "전화" : "지원금 확인"; p.position = "[" + (VS.me ? "본인" : VS.id) + "] " + pos;   /* 2026-12-17 어느 손님이 눌렀는지 */
     send(p);
     track(isCall ? "call_click" : "apply_click", { position: pos });
   });
