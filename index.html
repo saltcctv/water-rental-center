@@ -924,7 +924,7 @@ body{padding-bottom:160px}
     <input type="checkbox" id="f-agree" checked hidden>
     <div class="err" id="e-agree"></div>
 
-    <button class="btn btn-main" type="submit" id="submit" style="margin-top:14px">동의하고 상담 받기</button>
+    <button class="btn btn-main" type="submit" id="submit" style="margin-top:14px">동의하고 지원금 확인</button>
     <p class="agree2"><a href="#" id="open-privacy">개인정보 수집·이용 동의 보기</a><span class="small">수집 항목: 이름, 연락처, 관심 상품, 설치 지역 / 목적: 렌탈 상담 / 보유: 상담 종료 후 1년</span></p>
     <div class="err" id="e-send" style="text-align:center"></div>
 
@@ -1254,7 +1254,7 @@ body{padding-bottom:160px}
   <form class="dform" id="dform" novalidate>
     <input type="text" id="d-name" autocomplete="name" placeholder="성함(선택)">
     <input type="tel" id="d-phone" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 번호">
-    <button class="btn btn-main" type="submit" id="d-submit"><span class="nw">동의하고</span> <span class="nw">상담 받기</span></button>
+    <button class="btn btn-main" type="submit" id="d-submit"><span class="nw">동의하고</span> <span class="nw">지원금 확인</span></button>
   </form>
   <div class="dagree"><input type="checkbox" id="d-agree" checked hidden><a href="#" id="open-privacy3">개인정보 수집·이용 동의 보기</a><a class="js-call" data-pos="하단고정" href="#">☎ 전화</a></div>
   <div class="derr" id="d-err"></div>
@@ -1664,7 +1664,7 @@ body{padding-bottom:160px}
   function resetCode(){
     stopTimers(); V.stage = 0; V.busy = false;
     $("#codebox").style.display = "none"; $("#submit").style.display = "";
-    var btn = $("#submit"); btn.disabled = false; btn.textContent = "동의하고 상담 받기";
+    var btn = $("#submit"); btn.disabled = false; btn.textContent = "동의하고 지원금 확인";
     lockForm(false);
   }
   /* 아까 보던 곳으로 (2026-12-06): 페이지 안 링크를 누르면 그 전 위치를 기억해 오른쪽 '보던 곳' 버튼으로 되돌아감 */
@@ -1749,7 +1749,7 @@ body{padding-bottom:160px}
     if(!C.OTP_ENDPOINT){   /* 인증 서버가 없으면 예전처럼 바로 접수 */
       btn.disabled = true; btn.textContent = "보내는 중…";
       vlog("인증없이접수", p.items + " · " + secs() + "초");
-      send(p).then(function(){ vlog("신청완료", "인증없음 · " + secs() + "초"); finish(); }).catch(function(){ vlog("접수실패", "서버연결안됨"); btn.disabled = false; btn.textContent = "동의하고 상담 받기"; $("#e-send").textContent = "전송이 되지 않았습니다. " + C.PHONE + " 로 전화 주세요."; });
+      send(p).then(function(){ vlog("신청완료", "인증없음 · " + secs() + "초"); finish(); }).catch(function(){ vlog("접수실패", "서버연결안됨"); btn.disabled = false; btn.textContent = "동의하고 지원금 확인"; $("#e-send").textContent = "전송이 되지 않았습니다. " + C.PHONE + " 로 전화 주세요."; });
       return;
     }
 
@@ -1758,7 +1758,7 @@ body{padding-bottom:160px}
     otp({ type: "wr_code", name: name, phone: f.phone.value, dev: devId(), hp: f.company.value }).then(function(r){
       V.busy = false;
       if(!r || !r.ok){
-        btn.disabled = false; btn.textContent = "동의하고 상담 받기";
+        btn.disabled = false; btn.textContent = "동의하고 지원금 확인";
         var why = r && r.reason, call = " 전화로 문의해 주세요 ☎ " + C.PHONE;
         vlog("인증문자실패", why || "이유모름");
         $("#e-send").textContent =
@@ -1783,7 +1783,7 @@ body{padding-bottom:160px}
       V.tick = setInterval(function(){ left--; if(left <= 0){ clearInterval(V.tick); $("#code-timer").textContent = "시간이 지났습니다. 인증번호를 다시 받아 주세요"; $("#btn-verify").disabled = true; return; } show(); }, 1000);
       V.late = setTimeout(function(){ if(digits($("#f-code").value).length < 4) $("#code-late").style.display = "block"; }, 30000);
     }).catch(function(){
-      V.busy = false; btn.disabled = false; btn.textContent = "동의하고 상담 받기";
+      V.busy = false; btn.disabled = false; btn.textContent = "동의하고 지원금 확인";
       $("#e-send").textContent = "인증번호 문자를 보내지 못했습니다. 전화로 문의해 주세요 ☎ " + C.PHONE;
       vlog("인증문자실패", "서버연결안됨");
     });
