@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>설치 사진 올리기 · 후기 쓰기 | 현대큐밍 렌탈센터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--green:#00796B;--green-d:#005F54;--green-l:#E6F4F1;--ink:#1B1F23;--sub:#4A545E;--line:#C9D0D6;--red:#D84315}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:20px;line-height:1.55;color:var(--ink);background:#F6F8F9;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:640px;margin:0 auto;background:#fff;min-height:100vh;padding:0 20px 60px}
+.top{margin:0 -20px;padding:14px 20px;border-bottom:1px solid #E3E7EB;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.top a{color:var(--green-d);text-decoration:none}
+h1{font-size:31px;line-height:1.3;margin:26px 0 8px;letter-spacing:-.6px}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:25px;line-height:1.35;margin:36px 0 10px}
+p.s{color:var(--sub);font-size:19px}
+.shot{display:grid;gap:14px;margin-top:8px}
+.slot{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;background:#fff}
+.slot .pic{width:118px;height:118px;border-radius:12px;background:var(--green-l);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slot .pic img{width:100%;height:100%;object-fit:cover}
+.slot svg{width:92px;height:92px}
+.slot b{display:block;font-size:22px;line-height:1.3}
+.slot span{display:block;font-size:18px;color:var(--sub);line-height:1.4}
+.slot i{font-style:normal;display:inline-block;margin-top:6px;font-size:18px;font-weight:800;color:var(--green-d)}
+.slot.on{border-color:var(--green)}
+.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.slot:focus-within{outline:3px solid #7CC4B9}
+.tip{margin-top:14px;background:#FFF6DF;border-radius:14px;padding:14px 16px;font-size:18px}
+label.f{display:block;font-weight:800;margin:20px 0 8px}
+label.f small{font-weight:500;color:var(--sub);font-size:17px}
+input[type=text],input[type=tel],select,textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:0 16px;height:64px;font:inherit;font-size:21px;background:#fff;color:var(--ink)}
+textarea{height:210px;padding:14px 16px;line-height:1.55;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green)}
+.ck{display:grid;grid-template-columns:32px 1fr;gap:12px;margin-top:20px;font-size:19px;cursor:pointer}
+.ck input{width:30px;height:30px;accent-color:var(--green)}
+.ck small{display:block;font-size:17px;color:var(--sub)}
+.btn{display:block;width:100%;min-height:70px;margin-top:22px;border:0;border-radius:16px;background:var(--green);color:#fff;font:inherit;font-size:24px;font-weight:800;cursor:pointer}
+.btn:disabled{background:#8FA5A1}
+.err{color:#B3261E;font-weight:700;font-size:19px;margin-top:12px}
+.err:empty{display:none}
+.ok{margin-top:24px;border:2px solid var(--green);background:var(--green-l);border-radius:18px;padding:20px}
+.ok b{display:block;font-size:25px;line-height:1.35}
+.q{list-style:none}
+.q li{border-left:5px solid var(--green);padding:4px 0 4px 14px;margin:10px 0;font-weight:700}
+.eg{background:#F3F6F8;border-radius:14px;padding:16px;margin:16px 0}
+.eg b{display:block;font-size:18px;color:var(--sub)}
+.cnt{text-align:right;font-size:18px;color:var(--sub);margin-top:6px}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid #E3E7EB;font-size:17px;color:var(--sub)}
+.foot a{color:var(--green-d)}
+[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>현대큐밍 렌탈센터</span><a href="tel:15223279">☎ 1522-3279</a></div>
+
+  <div class="tip" id="prac" hidden style="font-weight:800;background:#FFE9A8">연습 화면입니다. 지금은 사진과 글이 저장되지 않습니다.</div>
+
+  <form id="s1" novalidate>
+    <h1>설치 사진과 후기를 올리시면<br><em>확인 후 사은품 입금</em></h1>
+    <p class="s">정수기 설치를 축하드립니다. 사진 3장과 두 줄이면 됩니다.</p>
+
+    <h2>1. 설치 사진 올리기</h2>
+    <div class="shot" id="shot"></div>
+    <p class="tip">얼굴, 집 주소, 전화번호가 나오지 않게 찍어 주세요.</p>
+
+    <h2>2. 설치 후기 두 줄 쓰기</h2>
+    <p class="s">좋은 점도 아쉬운 점도 솔직하게 적어 주세요.</p>
+    <ul class="q"><li>안내받으신 조건과 똑같았나요?</li><li>설치 기사님은 어떠셨나요?</li><li>써 보니 어떠세요?</li></ul>
+    <div class="eg"><b>이렇게 써 주시면 됩니다 (예시)</b>상담 때 들은 조건 그대로 설치됐어요. 기사님이 싱크대 정리까지 해 주셨고, 폭이 좁아서 주방이 넓어 보입니다.</div>
+    <textarea id="text" maxlength="1000" aria-label="설치 후기" placeholder="여기에 적어 주세요"></textarea>
+    <div class="cnt" id="cnt">두 줄 이상 적어 주세요</div>
+
+    <h2>3. 신청하신 분</h2>
+    <label class="f" for="name">이름</label><input type="text" id="name" autocomplete="name">
+    <label class="f" for="phone">휴대폰 번호</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
+    <label class="f" for="model">정수기 모델</label>
+    <select id="model"><option value="기타 정수기">잘 모르겠어요</option><option>더퓨어 나노 S 카운터</option><option>더퓨어 나노 S 스탠드</option><option>딜라이트2 직수형</option><option>딜라이트 아이스</option><option>더퓨어 베이직</option><option>더퓨어 아이스 플로</option><option value="기타 정수기">다른 모델</option></select>
+    <label class="f" for="area">지역 <small>(시·구까지만)</small></label><input type="text" id="area" placeholder="예: 경기 성남시">
+    <input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ck"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다 (필수)<small>항목: 이름, 휴대폰 번호, 모델, 지역, 설치 사진, 후기 / 목적: 설치 확인과 사은품 입금, 후기 게시 / 보유: 1년</small></span></label>
+    <label class="ck"><input type="checkbox" id="pub"><span>사진과 후기를 홈페이지에 올리는 것에 동의합니다<small>이름은 김*수처럼 가리고, 모델·지역·설치한 달·받으신 사은품 금액과 “현금 사은품을 받고 작성한 후기” 표시가 함께 나옵니다. 전화번호는 나오지 않습니다. 언제든 전화 주시면 내려 드립니다.</small></span></label>
+    <p class="tip">홈페이지에 올리는 것을 원하지 않으시면 1522-3279로 전화 주세요.</p>
+    <div class="err" id="e1" role="alert"></div>
+    <button class="btn" id="b1">사진과 후기 보내기</button>
+  </form>
+
+  <div id="s3" hidden>
+    <div class="ok" style="margin-top:40px"><b>잘 받았습니다. 감사합니다</b>담당 직원이 확인하고 사은품을 입금해 드리겠습니다. 정수기 쓰시다 불편한 점이 있으면 언제든 전화 주세요.</div>
+    <a class="btn" style="text-align:center;text-decoration:none;line-height:70px" href="tel:15223279">☎ 1522-3279</a>
+  </div>
+
+  <div class="foot">오케이(OK) CCTV · 대표 이호혁 · 사업자등록번호 560-13-01888<br>현대렌탈케어 제품 판매점 · <a href="/privacy/">개인정보처리방침</a></div>
+</div>
+<script>
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbwTFSCwy1nH14qbePJQfeSHEZt_FDIAjx6MWHosRzJ1S1ysL4DvuV1LSosem_LAO5KqKQ/exec";   /* 비어 있으면 연습 모드: 아무 데도 저장하지 않습니다 */
+  var $ = function(i){ return document.getElementById(i); };
+  var body = '<rect x="38" y="14" width="24" height="70" rx="4" fill="#fff" stroke="#00796B" stroke-width="3"/><rect x="43" y="20" width="14" height="8" rx="2" fill="#7CC4B9"/><path d="M50 40v7" stroke="#00796B" stroke-width="4"/>';
+  var SLOTS = [
+    ["가까이서 한 장", "정수기 정면이 꽉 차게", body],
+    ["멀리서 한 장", "주방이나 사무실 전체가 보이게", '<path d="M6 62h88M6 62V20h88v42M14 62v24h72V62" fill="none" stroke="#00796B" stroke-width="3"/><rect x="62" y="34" width="12" height="28" rx="2" fill="#fff" stroke="#00796B" stroke-width="3"/><rect x="16" y="28" width="26" height="16" fill="#7CC4B9"/>'],
+    ["물 받는 모습", "컵에 물을 받으면서", body + '<path d="M50 47v14" stroke="#4AA3DF" stroke-width="4"/><path d="M42 60h16l-2 18H44z" fill="#CDE9F8" stroke="#00796B" stroke-width="3"/>'],
+    ["한 장 더", "마음에 드는 모습으로 (안 올리셔도 됩니다)", '<path d="M50 28v44M28 50h44" stroke="#00796B" stroke-width="6" stroke-linecap="round"/>']
+  ];
+  if(!API) $("prac").hidden = false;
+  var pics = [null, null, null, null], loading = 0;
+
+  $("shot").innerHTML = SLOTS.map(function(s, i){
+    return '<label class="slot" id="sl' + i + '"><input type="file" accept="image/*" data-i="' + i + '"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true">' + s[2] + '</svg></div><div><b>' + (i + 1) + '. ' + s[0] + '</b><span>' + s[1] + '</span><i>사진 고르기 ›</i></div></label>';
+  }).join("");
+
+  $("shot").addEventListener("change", function(e){
+    var i = +e.target.getAttribute("data-i"), f = e.target.files && e.target.files[0], sl = $("sl" + i);
+    if(!f) return;
+    loading++; sl.querySelector("i").textContent = "불러오는 중…"; $("e1").textContent = "";
+    shrink(f).then(function(u){
+      pics[i] = u; sl.classList.add("on");
+      sl.querySelector(".pic").innerHTML = '<img alt="고른 사진" src="' + u + '">';
+      sl.querySelector("i").textContent = "✓ 됐습니다 (바꾸려면 누르기)";
+    }).catch(function(){
+      sl.querySelector("i").textContent = pics[i] ? "✓ 됐습니다 (바꾸려면 누르기)" : "사진 고르기 ›";
+      $("e1").textContent = (i + 1) + "번 사진을 열지 못했습니다. 다른 사진으로 골라 주세요.";
+    }).then(function(){ loading--; e.target.value = ""; });
+  });
+
+  /* 휴대폰 사진을 줄여서 보냅니다. 다시 그리면서 사진 속 위치정보(GPS)도 지워집니다 */
+  function shrink(f){
+    return new Promise(function(ok, no){
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function(){
+        var k = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", .82));
+      };
+      im.onerror = function(){ URL.revokeObjectURL(u); no(); };
+      im.src = u;
+    });
+  }
+  function fmt(el){ el.addEventListener("input", function(){ var d = el.value.replace(/\D/g, "").slice(0, 11); el.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + "-" + d.slice(3) : d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4); }); }
+  fmt($("phone"));
+  function goodPhone(v){ return /^01\d{8,9}$/.test(v.replace(/\D/g, "")); }
+  function post(o){
+    if(!API) return new Promise(function(r){ setTimeout(function(){ r({ ok: true, id: "연습" }); }, 500); });
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o) }).then(function(r){ return r.json(); });
+  }
+  var WHY = { many: "오늘 여러 번 보내셨습니다. 1522-3279로 전화 주세요.", photo: "사진을 다시 골라 주세요.", input: "빠진 칸이 있는지 확인해 주세요." };
+  function why(r){ return WHY[r && r.why] || "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 1522-3279로 전화 주세요."; }
+  $("text").addEventListener("input", function(){ $("cnt").textContent = this.value.trim().length < 30 ? "두 줄 이상 적어 주세요" : "✓ 좋습니다"; });
+  $("s1").addEventListener("submit", function(e){
+    e.preventDefault();
+    var er = "", at = null;
+    if(loading) er = "사진을 불러오는 중입니다. 잠시만 기다려 주세요.";
+    else if(!pics[0] || !pics[1] || !pics[2]){ er = [0,1,2].filter(function(i){ return !pics[i]; }).map(function(i){ return (i + 1) + "번"; }).join(", ") + " 사진을 올려 주세요."; }
+    else if($("text").value.trim().length < 30){ er = "후기를 두 줄 이상 적어 주세요."; at = "text"; }
+    else if(!$("name").value.trim()){ er = "이름을 적어 주세요."; at = "name"; }
+    else if(!goodPhone($("phone").value)){ er = "휴대폰 번호를 확인해 주세요."; at = "phone"; }
+    else if(!$("agree").checked) er = "개인정보 동의에 체크해 주세요.";
+    else if(!$("pub").checked) er = "홈페이지 게시 동의에 체크해 주세요.";
+    $("e1").textContent = er; if(er){ if(at) $(at).focus(); return; }
+    var b = $("b1"); b.disabled = true; b.textContent = "보내는 중… 잠시만요";
+    post({ kind: "review", name: $("name").value.trim(), phone: $("phone").value, model: $("model").value, area: $("area").value.trim(), text: $("text").value.trim(), agree: true, publish: true, hp: $("hp").value, photos: pics.filter(Boolean) }).then(function(r){
+      if(!r.ok) throw r;
+      $("s1").hidden = true; $("s3").hidden = false; window.scrollTo(0, 0);
+    }).catch(function(r){ $("e1").textContent = why(r); }).then(function(){ b.disabled = false; b.textContent = "사진과 후기 보내기"; });
+  });
+})();
+</script>
+</body>
+</html>
