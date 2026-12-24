@@ -60,6 +60,12 @@ var CONFIG = {
   /* 설치 후기 — 고객 후기를 가져오는 주소. 비우면 후기 칸이 안 보입니다 */
   REVIEW_ENDPOINT: "https://script.google.com/macros/s/AKfycbwTFSCwy1nH14qbePJQfeSHEZt_FDIAjx6MWHosRzJ1S1ysL4DvuV1LSosem_LAO5KqKQ/exec",
 
+  /* 실제 지급 내역 — 입금이 끝난 것만 적습니다. 이름은 적지 않습니다. 비우면 안 보입니다 */
+  PAYOUTS: [
+    { model: "더퓨어 나노 S 스탠드", area: "부산 수영구", date: "12월 18일", money: 33 },
+    { model: "딜라이트2 카운터", area: "부산 연제구", date: "12월 18일", money: 33 }
+  ],
+
   REVIEW_MARKS: false                 // 검수용 "확인 필요" 표시. 정식으로 올릴 때 false
 };
 
@@ -855,8 +861,15 @@ body{padding-bottom:160px}
 .rvc p.cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .rvc .more{border:0;background:none;color:var(--green-d);font:inherit;font-size:18px;font-weight:800;padding:6px 0;cursor:pointer}
 .rvc .who{font-size:17px;color:var(--sub);margin-top:10px}
-.rvempty{border-style:dashed}
-.rvempty .ph0{aspect-ratio:4/3;background:var(--green-l);display:flex;align-items:center;justify-content:center;color:var(--green-d);font-size:22px;font-weight:800}
+.pay{margin:18px 20px 0 0;border:3px solid #111;border-radius:18px;overflow:hidden;background:#fff}
+.pay h3{background:#111;color:#FFE24A;font-size:22px;padding:13px 16px;text-align:center}
+.payr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.payr b{display:block;font-size:20px;line-height:1.35}
+.payr span{font-size:17px;color:var(--sub)}
+.payr strong{flex:none;text-align:right;font-size:25px;font-weight:900;color:#D84315;line-height:1.2;letter-spacing:-.5px}
+.payr small{display:block;font-size:16px;font-weight:800;color:var(--green-d);letter-spacing:0}
+.pay p{padding:13px 16px;font-size:16px;line-height:1.55;color:var(--sub)}
+#rv .lead.soon{margin:16px 0 0}
 .rvall{margin:6px 20px 0 0;width:calc(100% - 20px)}
 #rv.all .rvrow{flex-direction:column;overflow:visible}
 #rv.all .rvc{flex:none;max-width:none;width:100%}
@@ -1475,7 +1488,7 @@ body.detail-mode #rv{display:none}
       box.innerHTML = '<h2>정말 주냐고요?<br>받으신 분들 이야기입니다</h2><p class="lead">설치하신 고객님이 직접 찍고 쓰신 후기입니다.</p>'
         + (eg ? '<div class="rveg">아래는 자리 확인용 예시입니다. 실제 고객 후기가 아닙니다.</div>' : '')
         + '<div class="rvrow">' + list.slice(0, 3).map(card).join("") + '</div>'
-        + (list.length > 3 ? '<button type="button" class="btn btn-line rvall">후기 ' + list.length + '개 모두 보기</button>' : '');
+        + (list.length > 3 ? '<button type="button" class="btn btn-line rvall">후기 ' + list.length + '개 모두 보기</button>' : '') + pays();
       go.hidden = box.hidden = false; long();
     }
     function long(){ $$(".rvc p", box).forEach(function(p){ if(p.scrollHeight > p.clientHeight + 4) p.nextElementSibling.hidden = false; }); }
@@ -1490,14 +1503,21 @@ body.detail-mode #rv{display:none}
         v.addEventListener("click", function(x){ if(x.target.tagName !== "IMG") v.remove(); }); document.body.appendChild(v);
       }
     });
-    /* 아직 후기가 없을 때: 빈칸 하나. 첫 후기가 올라오면 저절로 사라집니다 */
+    function pays(){
+      var P = C.PAYOUTS || []; if(!P.length) return "";
+      return '<div class="pay"><h3>실제로 입금해 드린 금액입니다</h3>' + P.map(function(x){
+        return '<div class="payr"><div><b>' + esc(x.model) + '</b><span>' + esc(x.area) + ' · ' + esc(x.date) + '</span></div><strong>현금 ' + won(x.money) + '만원<small>입금 완료</small></strong></div>'; }).join("")
+        + '<p>현대큐밍 렌탈센터가 직접 올린 지급 내역 중 일부입니다. 금액은 모델·약정에 따라 다르며, 더퓨어 베이직은 10만원대입니다. 설치 후 1년 이내에 해지하시면 돌려주셔야 합니다.</p></div>';
+    }
+    /* 아직 후기가 없을 때: 지급 내역을 먼저 보여 줍니다. 후기가 올라오면 후기 아래로 내려갑니다 */
     function sample(){
-      go.innerHTML = '<div><span>50만원 준다고? 진짜?</span><b>고객 설치 후기가 곧 올라옵니다</b></div><i>›</i>';
-      box.innerHTML = '<h2>설치 고객 후기</h2><p class="lead">설치하신 고객님이 직접 찍고 쓰시는 후기입니다.</p><div class="rvrow"><article class="rvc rvempty"><div class="ph0">고객 사진 자리</div><div class="bd"><h3>설치 고객 후기가 곧 올라옵니다</h3><p>고객님이 직접 찍은 사진과 글이 이 자리에 나옵니다.</p></div></article></div>';
+      var has = (C.PAYOUTS || []).length;
+      go.innerHTML = has ? '<div><span>50만원 준다고? 진짜?</span><b>실제 지급 내역 보고 가실게요</b></div><i>›</i>' : '<div><span>50만원 준다고? 진짜?</span><b>고객 설치 후기가 곧 올라옵니다</b></div><i>›</i>';
+      box.innerHTML = '<h2>정말 주냐고요?</h2>' + pays() + '<p class="lead soon">설치하신 고객님이 직접 쓰신 후기도 이 자리에 곧 올라옵니다.</p>';
       go.hidden = box.hidden = false;
     }
     if(!C.REVIEW_ENDPOINT) return sample();
-    sample(); go.innerHTML = HOOK;   /* 불러오는 동안 자리를 먼저 잡아 화면이 밀리지 않게 */
+    sample();   /* 불러오는 동안 자리를 먼저 잡아 화면이 밀리지 않게 */
     fetch(C.REVIEW_ENDPOINT + "?a=list").then(function(r){ return r.json(); }).then(function(r){ list = (r && r.list) || []; if(list.length) draw(); else sample(); }).catch(sample);
   })();
 
