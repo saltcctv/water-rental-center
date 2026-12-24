@@ -833,10 +833,10 @@ body{padding-bottom:160px}
 /* 설치 고객 후기 (2026-12-24) */
 .rvgo{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;padding:15px 14px;border-radius:16px;background:#FFE24A;color:var(--ink);text-align:center;text-decoration:none;box-shadow:0 6px 14px rgba(120,90,0,.2)}
 .rvgo[hidden]{display:none}
-.rvgo span{display:block;font-size:19px;font-weight:700;line-height:1.35}
+.rvgo span{display:block;font-size:24px;font-weight:900;line-height:1.35}
 .rvgo b{display:block;font-size:23px;font-weight:900;line-height:1.35;letter-spacing:-.5px;color:#BF360C}
 .rvgo i{flex:none;width:36px;height:36px;border-radius:50%;background:#BF360C;color:#fff;font-style:normal;font-size:26px;font-weight:900;line-height:32px}
-@media(max-width:360px){.rvgo b{font-size:20px}.rvgo span{font-size:17px}}
+@media(max-width:360px){.rvgo b{font-size:20px}.rvgo span{font-size:21px}}
 #rv{background:#fff;padding-right:0}
 #rv .lead{margin-bottom:16px;padding-right:20px}
 #rv h2{padding-right:20px}
@@ -1456,7 +1456,7 @@ body.detail-mode #rv{display:none}
   /* ---------- 설치 고객 후기: 가져와 신청서 위에 (숨긴 것은 안 나옴) (2026-12-24) ---------- */
   (function(){
     var go = $("#rvgo"), box = $("#rv"), list = [], eg = false;
-    var HOOK = '<div><span>현금, 실제로 주는지 얼마나 주는지</span><b>고객 설치 후기 보고 가실게요</b></div><i>›</i>';
+    var HOOK = '<div><span>50만원 준다고? 진짜?</span><b>고객 설치 후기 보고 가실게요</b></div><i>›</i>';
     function img(id, w){ return /^data:/.test(id) ? id : "https://lh3.googleusercontent.com/d/" + encodeURIComponent(id) + "=w" + w; }
     function mon(m){ return m ? Number(m.slice(5)) + "월 설치" : ""; }
     function card(r, i){
@@ -1490,7 +1490,7 @@ body.detail-mode #rv{display:none}
     });
     /* 아직 후기가 없을 때: 빈칸 하나. 첫 후기가 올라오면 저절로 사라집니다 */
     function sample(){
-      go.innerHTML = '<div><span>현금, 실제로 주는지 궁금하시죠?</span><b>고객 설치 후기가 곧 올라옵니다</b></div><i>›</i>';
+      go.innerHTML = '<div><span>50만원 준다고? 진짜?</span><b>고객 설치 후기가 곧 올라옵니다</b></div><i>›</i>';
       box.innerHTML = '<h2>설치 고객 후기</h2><p class="lead">설치하신 고객님이 직접 찍고 쓰시는 후기입니다.</p><div class="rvrow"><article class="rvc rvempty"><div class="ph0">고객 사진 자리</div><div class="bd"><h3>설치 고객 후기가 곧 올라옵니다</h3><p>고객님이 직접 찍은 사진과 글이 이 자리에 나옵니다.</p></div></article></div>';
       go.hidden = box.hidden = false;
     }
