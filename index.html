@@ -62,6 +62,7 @@ var CONFIG = {
 
   /* 실제 지급 내역 — 입금이 끝난 것만 적습니다. 이름은 적지 않습니다. 비우면 안 보입니다 */
   PAYOUTS: [
+    { model: "정수기+인터넷+CCTV 5대 묶음", area: "경기 김포시", date: "12월 24일", money: 73, state: "오늘 입금" },   // 입금이 끝나면 state 를 지웁니다 → "입금 완료"로 표시
     { model: "더퓨어 나노 S 스탠드", area: "부산 수영구", date: "12월 18일", money: 33 },
     { model: "딜라이트2 카운터", area: "부산 연제구", date: "12월 18일", money: 33 }
   ],
@@ -1506,7 +1507,7 @@ body.detail-mode #rv{display:none}
     function pays(){
       var P = C.PAYOUTS || []; if(!P.length) return "";
       return '<div class="pay"><h3>실제로 입금해 드린 금액입니다</h3>' + P.map(function(x){
-        return '<div class="payr"><div><b>' + esc(x.model) + '</b><span>' + esc(x.area) + ' · ' + esc(x.date) + '</span></div><strong>현금 ' + won(x.money) + '만원<small>입금 완료</small></strong></div>'; }).join("")
+        return '<div class="payr"><div><b>' + esc(x.model) + '</b><span>' + esc(x.area) + ' · ' + esc(x.date) + '</span></div><strong>현금 ' + won(x.money) + '만원<small>' + esc(x.state || "입금 완료") + '</small></strong></div>'; }).join("")
         + '<p>현대큐밍 렌탈센터가 직접 올린 지급 내역 중 일부입니다. 금액은 모델·약정에 따라 다르며, 더퓨어 베이직은 10만원대입니다. 설치 후 1년 이내에 해지하시면 돌려주셔야 합니다.</p></div>';
     }
     /* 아직 후기가 없을 때: 지급 내역을 먼저 보여 줍니다. 후기가 올라오면 후기 아래로 내려갑니다 */
