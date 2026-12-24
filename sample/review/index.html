@@ -61,42 +61,36 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green)}
   <div class="tip" id="prac" hidden style="font-weight:800;background:#FFE9A8">연습 화면입니다. 지금은 사진과 글이 저장되지 않습니다.</div>
 
   <form id="s1" novalidate>
-    <h1>설치 사진을 올리시면<br><em>확인 후 바로 입금</em></h1>
-    <p class="s">정수기 설치를 축하드립니다. 사진 3장이면 됩니다.</p>
+    <h1>설치 사진과 후기를 올리시면<br><em>확인 후 사은품 입금</em></h1>
+    <p class="s">정수기 설치를 축하드립니다. 사진 3장과 두 줄이면 됩니다.</p>
 
     <h2>1. 설치 사진 올리기</h2>
     <div class="shot" id="shot"></div>
     <p class="tip">얼굴, 집 주소, 전화번호가 나오지 않게 찍어 주세요.</p>
 
-    <h2>2. 신청하신 분</h2>
+    <h2>2. 설치 후기 두 줄 쓰기</h2>
+    <p class="s">좋은 점도 아쉬운 점도 솔직하게 적어 주세요.</p>
+    <ul class="q"><li>안내받으신 조건과 똑같았나요?</li><li>설치 기사님은 어떠셨나요?</li><li>써 보니 어떠세요?</li></ul>
+    <div class="eg"><b>이렇게 써 주시면 됩니다 (예시)</b>상담 때 들은 조건 그대로 설치됐어요. 기사님이 싱크대 정리까지 해 주셨고, 폭이 좁아서 주방이 넓어 보입니다.</div>
+    <textarea id="text" maxlength="1000" aria-label="설치 후기" placeholder="여기에 적어 주세요"></textarea>
+    <div class="cnt" id="cnt">두 줄 이상 적어 주세요</div>
+
+    <h2>3. 신청하신 분</h2>
     <label class="f" for="name">이름</label><input type="text" id="name" autocomplete="name">
     <label class="f" for="phone">휴대폰 번호</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
     <label class="f" for="model">정수기 모델</label>
     <select id="model"><option value="기타 정수기">잘 모르겠어요</option><option>더퓨어 나노 S 카운터</option><option>더퓨어 나노 S 스탠드</option><option>딜라이트2 직수형</option><option>딜라이트 아이스</option><option>더퓨어 베이직</option><option>더퓨어 아이스 플로</option><option value="기타 정수기">다른 모델</option></select>
     <label class="f" for="area">지역 <small>(시·구까지만)</small></label><input type="text" id="area" placeholder="예: 경기 성남시">
     <input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="ck"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다 (필수)<small>항목: 이름, 휴대폰 번호, 모델, 지역, 설치 사진 / 목적: 설치 확인과 사은품 입금 / 보유: 1년. 동의하지 않으시면 전화로 확인해 드립니다.</small></span></label>
+    <label class="ck"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다 (필수)<small>항목: 이름, 휴대폰 번호, 모델, 지역, 설치 사진, 후기 / 목적: 설치 확인과 사은품 입금, 후기 게시 / 보유: 1년</small></span></label>
+    <label class="ck"><input type="checkbox" id="pub"><span>사진과 후기를 홈페이지에 올리는 것에 동의합니다<small>이름은 김*수처럼 가리고, 모델·지역·설치한 달·받으신 사은품 금액과 “현금 사은품을 받고 작성한 후기” 표시가 함께 나옵니다. 전화번호는 나오지 않습니다. 언제든 전화 주시면 내려 드립니다.</small></span></label>
+    <p class="tip">홈페이지에 올리는 것을 원하지 않으시면 1522-3279로 전화 주세요.</p>
     <div class="err" id="e1" role="alert"></div>
-    <button class="btn" id="b1">사진 보내기</button>
-  </form>
-
-  <form id="s2" novalidate hidden>
-    <div class="ok" id="okbox"><b>사진을 잘 받았습니다</b>확인하고 사은품을 입금해 드리겠습니다.</div>
-    <h1>두 줄만 솔직하게<br>남겨 주세요</h1>
-    <p class="s">다음 고객님께 큰 도움이 됩니다. 사은품이 입금된 뒤 쓰셔도 됩니다.</p>
-    <ul class="q"><li>사은품은 언제 들어왔나요?</li><li>설치 기사님은 어떠셨나요?</li><li>써 보니 어떠세요?</li></ul>
-    <div class="eg"><b>이렇게 써 주시면 됩니다 (예시)</b>오전에 설치하고 사진을 올렸더니 오후에 바로 입금됐어요. 기사님이 싱크대 정리까지 해 주셨고, 폭이 좁아서 주방이 넓어 보입니다.</div>
-    <div id="p2box" hidden><label class="f" for="phone2">휴대폰 번호 <small>(사진 올릴 때 쓰신 번호)</small></label><input type="tel" id="phone2" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
-    <label class="f" for="text">설치 후기</label>
-    <textarea id="text" maxlength="1000" placeholder="느끼신 그대로 적어 주세요"></textarea>
-    <div class="cnt" id="cnt">두 줄 이상 적어 주세요</div>
-    <label class="ck"><input type="checkbox" id="pub"><span>사진과 후기를 홈페이지에 올리는 것에 동의합니다<small>이름은 김*수처럼 가리고, 모델·지역·설치한 달·받으신 사은품 금액과 “현금 사은품을 받고 작성한 후기” 표시가 함께 나옵니다. 전화번호는 나오지 않습니다. 언제든 1522-3279로 전화 주시면 내려 드립니다.</small></span></label>
-    <div class="err" id="e2" role="alert"></div>
-    <button class="btn" id="b2">후기 보내기</button>
+    <button class="btn" id="b1">사진과 후기 보내기</button>
   </form>
 
   <div id="s3" hidden>
-    <div class="ok" style="margin-top:40px"><b>후기를 남겨 주셔서 감사합니다</b>확인한 뒤 홈페이지에 올려 드리겠습니다. 정수기 쓰시다 불편한 점이 있으면 언제든 전화 주세요.</div>
+    <div class="ok" style="margin-top:40px"><b>잘 받았습니다. 감사합니다</b>담당 직원이 확인하고 사은품을 입금해 드리겠습니다. 정수기 쓰시다 불편한 점이 있으면 언제든 전화 주세요.</div>
     <a class="btn" style="text-align:center;text-decoration:none;line-height:70px" href="tel:15223279">☎ 1522-3279</a>
   </div>
 
@@ -106,7 +100,6 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green)}
 (function(){
   var API = "";   /* 비어 있으면 연습 모드: 아무 데도 저장하지 않습니다 */
   var $ = function(i){ return document.getElementById(i); };
-  var KEY = "wr_review_v1";
   var body = '<rect x="38" y="14" width="24" height="70" rx="4" fill="#fff" stroke="#00796B" stroke-width="3"/><rect x="43" y="20" width="14" height="8" rx="2" fill="#7CC4B9"/><path d="M50 40v7" stroke="#00796B" stroke-width="4"/>';
   var SLOTS = [
     ["가까이서 한 장", "정수기 정면이 꽉 차게", body],
@@ -150,57 +143,32 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green)}
     });
   }
   function fmt(el){ el.addEventListener("input", function(){ var d = el.value.replace(/\D/g, "").slice(0, 11); el.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + "-" + d.slice(3) : d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4); }); }
-  fmt($("phone")); fmt($("phone2"));
+  fmt($("phone"));
   function goodPhone(v){ return /^01\d{8,9}$/.test(v.replace(/\D/g, "")); }
   function post(o){
     if(!API) return new Promise(function(r){ setTimeout(function(){ r({ ok: true, id: "연습" }); }, 500); });
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o) }).then(function(r){ return r.json(); });
   }
-  var WHY = { many: "오늘 여러 번 보내셨습니다. 1522-3279로 전화 주세요.", photo: "사진을 다시 골라 주세요.", input: "빠진 칸이 있는지 확인해 주세요.",
-    nophoto: "이 번호로 올리신 사진이 없습니다. 사진을 올릴 때 쓰신 번호인지 확인해 주세요.", done: "이미 후기를 받아 확인을 마쳤습니다. 고치시려면 1522-3279로 전화 주세요." };
+  var WHY = { many: "오늘 여러 번 보내셨습니다. 1522-3279로 전화 주세요.", photo: "사진을 다시 골라 주세요.", input: "빠진 칸이 있는지 확인해 주세요." };
   function why(r){ return WHY[r && r.why] || "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 1522-3279로 전화 주세요."; }
-  var me = {}; try { me = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
-  function keep(){ try { localStorage.setItem(KEY, JSON.stringify(me)); } catch(e){} }
-  function show(n){ ["s1","s2","s3"].forEach(function(s){ $(s).hidden = s !== n; }); window.scrollTo(0, 0); }
-
+  $("text").addEventListener("input", function(){ $("cnt").textContent = this.value.trim().length < 30 ? "두 줄 이상 적어 주세요" : "✓ 좋습니다"; });
   $("s1").addEventListener("submit", function(e){
     e.preventDefault();
-    var er = "", n = pics.filter(Boolean).length;
+    var er = "", at = null;
     if(loading) er = "사진을 불러오는 중입니다. 잠시만 기다려 주세요.";
-    else if(!pics[0] || !pics[1] || !pics[2]) er = [0,1,2].filter(function(i){ return !pics[i]; }).map(function(i){ return (i + 1) + "번"; }).join(", ") + " 사진을 올려 주세요.";
-    else if(!$("name").value.trim()) er = "이름을 적어 주세요.";
-    else if(!goodPhone($("phone").value)) er = "휴대폰 번호를 확인해 주세요.";
+    else if(!pics[0] || !pics[1] || !pics[2]){ er = [0,1,2].filter(function(i){ return !pics[i]; }).map(function(i){ return (i + 1) + "번"; }).join(", ") + " 사진을 올려 주세요."; }
+    else if($("text").value.trim().length < 30){ er = "후기를 두 줄 이상 적어 주세요."; at = "text"; }
+    else if(!$("name").value.trim()){ er = "이름을 적어 주세요."; at = "name"; }
+    else if(!goodPhone($("phone").value)){ er = "휴대폰 번호를 확인해 주세요."; at = "phone"; }
     else if(!$("agree").checked) er = "개인정보 동의에 체크해 주세요.";
-    $("e1").textContent = er; if(er) return;
+    else if(!$("pub").checked) er = "홈페이지 게시 동의에 체크해 주세요.";
+    $("e1").textContent = er; if(er){ if(at) $(at).focus(); return; }
     var b = $("b1"); b.disabled = true; b.textContent = "보내는 중… 잠시만요";
-    post({ kind: "photo", name: $("name").value.trim(), phone: $("phone").value, model: $("model").value, area: $("area").value.trim(), agree: true, hp: $("hp").value, photos: pics.filter(Boolean) }).then(function(r){
+    post({ kind: "review", name: $("name").value.trim(), phone: $("phone").value, model: $("model").value, area: $("area").value.trim(), text: $("text").value.trim(), agree: true, publish: true, hp: $("hp").value, photos: pics.filter(Boolean) }).then(function(r){
       if(!r.ok) throw r;
-      me = { id: r.id, phone: $("phone").value, at: Date.now() }; keep(); show("s2");
-    }).catch(function(r){ $("e1").textContent = why(r); }).then(function(){ b.disabled = false; b.textContent = "사진 보내기"; });
+      $("s1").hidden = true; $("s3").hidden = false; window.scrollTo(0, 0);
+    }).catch(function(r){ $("e1").textContent = why(r); }).then(function(){ b.disabled = false; b.textContent = "사진과 후기 보내기"; });
   });
-
-  $("text").addEventListener("input", function(){ var n = this.value.trim().length; $("cnt").textContent = n < 30 ? "두 줄 이상 적어 주세요" : "✓ 좋습니다"; });
-  $("s2").addEventListener("submit", function(e){
-    e.preventDefault();
-    var t = $("text").value.trim(), ph = me.phone || $("phone2").value, er = "";
-    if(!goodPhone(ph)) er = "휴대폰 번호를 확인해 주세요.";
-    else if(t.length < 30) er = "두 줄 이상 적어 주세요.";
-    else if(!$("pub").checked) er = "홈페이지에 올리는 것에 동의해 주셔야 후기를 보낼 수 있습니다.";
-    $("e2").textContent = er; if(er) return;
-    var b = $("b2"); b.disabled = true; b.textContent = "보내는 중… 잠시만요";
-    post({ kind: "text", id: me.id || "", phone: ph, text: t, publish: true }).then(function(r){
-      if(!r.ok) throw r;
-      me = {}; try { localStorage.removeItem(KEY); } catch(e){} show("s3");
-    }).catch(function(r){
-      $("e2").textContent = why(r);
-      if(r && r.why === "nophoto"){ me = {}; $("p2box").hidden = false; }
-    }).then(function(){ b.disabled = false; b.textContent = "후기 보내기"; });
-  });
-
-  /* 입금 뒤 보내는 두 번째 문자(?w=1)로 오거나, 이미 사진을 올린 폰이면 후기 칸부터 */
-  var w = /[?&]w=1/.test(location.search);
-  if(me.at && Date.now() - me.at > 60 * 864e5) me = {};
-  if(w || me.id){ if(w) $("okbox").hidden = true; $("p2box").hidden = !!me.id; show("s2"); }
 })();
 </script>
 </body>
