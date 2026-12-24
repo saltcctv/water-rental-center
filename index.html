@@ -57,9 +57,8 @@ var CONFIG = {
   META_PIXEL_ID: "1328625799446920",
   DAANGN_PIXEL_ID: "1797835767920133001",   // 당근 전문가모드 전환 추적 코드 (정수기렌탈센터_홈페이지, 2026-12-21)
 
-  /* 설치 후기 — 사장님이 승인한 후기를 가져오는 주소. 비우면 후기 칸이 안 보입니다 */
+  /* 설치 후기 — 고객 후기를 가져오는 주소. 비우면 후기 칸이 안 보입니다 */
   REVIEW_ENDPOINT: "https://script.google.com/macros/s/AKfycbwTFSCwy1nH14qbePJQfeSHEZt_FDIAjx6MWHosRzJ1S1ysL4DvuV1LSosem_LAO5KqKQ/exec",
-  REVIEW_SAMPLE: false,               // 예시 카드. 실제 홈페이지는 반드시 false
 
   REVIEW_MARKS: false                 // 검수용 "확인 필요" 표시. 정식으로 올릴 때 false
 };
@@ -851,6 +850,8 @@ body{padding-bottom:160px}
 .rvc p.cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .rvc .more{border:0;background:none;color:var(--green-d);font:inherit;font-size:18px;font-weight:800;padding:6px 0;cursor:pointer}
 .rvc .who{font-size:17px;color:var(--sub);margin-top:10px}
+.rvempty{border-style:dashed}
+.rvempty .ph0{aspect-ratio:4/3;background:var(--green-l);display:flex;align-items:center;justify-content:center;color:var(--green-d);font-size:22px;font-weight:800}
 .rvall{margin:6px 20px 0 0;width:calc(100% - 20px)}
 #rv.all .rvrow{flex-direction:column;overflow:visible}
 #rv.all .rvc{flex:none;max-width:none;width:100%}
@@ -932,7 +933,7 @@ body.detail-mode #rv{display:none}
 
 </section>
 
-<!-- 설치 고객 후기 (승인된 후기만) -->
+<!-- 설치 고객 후기 (고객이 올리면 바로 나옴) -->
 <section id="rv" hidden></section>
 
 <!-- 신청서 (첫 화면 바로 아래로 옮김) -->
@@ -1449,7 +1450,7 @@ body.detail-mode #rv{display:none}
     return '<div class="revs"><h3>' + REV_TITLE + '</h3><p class="pnote">저희를 통해 설치하신 고객님이 직접 보내 주신 후기입니다. 후기를 보내 주신 고객님께는 감사 사은품을 드렸습니다.</p>' + revHTML(list, showProduct) + '</div>';
   }
   if(typeof REVIEWS !== "undefined") $("#reviews").innerHTML = revBlock(REVIEWS.slice(0, 6), true);
-  /* ---------- 설치 고객 후기: 승인된 것만 가져와 신청서 위에 (2026-12-24) ---------- */
+  /* ---------- 설치 고객 후기: 가져와 신청서 위에 (숨긴 것은 안 나옴) (2026-12-24) ---------- */
   (function(){
     var go = $("#rvgo"), box = $("#rv"), list = [], eg = false;
     function img(id, w){ return /^data:/.test(id) ? id : "https://lh3.googleusercontent.com/d/" + encodeURIComponent(id) + "=w" + w; }
@@ -1485,7 +1486,12 @@ body.detail-mode #rv{display:none}
         v.addEventListener("click", function(x){ if(x.target.tagName !== "IMG") v.remove(); }); document.body.appendChild(v);
       }
     });
-    function sample(){ /* 승인된 후기가 없으면 후기 칸을 보이지 않습니다 */ }
+    /* 아직 후기가 없을 때: 빈칸 하나. 첫 후기가 올라오면 저절로 사라집니다 */
+    function sample(){
+      go.innerHTML = '설치 고객 후기 보는 곳 ›';
+      box.innerHTML = '<h2>설치 고객 후기</h2><p class="lead">설치하신 고객님이 직접 찍고 쓰시는 후기입니다.</p><div class="rvrow"><article class="rvc rvempty"><div class="ph0">고객 사진 자리</div><div class="bd"><h3>설치 고객 후기가 곧 올라옵니다</h3><p>고객님이 직접 찍은 사진과 글이 이 자리에 나옵니다.</p></div></article></div>';
+      go.hidden = box.hidden = false;
+    }
     if(!C.REVIEW_ENDPOINT) return sample();
     fetch(C.REVIEW_ENDPOINT + "?a=list").then(function(r){ return r.json(); }).then(function(r){ list = (r && r.list) || []; if(list.length) draw(); else sample(); }).catch(sample);
   })();
