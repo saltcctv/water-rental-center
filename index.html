@@ -59,7 +59,6 @@ var CONFIG = {
 
   /* 설치 후기 — 사장님이 승인한 후기를 가져오는 주소. 비우면 후기 칸이 안 보입니다 */
   REVIEW_ENDPOINT: "https://script.google.com/macros/s/AKfycbwTFSCwy1nH14qbePJQfeSHEZt_FDIAjx6MWHosRzJ1S1ysL4DvuV1LSosem_LAO5KqKQ/exec",
-  INSTALL_COUNT: { month: "2026-12", n: 7 },   // 이번 달 설치 건수. 달이 바뀌면 숫자는 저절로 숨습니다
   REVIEW_SAMPLE: false,               // 예시 카드. 실제 홈페이지는 반드시 false
 
   REVIEW_MARKS: false                 // 검수용 "확인 필요" 표시. 정식으로 올릴 때 false
@@ -1465,8 +1464,10 @@ body.detail-mode #rv{display:none}
     }
     function draw(){
       if(!list.length) return;
-      var c = C.INSTALL_COUNT || {}, d = new Date(), ym = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2);
-      go.innerHTML = (c.month === ym && c.n ? Number(ym.slice(5)) + '월 <b>' + c.n + '분 설치</b> · 설치 당일 입금<br>' : '') + '설치 고객 후기 보기 ›';
+      /* 가장 최근 후기의 설치 달. 두 달 넘게 지난 달이면 달 이름을 빼고 보여 줍니다 */
+      var m = list.map(function(r){ return r.month || ""; }).sort().pop(), d = new Date();
+      var old = m ? (d.getFullYear() * 12 + d.getMonth() + 1) - (Number(m.slice(0, 4)) * 12 + Number(m.slice(5))) : 99;
+      go.innerHTML = (old <= 1 ? Number(m.slice(5)) + "월에 " : "") + '설치하시고 올려주신 <b>고객 후기</b><br>사진과 받으신 금액 보기 ›';
       box.innerHTML = '<h2>정말 주냐고요?<br>받으신 분들 이야기입니다</h2><p class="lead">설치하신 고객님이 직접 찍고 쓰신 후기입니다.</p>'
         + (eg ? '<div class="rveg">아래는 자리 확인용 예시입니다. 실제 고객 후기가 아닙니다.</div>' : '')
         + '<div class="rvrow">' + list.slice(0, 3).map(card).join("") + '</div>'
