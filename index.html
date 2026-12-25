@@ -837,6 +837,10 @@ body{padding-bottom:160px}
 .hero .ease b{color:var(--green-d);font-weight:900}
 .dock .dt3{max-width:696px;margin:5px auto 0;text-align:center;font-size:15px;font-weight:800;color:var(--green-d)}
 .dock.dok .dt3{display:none}
+/* 신용 심사 안내 (2026-12-25) */
+.crd{margin:14px 0;padding:14px 14px 14px 52px;position:relative;border-radius:14px;background:#FFF8E1;border:3px solid #E65100;font-size:18px;line-height:1.55;font-weight:700;color:#3E2723;text-align:left;word-break:keep-all}
+.crd:before{content:"⚠";position:absolute;left:14px;top:10px;font-size:28px;line-height:1.2;color:#E65100}
+.crd b{display:block;font-weight:900;color:#BF360C}
 /* 설치 고객 후기 (2026-12-24) */
 .rvgo{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:12px 8px;border:5px solid #111;border-radius:18px;background:#FFE24A;color:var(--ink);text-align:center;text-decoration:none;box-shadow:0 6px 14px rgba(120,90,0,.2)}
 .rvgo[hidden]{display:none}
@@ -934,6 +938,7 @@ body.detail-mode #rv{display:none}
       <span class="pc">+ 설치 당일 현금 최대 33만원</span>
     </div>
   </a>
+  <div class="crd"><b>렌탈상품은 현대렌탈케어 본사 신용 심사 후 설치됩니다.</b>신용 심사에서 승인되지 않으면 설치 안되고, 현금 지원도 안됩니다.</div>
   <p class="note">현금 최대 50만원: 더퓨어 아이스 플로 60개월 약정 기준이며, 더퓨어 나노 S는 최대 33만원입니다. 월 0원: LOCA x 현대큐밍 카드 전월 150만원 이상 이용 시(월 렌탈료 2만 5천원 이하 제품). 현금 지원은 모델·약정에 따라 달라지며, <b>설치 후 사진과 후기를 올려 주시면 확인 후 입금</b>해 드립니다. <a class="cardlink" href="#cards-dc">카드별 할인 보기 ›</a></p>
 
   <div class="btns">
@@ -1000,6 +1005,7 @@ body.detail-mode #rv{display:none}
     <input type="checkbox" id="f-agree" checked hidden>
     <div class="err" id="e-agree"></div>
 
+    <div class="crd"><b>렌탈상품은 현대렌탈케어 본사 신용 심사 후 설치됩니다.</b>신용 심사에서 승인되지 않으면 설치 안되고, 현금 지원도 안됩니다.</div>
     <button class="btn btn-main" type="submit" id="submit" style="margin-top:14px">내 정수기 지원금 확인하기</button>
     <p class="agree2"><a href="#" id="open-privacy">신청하시면 개인정보 수집·이용에 동의하게 됩니다(보기)</a><span class="small">수집 항목: 이름, 연락처, 관심 상품, 설치 지역 / 목적: 렌탈 상담 / 보유: 상담 종료 후 1년</span></p>
     <div class="err" id="e-send" style="text-align:center"></div>
