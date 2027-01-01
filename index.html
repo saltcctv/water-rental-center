@@ -886,7 +886,7 @@ body.detail-mode #rv{display:none}
 </style>
 <style>
 /* 혜택 계산 칸 (모든 이름이 hc- 로 시작) */
-.hc.hc{--blue:#0b4f9e;--deep:#083a78;--ink:#10151c;--sub:#4c5663;--spring:cubic-bezier(.22,1,.36,1)}
+.hc.hc{--blue:#14805c;--deep:#08352a;--ink:#14211c;--sub:#47564f;--spring:cubic-bezier(.22,1,.36,1)}
 .hc.hc *{box-sizing:border-box;min-width:0}
 .hc.hc{margin:0;color:var(--ink);color-scheme:light;font:500 18px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:normal;-webkit-font-smoothing:antialiased}
 .hc.hc h1,.hc.hc h2,.hc.hc h3,.hc.hc p,.hc.hc ul,.hc.hc dl,.hc.hc dd{margin:0;padding:0}
@@ -901,20 +901,20 @@ body.detail-mode #rv{display:none}
 .hc.hc :focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 .hc.hc .hc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hc.hc label{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hc.hc.hc-main{position:relative;isolation:isolate;overflow:hidden;color:#fff;border:0;padding:26px 0 40px;display:grid;align-items:center; background:radial-gradient(62% 82% at 60% 44%,#4cb0ee,#45a7e6 20%,#3a98d8 40%,#2e85ca 60%,#2171ba 80%,#1561ac 100%)}
-.hc.hc.hc-main::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0d55a1,rgba(13,85,161,0) 34%)}
-.hc.hc.hc-main::after{content:"";position:absolute;inset:86% 0 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(99,187,237,0),rgba(99,187,237,.55) 50%,rgba(99,187,237,.3))}
+.hc.hc.hc-main{position:relative;isolation:isolate;overflow:hidden;color:#fff;border:0;padding:26px 0 40px;display:grid;align-items:center; background:radial-gradient(75% 62% at 50% 52%,#2b8f6b,#237d5d 45%,#176149 78%,#115541)}
+.hc.hc.hc-main::before{content:"";position:absolute;inset:0;z-index:-2;background:none}
+.hc.hc.hc-main::after{content:"";position:absolute;inset:86% 0 0;z-index:-1;pointer-events:none;background:none}
 .hc.hc .hc-plan{width:100%;max-width:1320px;margin-inline:auto;padding-inline:max(2.4vw,16px);display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);grid-template-rows:repeat(4,auto);gap:0 44px;align-content:center}
 .hc.hc .hc-show{grid-column:2;grid-row:1/5;align-self:center}
 .hc.hc h2{font-size:clamp(32px,4.2vw,56px);line-height:1.16;letter-spacing:-.04em;font-weight:800}
-.hc.hc .hc-pr{font-size:22px;font-weight:700;letter-spacing:-.05em;line-height:1.4;white-space:nowrap;color:#ffe36a;text-shadow:0 1px 8px rgba(4,40,90,.55);margin:8px 0 4px}
+.hc.hc .hc-pr{font-size:22px;font-weight:700;letter-spacing:-.05em;line-height:1.4;white-space:nowrap;color:#ffe36a;text-shadow:0 1px 8px rgba(3,36,26,.55);margin:8px 0 4px}
 .hc.hc .hc-res{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:18px}
 .hc.hc .hc-ti{font-size:28px;font-weight:700;letter-spacing:-.04em;line-height:1.3;white-space:nowrap}
-.hc.hc .hc-num{display:flex;align-items:baseline;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;transform-origin:0 80%;font-size:114px;text-shadow:0 2px 22px rgba(4,40,90,.28)}
+.hc.hc .hc-num{display:flex;align-items:baseline;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;transform-origin:0 80%;font-size:114px;text-shadow:0 2px 22px rgba(3,36,26,.28)}
 .hc.hc .hc-num small{font-size:.34em;letter-spacing:-.03em;margin-left:.14em;font-weight:800}
 .hc.hc .hc-num .hc-pa{color:#ffe36a;letter-spacing:0}
 .hc.hc .hc-br{font-size:22px;font-weight:700;letter-spacing:-.035em;line-height:1.35;white-space:nowrap}
-.hc.hc .hc-an{font-size:18px;letter-spacing:-.035em;white-space:nowrap;line-height:1.4;font-weight:600;text-shadow:0 1px 10px rgba(4,40,90,.35)}
+.hc.hc .hc-an{font-size:18px;letter-spacing:-.035em;white-space:nowrap;line-height:1.4;font-weight:600;text-shadow:0 1px 10px rgba(3,36,26,.35)}
 .hc.hc .hc-res .hc-br,.hc.hc .hc-res .hc-an{grid-column:1/-1}
 .hc.hc .hc-res{min-height:180px;align-content:start}
 .hc.hc .hc-up{animation:hc-up .7s var(--spring)}
@@ -931,13 +931,13 @@ body.detail-mode #rv{display:none}
 .hc.hc .hc-bulb{position:absolute;z-index:-1;left:calc((100% - var(--d))/2);top:calc(var(--d)*.6);height:var(--h);width:var(--h);transform:translateX(-50%)}
 .hc.hc .hc-bulb svg{display:block;width:100%;height:100%;overflow:visible}
 .hc.hc .hc-bulb::after{content:"";position:absolute;z-index:-1;left:50%;top:56%;width:150%;height:150%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(255,232,140,.95),rgba(255,206,90,.6) 50%,rgba(255,180,60,0))}
-.hc.hc .hc-g0{fill:rgba(170,215,255,.09);stroke:#6fa5d8;stroke-width:1.1}
-.hc.hc .hc-sh{stroke:#b9dcfa;stroke-width:2.4;opacity:.5}
+.hc.hc .hc-g0{fill:rgba(190,240,215,.09);stroke:#86c5a9;stroke-width:1.1}
+.hc.hc .hc-sh{stroke:#d2f3e3;stroke-width:2.4;opacity:.5}
 
 /* 꺼진 전구의 윤곽은 자세히 봐야 보일 만큼만 남기고, 켜지면 선 없이 번지는 빛만 보임 */
 .hc.hc .hc-ghost{opacity:.24;transition:opacity .5s ease-out .3s}.hc.hc .hc-on .hc-ghost{opacity:0;transition:opacity .3s}
-.hc.hc .hc-wi{stroke:#4d80b3;stroke-width:1.2}
-.hc.hc .hc-f0{stroke:#6c9dce;stroke-width:1.6}
+.hc.hc .hc-wi{stroke:#5fa086;stroke-width:1.2}
+.hc.hc .hc-f0{stroke:#84c3a6;stroke-width:1.6}
 
 .hc.hc .hc-g1,.hc.hc .hc-red,.hc.hc .hc-hot,.hc.hc .hc-l1,.hc.hc .hc-l2,.hc.hc .hc-l3,.hc.hc .hc-s1,.hc.hc .hc-bulb::after,.hc.hc .hc-case::before{opacity:0}
 .hc.hc .hc-g1,.hc.hc .hc-bulb::after{transition:opacity .26s ease-out}
@@ -976,19 +976,19 @@ body.detail-mode #rv{display:none}
 .hc.hc .hc-sign i,.hc.hc .hc-sign strong,.hc.hc .hc-sign em{display:block;font-style:normal}
 .hc.hc .hc-sign i,.hc.hc .hc-sign em{font-size:var(--fi);line-height:1.18;font-weight:700}
 .hc.hc .hc-sign strong{font-size:var(--fs);line-height:1.14;font-weight:800}
-.hc.hc .hc-s0{color:#b4d3f0;text-shadow:0 1px 0 #04214a,0 0 4px #062a5c}
+.hc.hc .hc-s0{color:#cdeadc;text-shadow:0 1px 0 #03241a,0 0 4px #06382a}
 .hc.hc .hc-s1,.hc.hc .hc-as{--o:#7d2600;--w:1.3px;color:#fffdf2;text-shadow:var(--w) 0 var(--o),calc(var(--w)*-1) 0 var(--o),0 var(--w) var(--o),0 calc(var(--w)*-1) var(--o),1px 1px var(--o),-1px 1px var(--o),1px -1px var(--o),-1px -1px var(--o),0 0 5px #a83800,0 0 11px #d04a00}
 .hc.hc .hc-s1 strong,.hc.hc .hc-as{color:#fff3a0}
-.hc.hc .hc-s0 b{color:color-mix(in srgb,var(--nc) 45%,#c4ddf5)}
-.hc.hc .hc-s1 b{--o:#04204c;--w:1.7px;color:var(--nc);text-shadow:var(--w) 0 var(--o),calc(var(--w)*-1) 0 var(--o),0 var(--w) var(--o),0 calc(var(--w)*-1) var(--o),1.3px 1.3px var(--o),-1.3px 1.3px var(--o),1.3px -1.3px var(--o),-1.3px -1.3px var(--o),0 0 5px var(--o),0 0 10px rgba(4,32,76,.75)}
-.hc.hc .hc-show{--gap:min(14px,1.7cqw);container-type:inline-size;position:relative}
-.hc.hc .hc-r{--d:min(16px,2cqw);--fb:min(32px,5.1cqw);--fi:min(18px,3.3cqw);--fs:min(27px,4.8cqw);--pt:4px;--pb:5px;--rh:min(138px,20.5cqw + 15.4px); --h:min(calc(var(--rh) - var(--d)),23cqw);display:grid;gap:var(--gap);grid-template-columns:repeat(5,minmax(0,1fr));margin-top:var(--gap)}
+.hc.hc .hc-s0 b{color:color-mix(in srgb,var(--nc) 40%,#effcf5)}
+.hc.hc .hc-s1 b{--o:#04281c;--w:1.7px;color:var(--nc);text-shadow:var(--w) 0 var(--o),calc(var(--w)*-1) 0 var(--o),0 var(--w) var(--o),0 calc(var(--w)*-1) var(--o),1.3px 1.3px var(--o),-1.3px 1.3px var(--o),1.3px -1.3px var(--o),-1.3px -1.3px var(--o),0 0 5px var(--o),0 0 10px rgba(3,36,26,.75)}
+.hc.hc .hc-show{--rt:min(138px,20.5cqw + 15.4px);--gap:min(14px,1.7cqw);container-type:inline-size;position:relative}
+.hc.hc .hc-r{--d:min(16px,2cqw);--fb:min(32px,5.1cqw);--fi:min(18px,3.3cqw);--fs:min(27px,4.8cqw);--pt:4px;--pb:5px;--rh:var(--rt); --h:min(calc(var(--rh) - var(--d)),23cqw);display:grid;gap:var(--gap);grid-template-columns:repeat(5,minmax(0,1fr));margin-top:var(--gap)}
 .hc.hc .hc-r .hc-lamp{height:var(--rh)}
 .hc.hc .hc-r .hc-case{padding-bottom:var(--pb)}
 .hc.hc .hc-r .hc-sign{padding-top:var(--pt)}
 .hc.hc .hc-r .hc-s1{top:var(--pt)}
 .hc.hc .hc-r .hc-bulb{top:calc(var(--d) + (var(--rh) - var(--d) - var(--h))*.35)}
-.hc.hc .hc-say{position:absolute;z-index:5;left:50%;bottom:10px;transform:translate(-50%,8px);padding:9px 18px;border-radius:24px;background:#fff;color:var(--deep);font-size:19px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;box-shadow:0 8px 26px rgba(3,24,60,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
+.hc.hc .hc-say{position:absolute;z-index:5;left:50%;bottom:10px;transform:translate(-50%,8px);padding:9px 18px;border-radius:24px;background:#fff;color:var(--deep);font-size:19px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;box-shadow:0 8px 26px rgba(3,36,26,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
 .hc.hc .hc-say.hc-go1{opacity:1;transform:translate(-50%,0)}
 .hc.hc .hc-lamp{display:block;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:6px;transition:transform .35s var(--spring)}
 .hc.hc .hc-lamp:active{transform:scale(.97);transition-duration:.08s}
@@ -1008,69 +1008,49 @@ body.detail-mode #rv{display:none}
 .hc.hc .hc-bonus.hc-on .hc-g1{opacity:calc(.3 + var(--lv)*.1)}
 .hc.hc .hc-bonus .hc-g0,.hc.hc .hc-bonus .hc-f0{opacity:.5;transition:stroke .4s}
 .hc.hc .hc-bonus.hc-on .hc-g0{stroke:#ffe09a}
-.hc.hc .hc-hint{position:absolute;left:100%;margin-left:12px;top:var(--d);bottom:0;display:flex;align-items:center;font-size:20px;font-weight:700;letter-spacing:-.05em;white-space:nowrap;color:#fff;text-shadow:0 1px 8px rgba(4,40,90,.5);opacity:0;transition:opacity .2s}
-.hc.hc .hc-hint u{text-decoration:none;color:#ffe36a;margin-left:.25em;letter-spacing:0;font-weight:800}
+.hc.hc .hc-hint{position:absolute;left:100%;margin-left:12px;top:var(--d);bottom:0;display:flex;align-items:center;font-size:20px;font-weight:700;letter-spacing:-.05em;white-space:nowrap;color:#fff;text-shadow:0 1px 8px rgba(3,36,26,.5);opacity:0;transition:opacity .2s}
+.hc.hc .hc-hint u{text-decoration:none;color:#ffe36a;text-shadow:0 0 2px #03241a,0 0 5px rgba(3,36,26,.9),0 0 9px rgba(3,36,26,.6);margin-left:.25em;letter-spacing:0;font-weight:800}
 .hc.hc .hc-one .hc-hint{opacity:1;transition:opacity .4s .5s}
 .hc.hc .hc-ctl{margin-top:12px}
-.hc.hc .hc-sw{background:#fff;color:var(--ink);border-radius:24px;padding:10px;box-shadow:0 18px 50px rgba(3,24,60,.3)}
+.hc.hc .hc-sw{background:#fff;color:var(--ink);border-radius:24px;padding:10px;box-shadow:0 18px 50px rgba(3,36,26,.3)}
 .hc.hc .hc-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hc.hc .hc-sw label{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:54px;padding:0 8px 0 11px;border-radius:15px;background:#e4eff9;transition:background .25s;touch-action:manipulation;user-select:none}
+.hc.hc .hc-sw label{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:54px;padding:0 8px 0 11px;border-radius:15px;background:#e7f1ea;transition:background .25s;touch-action:manipulation;user-select:none}
 .hc.hc .hc-sw label:has(:checked){background:#ffe39a}
 .hc.hc .hc-sw b{font-size:18px;letter-spacing:-.065em;font-weight:800;white-space:nowrap}
-.hc.hc .hc-keys .hc-btn{min-height:54px;padding:0 4px;border-radius:15px;font-size:18px;font-weight:800;letter-spacing:-.05em;color:var(--deep);box-shadow:inset 0 0 0 2px #2f78c4}
-.hc.hc input[role=switch]{--k:20px;--go:18px;appearance:none;-webkit-appearance:none;flex:none;margin:0;width:44px;height:26px;border-radius:13px;background:#7f9dbb;position:relative;cursor:pointer;transition:background .25s}
+.hc.hc .hc-keys .hc-btn{min-height:54px;padding:0 4px;border-radius:15px;font-size:18px;font-weight:800;letter-spacing:-.05em;color:var(--deep);box-shadow:inset 0 0 0 2px #14805c}
+.hc.hc input[role=switch]{--k:20px;--go:18px;appearance:none;-webkit-appearance:none;flex:none;margin:0;width:44px;height:26px;border-radius:13px;background:#7b8581;position:relative;cursor:pointer;transition:background .25s}
 .hc.hc input[role=switch]::after{content:"";position:absolute;left:3px;top:3px;width:var(--k);height:var(--k);border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.3,1.45,.5,1)}
-.hc.hc input[role=switch]:checked{background:#e07a00}
+.hc.hc input[role=switch]:checked{background:#14805c}
 .hc.hc input[role=switch]:checked::after{transform:translateX(var(--go))}
 .hc.hc .hc-acts{margin-top:12px}
-.hc.hc .hc-acts .hc-go{box-shadow:0 8px 24px rgba(3,24,60,.22)}
-.hc.hc #hc-more{display:flex;flex-direction:column;min-height:0}
-.hc.hc #hc-picks{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:4px -24px 0}
-.hc.hc #hc-picks label{position:relative;display:flex;align-items:center;gap:12px;min-height:80px;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.25);letter-spacing:-.045em;white-space:nowrap}
-.hc.hc #hc-picks .hc-on strong{color:#ffe36a}
-.hc.hc .hc-mini{--d:9px;--h:56px;flex:none;width:62px;height:66px}
-.hc.hc #hc-picks b{flex:1;font-size:20px;font-weight:800}
-.hc.hc #hc-picks strong{font-size:19px;font-weight:700}
-.hc.hc #hc-picks input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:34px;height:34px;border-radius:11px;border:2.5px solid #d5e9fb;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
-.hc.hc #hc-picks input::after{content:"";width:9px;height:16px;border:solid #1a1400;border-width:0 3.5px 3.5px 0;transform:translateY(-2px) rotate(45deg) scale(0);transition:transform .35s cubic-bezier(.3,1.45,.5,1)}
-.hc.hc #hc-picks input:checked{background:#ffd23f;border-color:#ffd23f}
-.hc.hc #hc-picks input:checked::after{transform:translateY(-2px) rotate(45deg) scale(1)}
-.hc.hc .hc-tot{position:relative;isolation:isolate;flex:none;background:rgba(6,42,92,.5);color:#fff;border-radius:24px;padding:10px 14px 14px;margin:12px 0}
-.hc.hc .hc-tot .hc-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hc.hc .hc-tot .hc-ti{font-size:20px}
-.hc.hc .hc-tot .hc-num{font-size:54px;transform-origin:100% 80%}
-.hc.hc .hc-tot .hc-num small{font-size:.42em}
-.hc.hc .hc-tot .hc-br{font-size:18px;letter-spacing:-.045em;min-height:1.35em}
-.hc.hc .hc-tot .hc-none{inset:10px 0 auto;height:54px;font-size:22px;justify-content:center}
-.hc.hc .hc-tot .hc-bonus{margin-top:2px;--st:40px}
+.hc.hc .hc-acts .hc-go{box-shadow:0 8px 24px rgba(3,36,26,.22)}
 .hc.hc .hc-cond>div{padding:14px 0;line-height:1.45;letter-spacing:-.03em}
-.hc.hc .hc-cond>div+div{border-top:1px solid #dde2e8}
+.hc.hc .hc-cond>div+div{border-top:1px solid #cbd8d0}
 .hc.hc dd{text-wrap:pretty}
 .hc.hc .hc-cond dt{font-size:20px;font-weight:800}
-.hc.hc .hc-cond dd{color:#37424f}
-.hc.hc .hc-scrim{position:fixed;inset:0;z-index:46;background:#031a3a;opacity:0;pointer-events:none}
-.hc.hc .hc-sheet{position:fixed;z-index:47;left:0;right:0;bottom:-60px;margin:auto;width:min(560px,100%);max-height:calc(100svh + 44px);display:flex;flex-direction:column;background:#fff;border-radius:36px 36px 0 0;padding:0 24px 78px;transform:translateY(110%);visibility:hidden;box-shadow:0 -20px 80px rgba(3,24,60,.4)}
-.hc.hc .hc-sheet.hc-water{background:linear-gradient(#2f88cc,#1c6ab4 55%,#125ba6);color:#fff}
+.hc.hc .hc-cond dd{color:#33423b}
+.hc.hc .hc-scrim{position:fixed;inset:0;z-index:46;background:#061e17;opacity:0;pointer-events:none}
+.hc.hc .hc-sheet{position:fixed;z-index:47;left:0;right:0;bottom:-60px;margin:auto;width:min(560px,100%);max-height:calc(100svh + 44px);display:flex;flex-direction:column;background:#fff;border-radius:36px 36px 0 0;padding:0 24px 78px;transform:translateY(110%);visibility:hidden;box-shadow:0 -20px 80px rgba(3,36,26,.4)}
 .hc.hc .hc-grab{flex:none;height:36px;margin:0 -24px;display:grid;place-items:center;touch-action:none;cursor:grab}
-.hc.hc .hc-grab::after{content:"";width:46px;height:6px;border-radius:3px;background:#c9d0d8}
+.hc.hc .hc-grab::after{content:"";width:46px;height:6px;border-radius:3px;background:#c3cfc8}
 .hc.hc .hc-sheet h2{flex:none;font-size:31px;touch-action:none;cursor:grab;user-select:none}
 .hc.hc .hc-sheet .hc-cond{overflow-y:auto;margin:8px 0 14px;overscroll-behavior:contain}
 .hc.hc .hc-sheet .hc-btn{flex:none}
 .hc.hc .hc-sheet form p{color:var(--sub);margin-top:8px;letter-spacing:-.03em}
-.hc.hc .hc-sheet form #hc-tel{width:100%;height:70px;border:2px solid #cfd6de;border-radius:22px;padding:0 22px;font-size:24px;font-weight:700;margin:18px 0 12px;letter-spacing:-.02em;background:#fff;transition:border-color .2s}
-.hc.hc .hc-sheet form #hc-tel:focus{outline:0;border-color:#1f8be0}
+.hc.hc .hc-sheet form #hc-tel{width:100%;height:70px;border:2px solid #7d9187;border-radius:22px;padding:0 22px;font-size:24px;font-weight:700;margin:18px 0 12px;letter-spacing:-.02em;background:#fff;transition:border-color .2s}
+.hc.hc .hc-sheet form #hc-tel:focus{outline:0;border-color:#14805c}
 .hc.hc #hc-pos{border:0;padding:0;margin:16px 0 0}
 .hc.hc #hc-pos legend{padding:0;font-size:20px;font-weight:800;letter-spacing:-.04em;margin-bottom:8px}
 .hc.hc #hc-pos div{display:grid;grid-template-columns:1.15fr .8fr 1fr;gap:8px}
-.hc.hc #hc-pos label{position:relative;display:grid;place-items:center;min-height:54px;border-radius:16px;background:#e4eff9;font-weight:700;letter-spacing:-.04em;white-space:nowrap}
+.hc.hc #hc-pos label{position:relative;display:grid;place-items:center;min-height:54px;border-radius:16px;background:#e7f1ea;font-weight:700;letter-spacing:-.04em;white-space:nowrap}
 .hc.hc #hc-pos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .hc.hc #hc-pos label:has(:checked){background:#ffe39a;box-shadow:inset 0 0 0 3px #b35f00}
-.hc.hc #hc-pos label:has(:focus-visible){outline:3px solid #1f6fc0;outline-offset:2px}
+.hc.hc #hc-pos label:has(:focus-visible){outline:3px solid #14805c;outline-offset:2px}
 .hc.hc .hc-sheet #hc-no{white-space:pre-line;margin-top:10px;color:#9b1c1c;font-weight:700;line-height:1.45}
 .hc.hc .hc-sheet .hc-x{color:var(--sub);min-height:50px;margin-top:4px;font-size:18px}
 .hc.hc .hc-sheet #hc-msg{min-height:1.6em;font-weight:700;color:var(--deep);margin:10px 0 0}
 .hc.hc .hc-plan{display:block;max-width:660px;padding-inline:2px}
-.hc.hc.hc-main{padding:16px 0 18px;align-items:start;background:radial-gradient(105% 58% at 42% 56%,#4cb0ee,#45a7e6 20%,#3a98d8 42%,#2e85ca 62%,#2171ba 82%,#1561ac 100%)}
+.hc.hc.hc-main{padding:16px 0 18px;align-items:start;background:radial-gradient(75% 62% at 50% 52%,#2b8f6b,#237d5d 45%,#176149 78%,#115541)}
 .hc.hc.hc-main::before{display:none}
 .hc.hc h2{font-size:min(7.5vw,40px);white-space:nowrap}
 .hc.hc h2 br{display:none}
@@ -1085,8 +1065,8 @@ body.detail-mode #rv{display:none}
 .hc.hc .hc-res .hc-an{line-height:1.3}
 .hc.hc .hc-res{min-height:max(106px,calc(min(17.4vw,110px)*.94 + 49px));margin-top:2px}
 .hc.hc .hc-none{font-size:min(7vw,36px)}
-.hc.hc .hc-r{--d:min(12px,1.15cqw);--fb:min(32px,5.5cqw);--fi:min(18px,3.66cqw);--fs:min(26px,4.87cqw);--pt:min(4px,.5cqw);--pb:min(5px,.6cqw);--rh:min(135px,22.54cqw + 2.8px);margin-top:var(--gy)}
-.hc.hc .hc-show{--gap:min(12px,1.6cqw);--gy:min(18px,2.8cqw);margin-top:4px}
+.hc.hc .hc-r{--d:min(12px,1.15cqw);--fb:min(32px,5.5cqw);--fi:min(18px,3.66cqw);--fs:min(26px,4.87cqw);--pt:min(4px,.5cqw);--pb:min(5px,.6cqw);margin-top:var(--gy)}
+.hc.hc .hc-show{--rt:min(135px,22.54cqw + 2.8px);--gap:min(12px,1.6cqw);--gy:min(18px,2.8cqw);margin-top:4px}
 .hc.hc .hc-r .hc-sign{letter-spacing:-.075em}
 .hc.hc .hc-r .hc-sign i,.hc.hc .hc-r .hc-sign em{letter-spacing:-.09em}
 .hc.hc .hc-bonus{--d:7px;--bh:40px;--fz:17px;--w0:130px;--st:28px;--pl:8px}
@@ -1123,9 +1103,6 @@ body.detail-mode #rv{display:none}
 .hc.hc .hc-show .hc-bonus{--st:26px}
 .hc.hc input[role=switch]{--k:13px;--go:8px;width:26px;height:18px}
 }
-.hc.hc .hc-tot .hc-bonus{--st:24px}
-.hc.hc .hc-tot{padding-inline:6px}
-.hc.hc .hc-tot .hc-row,.hc.hc .hc-tot .hc-br{padding-inline:8px}
 @media(min-width:720px){
 .hc.hc .hc-show{--gap:15px;--gy:18px;margin-inline:-16px}
 }
@@ -1138,9 +1115,6 @@ body.detail-mode #rv{display:none}
 .hc.hc .hc-show .hc-bonus{--bh:50px;--fz:20px;--d:10px;--w0:170px;--st:42px;--pl:12px}
 }
 @media(max-height:740px){
-.hc.hc #hc-picks label{min-height:66px}
-.hc.hc .hc-mini{--h:48px;height:56px;width:54px}
-.hc.hc .hc-tot{margin:8px 0}
 .hc.hc .hc-sheet .hc-cond>div{padding:8px 0}
 .hc.hc .hc-sheet h2{font-size:28px}
 .hc.hc .hc-sheet .hc-grab{height:28px}
@@ -1160,6 +1134,20 @@ body.detail-mode #rv{display:none}
 @media(min-width:600px){.hc.hc .hc-pr{margin-block:8px 4px}.hc.hc .hc-res{margin-top:12px;min-height:calc(min(17.4vw,110px)*.94 + 54px)}.hc.hc .hc-res .hc-an{margin-top:4px}.hc.hc .hc-res .hc-br:not(:empty){margin-top:2px}.hc.hc .hc-show{margin-top:26px}.hc.hc .hc-acts{margin-top:14px}}
 @media(max-width:800px){body.hc-wide .sidetab,body.hc-wide .backtab{visibility:hidden}}
 @media(min-width:600px){.hc.hc.hc-main{padding:28px 0 30px}}
+/* 숨통 2(작업24): 아랫줄 네 상자는 처음에 안 보이고 「다른 상품」을 누르면 차례로 나타남. 높이는 윗줄의 80%, 줄인 만큼 묶음 상자와 윗줄이 내려옴(자리는 늘 비워 두어 아무것도 움직이지 않음) */
+.hc.hc .hc-show .hc-bonus{margin-top:calc(var(--rt)*.2)}
+.hc.hc .hc-r2{--rh:calc(var(--rt)*.8);--fb:min(28px,5cqw);--fi:max(13px,min(16px,3.5cqw));--fs:min(23px,4.5cqw)}
+.hc.hc .hc-r2 .hc-lamp{transition:transform .35s var(--spring),opacity .18s,visibility .18s}.hc.hc .hc-r2 .hc-off{opacity:0;visibility:hidden}
+.hc.hc .hc-pop{animation:hc-pop .32s var(--spring) calc(var(--i)*.085s) backwards}@keyframes hc-pop{from{opacity:0;transform:translateY(16px)}}
+/* 큰 숫자는 조금 키워 내리고, 옆의 「총 혜택 최대」는 70%로 줄여 숫자와 아랫선을 맞춤 */
+.hc.hc .hc-res .hc-ti{font-size:14px}.hc.hc .hc-res .hc-num{font-size:min(19.1vw,121px);margin-top:min(.5vw,3px)}.hc.hc .hc-res{min-height:calc(min(19.1vw,121px)*.94 + 54px)}
+/* 스위치 칸을 낮추고, 줄인 높이는 스위치 판 위아래로 나눔 */
+.hc.hc .hc-ctl{display:flex;flex-direction:column}.hc.hc .hc-ctl .hc-sw{margin-block:6px}
+.hc.hc .hc-sw label,.hc.hc .hc-keys .hc-btn{min-height:44px}
+@media(max-width:430px){.hc.hc input[role=switch]{--k:14px;--go:9px;width:28px;height:19px}.hc.hc .hc-sw label:last-of-type b{font-size:15.5px}.hc.hc .hc-sw label:last-of-type{padding:0 4px 0 5px}}
+@media(max-width:345px){.hc.hc input[role=switch]{--k:13px;--go:6px;width:24px;height:18px}.hc.hc .hc-sw label:last-of-type b{font-size:13.5px}}
+@media(min-width:600px){.hc.hc .hc-res{min-height:calc(min(19.1vw,121px)*.94 + 58px)}.hc.hc .hc-sw label,.hc.hc .hc-keys .hc-btn{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.hc.hc *,.hc.hc *::before,.hc.hc *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2282,7 +2270,7 @@ body.detail-mode #rv{display:none}
 <radialGradient id="hc-warm"><stop offset="0" stop-color="#ffeb9c" stop-opacity="1"/><stop offset=".38" stop-color="#ffdd78" stop-opacity=".92"/><stop offset=".7" stop-color="#ffc850" stop-opacity=".5"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
 <radialGradient id="hc-ember"><stop offset="0" stop-color="#ff5a14" stop-opacity="1"/><stop offset=".35" stop-color="#ff3d0a" stop-opacity=".8"/><stop offset=".7" stop-color="#e62c00" stop-opacity=".3"/><stop offset="1" stop-color="#d92800" stop-opacity="0"/></radialGradient>
 <radialGradient id="hc-core"><stop offset="0" stop-color="#fff3c0" stop-opacity=".85"/><stop offset=".5" stop-color="#ffeaa0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
-<linearGradient id="hc-d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c428a"/><stop offset="1" stop-color="#062b60"/></linearGradient>
+<linearGradient id="hc-d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5a44"/><stop offset="1" stop-color="#073b2b"/></linearGradient>
 <radialGradient id="hc-wall" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="#ffc044"/><stop offset=".5" stop-color="#fb9420"/><stop offset=".82" stop-color="#ea7210"/><stop offset="1" stop-color="#d95f0a"/></radialGradient>
 <linearGradient id="hc-wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd06a"/><stop offset="1" stop-color="#ef8a24"/></linearGradient>
 <linearGradient id="hc-fl"><stop offset="0" stop-color="#ffb640"/><stop offset=".5" stop-color="#ffeeb0"/><stop offset="1" stop-color="#ffb640"/></linearGradient>
@@ -2290,9 +2278,6 @@ body.detail-mode #rv{display:none}
 </defs></svg><div class="hc-scrim" id="hc-scrim"></div>
 <div class="hc-sheet" id="hc-sheet" role="dialog" aria-modal="true" aria-labelledby="hc-sh" inert><div class="hc-grab"></div><h2 id="hc-sh">내 조건</h2>
  <dl class="hc-cond" id="hc-cond" tabindex="-1"></dl><button type="button" class="hc-btn hc-go js-apply" data-pos="혜택계산_조건창" id="hc-next">내 경우 얼마인지 물어보러 가기<span class="hc-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
- <div id="hc-more" hidden><div id="hc-picks"></div>
- <div class="hc-tot hc-zero"><div class="hc-row"><p class="hc-ti"></p><div class="hc-num"><span class="hc-amt">0</span><small>만원</small><small class="hc-pa" hidden>+α</small></div></div><p class="hc-br"></p><div id="hc-tb"></div><p class="hc-none">상품을 체크해 보세요</p></div>
- <button type="button" class="hc-btn hc-go" id="hc-done">다 골랐습니다</button></div>
  <form id="hc-form" novalidate hidden><p>번호만 남기시면 전화로 알려 드립니다.</p>
  <fieldset id="hc-pos" hidden><legend>지난해 매출이 3억원을 넘나요?</legend><div><label><input type="radio" name="hc-rev" id="hc-rev1" value="no">넘지 않음</label><label><input type="radio" name="hc-rev" id="hc-rev2" value="yes">넘음</label><label><input type="radio" name="hc-rev" id="hc-rev3" value="unknown">잘 모름</label></div><p id="hc-no" role="status"></p></fieldset><input id="hc-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" aria-label="휴대폰 번호"><input class="hc-hp" type="text" id="hc-company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="hc-btn hc-go" id="hc-send">혜택 확인</button><p id="hc-msg" role="alert"></p><p class="hc-agree"><a href="#" id="hc-priv">신청하시면 개인정보 수집·이용에 동의하게 됩니다(보기)</a><span>수집 항목: 이름, 연락처, 관심 상품, 설치 지역 / 목적: 렌탈 상담 / 보유: 상담 종료 후 1년</span></p></form>
  <button type="button" class="hc-btn hc-x" id="hc-x">닫기</button></div>
@@ -2304,15 +2289,15 @@ const HC=window.HCALC,$=i=>document.getElementById('hc-'+i),ROOM=document.getEle
 const V={w:50,i:20,t:33,c:90,p:13,air:51,bid:33,cof:37,ac:19,bonus:2};
 const K=['w','i','t','c','p'],X=['air','bid','cof','ac'],ALL=[...K,...X],on={}; 
 const D={
- w:{name:'정수기',nc:'#62f0ff',d:'더퓨어 아이스 플로(얼음정수기), 60개월 약정'},
- i:{name:'인터넷',nc:'#a6ff4d',plus:'+ 추가혜택',d:'1기가 인터넷. 통신사 조건에 따라 달라짐'},
- t:{name:'TV',nc:'#ff9cf0',plus:'+ 추가혜택',d:'인터넷과 함께 신청, TV 최고 요금제. 통신사 조건에 따라 달라짐'},
- c:{name:'CCTV',nc:'#ff9a8c',card:true,d:'현대렌탈케어 CCTV, 롯데 LOCA x 현대큐밍 카드 월 150만원 이상 사용 시 월 25,000원 x 36개월 (월 30만원 이상 쓰면 월 13,000원)'},
- p:{name:'포스기 세트',w:'hc-lg',nc:'#cfb6ff',d:'연매출 3억원 이하 매장만 현금을 드립니다. 금액은 본사 확인 뒤 확정됩니다.'},
- air:{name:'공기청정기',w:'hc-lg',nc:'#5fffc0',d:'더케어 블레이드 항균 23평 + 에어렌 2대 세트, 관리형 60개월 또는 72개월 약정'},
- bid:{name:'비데',nc:'#a3c9ff',d:'더클린 살균케어, 72개월 약정'},
- cof:{name:'커피머신',w:'hc-mid',nc:'#ffcfae',d:'더카페 큐밍 오리진 + 언더싱크 필터, 관리형 60개월 약정'},
- ac:{name:'에어컨',nc:'#e6fbff',d:'현대큐밍 벽걸이 10평형, 60개월 약정'}};
+ w:{name:'정수기',nc:'#7df3ff',d:'더퓨어 아이스 플로(얼음정수기), 60개월 약정'},
+ i:{name:'인터넷',nc:'#d2ff5c',plus:'+ 추가혜택',d:'1기가 인터넷. 통신사 조건에 따라 달라짐'},
+ t:{name:'TV',nc:'#ffb0f3',plus:'+ 추가혜택',d:'인터넷과 함께 신청, TV 최고 요금제. 통신사 조건에 따라 달라짐'},
+ c:{name:'CCTV',nc:'#ffb3a6',card:true,d:'현대렌탈케어 CCTV, 롯데 LOCA x 현대큐밍 카드 월 150만원 이상 사용 시 월 25,000원 x 36개월 (월 30만원 이상 쓰면 월 13,000원)'},
+ p:{name:'포스기 세트',w:'hc-lg',nc:'#dccbff',d:'연매출 3억원 이하 매장만 현금을 드립니다. 금액은 본사 확인 뒤 확정됩니다.'},
+ air:{name:'공기청정기',w:'hc-lg',nc:'#a4ffe6',d:'더케어 블레이드 항균 23평 + 에어렌 2대 세트, 관리형 60개월 또는 72개월 약정'},
+ bid:{name:'비데',nc:'#bcd8ff',d:'더클린 살균케어, 72개월 약정'},
+ cof:{name:'커피머신',w:'hc-mid',nc:'#ffd9bd',d:'더카페 큐밍 오리진 + 언더싱크 필터, 관리형 60개월 약정'},
+ ac:{name:'에어컨',nc:'#f2fdff',d:'현대큐밍 벽걸이 10평형, 60개월 약정'}};
 const picked=()=>ALL.filter(k=>on[k]);
 const sum=p=>{const bn=p.length>1?p.length*V.bonus:0,cash=p.reduce((s,k)=>s+(D[k].card?0:V[k]),0)+bn,card=p.reduce((s,k)=>s+(D[k].card?V[k]:0),0);return{bn,cash,card,total:cash+card}};
 const condHTML=()=>{const p=picked(),r=p.map(k=>[`${D[k].name} ${D[k].card?'카드 할인':'현금'} 최대 ${V[k]}만원`,D[k].d]);
@@ -2322,13 +2307,13 @@ const condHTML=()=>{const p=picked(),r=p.map(k=>[`${D[k].name} ${D[k].card?'카�
  r.push(['공통','본사 신용 심사 통과. 설치 후 1년 이내에 해지하면 돌려주셔야 합니다.']);
  return r.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')};
 const G='M42 15C41 20 36 21 31 24A37 37 0 1 0 69 24C64 21 59 20 58 15Z',F='M30 50q3.3-9 6.6 0t6.7 0t6.7 0t6.7 0t6.7 0t6.6 0';
-const bulb=()=>`<span class="hc-bulb" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="hc-ghost"><path class="hc-g0" d="${G}"/><path class="hc-wi" d="M47 16v16L30 50M53 16v16l17 18"/><path class="hc-f0" d="${F}"/><path class="hc-sh" d="M21 52q2-15 14-22"/><path d="M41 1h18v14q-9 3-18 0Z" stroke="#7fb0de"/></g><ellipse class="hc-red" cx="50" cy="52" rx="44" ry="34" fill="url(#hc-ember)"/><circle class="hc-g1" cx="50" cy="52" r="66" fill="url(#hc-warm)"/><ellipse class="hc-hot" cx="50" cy="52" rx="34" ry="26" fill="url(#hc-core)"/></svg></span>`;
+const bulb=()=>`<span class="hc-bulb" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="hc-ghost"><path class="hc-g0" d="${G}"/><path class="hc-wi" d="M47 16v16L30 50M53 16v16l17 18"/><path class="hc-f0" d="${F}"/><path class="hc-sh" d="M21 52q2-15 14-22"/><path d="M41 1h18v14q-9 3-18 0Z" stroke="#8fd1b0"/></g><ellipse class="hc-red" cx="50" cy="52" rx="44" ry="34" fill="url(#hc-ember)"/><circle class="hc-g1" cx="50" cy="52" r="66" fill="url(#hc-warm)"/><ellipse class="hc-hot" cx="50" cy="52" rx="34" ry="26" fill="url(#hc-core)"/></svg></span>`;
 const sign=h=>`<span class="hc-sign"><span class="hc-s0">${h}</span><span class="hc-s1" aria-hidden="true">${h}</span></span>`;
 const box=(x='',b=bulb())=>`<span class="hc-case"><svg class="hc-in" aria-hidden="true"></svg>${b}${x}<svg class="hc-fr" aria-hidden="true"></svg></span>`;
-const IN=`<polygon data-p="bk" fill="url(#hc-d1)"/><polygon data-p="lf" fill="#0a3874"/><polygon data-p="fl" fill="#114a90"/><path data-d="bk" fill="none" stroke="#3f77b0"/>
+const IN=`<polygon data-p="bk" fill="url(#hc-d1)"/><polygon data-p="lf" fill="#094632"/><polygon data-p="fl" fill="#14705a"/><path data-d="bk" fill="none" stroke="#4fa285"/>
 <g class="hc-l0"><polygon data-p="bk" fill="#8a2c05"/><polygon data-p="lf" fill="#7a2604"/><polygon data-p="fl" fill="#9a3a0a"/></g><g class="hc-l1"><polygon data-p="bk" fill="url(#hc-wall)"/><polygon data-p="lf" fill="url(#hc-wl)"/></g><g class="hc-l2"><polygon data-p="fl" fill="url(#hc-fl)"/><path data-d="bk" fill="none" stroke="#fff0b4" stroke-opacity=".7"/></g>`,
 TUBE=`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="hc-ghost"><path class="hc-g0" data-d="tb"/><path class="hc-f0" data-d="fi"/></g><polygon class="hc-red" data-p="bx" fill="url(#hc-ember)"/><polygon class="hc-g1" data-p="bx" fill="url(#hc-warm)"/><polygon class="hc-hot" data-p="bx" fill="url(#hc-core)"/></g>`,
-FR=`<polygon data-p="tp" fill="rgba(215,238,255,.3)"/><polygon data-p="rt" fill="rgba(190,225,255,.2)"/><path data-d="ft" fill="none" stroke="#cfe8fd" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/><polygon data-p="gl" fill="url(#hc-gl)"/>
+FR=`<polygon data-p="tp" fill="rgba(220,250,235,.3)"/><polygon data-p="rt" fill="rgba(195,240,218,.2)"/><path data-d="ft" fill="none" stroke="#d8f5e7" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/><polygon data-p="gl" fill="url(#hc-gl)"/>
 <g class="hc-l3"><polygon data-p="tp" fill="rgba(255,240,180,.72)"/><polygon data-p="rt" fill="rgba(255,206,110,.6)"/><path data-d="ft" fill="none" stroke="#fffbe2" stroke-width="2" stroke-linejoin="round"/></g>`;
 const glass=c=>{const W=c.clientWidth,H=c.clientHeight;if(!W)return;const long=!!c.closest('.hc-bonus'),d=parseFloat(getComputedStyle(c).paddingRight),w=W-d,h=H-d;
  if(!c._g){c.querySelector('.hc-in').innerHTML=IN+(long?TUBE:'');c.querySelector('.hc-fr').innerHTML=FR;c._g=all('[data-p],[data-d]',c)}
@@ -2340,10 +2325,11 @@ const glass=c=>{const W=c.clientWidth,H=c.clientHeight;if(!W)return;const long=!
 const words=k=>`<b${D[k].w?` class="${D[k].w}"`:''}><span>${D[k].name}</span></b><span><i>${D[k].card?'카드 할인<br>최대':'현금 최대'}</i><strong></strong>${D[k].plus?`<em>${D[k].plus}</em>`:''}</span>`;
 const lampBox=k=>`<button type="button" class="hc-lamp" data-l="${k}" data-t="${k}" style="--nc:${D[k].nc}" aria-pressed="false">${box(sign(words(k)))}</button>`;
 const bonusBox=`<div class="hc-bonus">${box(`<span class="hc-tx"><span class="hc-lb"><span class="hc-s0">묶음 가산금<span class="hc-z">0원</span></span><span class="hc-s1" aria-hidden="true">묶음 가산금</span><span class="hc-as">${'<u>+α</u>'.repeat(ALL.length-1)}</span></span></span>`,'')}<span class="hc-hint">하나 더 켜면<u>+α</u></span></div>`;
-$('show').innerHTML=bonusBox+[K,X].map((r,j)=>`<div class="hc-r hc-r${j+1}">${r.map(lampBox).join('')}</div>`).join('')+'<div class="hc-say" aria-hidden="true">TV는 인터넷과 함께 신청합니다</div>';
-$('keys').innerHTML=K.map(k=>`<label><b>${D[k].name}</b><input data-k="${k}" type="checkbox" role="switch" aria-label="${D[k].name}"></label>`).join('')+'<button type="button" class="hc-btn" id="hc-add" aria-haspopup="dialog">+ 다른 상품</button>';
-$('tb').innerHTML=bonusBox;
-$('picks').innerHTML=X.map(k=>`<label data-l="${k}"><span class="hc-mini">${box()}</span><input type="checkbox" data-k="${k}"><b>${D[k].name}</b><strong></strong></label>`).join('');
+$('show').innerHTML=bonusBox+[K,X].map((r,j)=>`<div class="hc-r hc-r${j+1}" id="hc-row${j+1}">${r.map(lampBox).join('')}</div>`).join('')+'<div class="hc-say" aria-hidden="true">TV는 인터넷과 함께 신청합니다</div>';
+$('keys').innerHTML=K.map(k=>`<label><b>${D[k].name}</b><input data-k="${k}" type="checkbox" role="switch" aria-label="${D[k].name}"></label>`).join('')+'<button type="button" class="hc-btn" id="hc-add" aria-expanded="false" aria-controls="hc-row2">+ 다른 상품</button>';
+/* 아랫줄 네 상자: 펼쳤거나(wide) 켜진 것만 보임. 안 보이는 상자는 눌리거나 읽히지 않음(inert). 새로 나타나는 것만 왼쪽부터 차례로 올라옴 */
+let wide=false;const fold=()=>{let i=0;for(const k of X){const e=$('show').querySelector(`[data-t=${k}]`),off=!wide&&!on[k],was=e.inert;e.inert=off;e.classList.toggle('hc-off',off);if(off)e.classList.remove('hc-pop');else if(was){e.style.setProperty('--i',i++);e.classList.add('hc-pop')}}
+ $('add').textContent=wide?'다른 상품 접기':'+ 다른 상품';$('add').setAttribute('aria-expanded',wide)};
 const sizes=new ResizeObserver(r=>r.forEach(x=>glass(x.target)));all('.hc-case').forEach(c=>sizes.observe(c));
 let cur=0,raf;const show=n=>all('.hc-amt').forEach(a=>a.textContent=n);
 const roll=to=>{cancelAnimationFrame(raf);if(calm){show(cur=to);return}if(to>cur)all('.hc-num').forEach(n=>{n.classList.remove('hc-up');void n.offsetWidth;n.classList.add('hc-up')});
@@ -2356,9 +2342,9 @@ const update=()=>{
  const br=cash&&card?`현금 ${cash}만원 + 카드 할인 ${card}만원`:card?'월 최대 25,000원 x 36개월':'';
  const an=!cash?'카드 사용 금액에 따라 달라집니다.':card?'모델, 약정, 카드 사용에 따라 다릅니다.':p.every(k=>k==='i'||k==='t')?'통신사와 요금제에 따라 달라집니다.':n===1&&on.p?'본사 확인 뒤 확정됩니다.':'모델과 약정에 따라 달라집니다.';
  all('.hc-ti').forEach(e=>e.textContent=ti);all('.hc-at').forEach(e=>e.textContent=an);all('.hc-br').forEach(e=>{e.textContent=br});
- all('.hc-res,.hc-tot').forEach(e=>e.classList.toggle('hc-zero',!n));
- all('input[data-k]').forEach(i=>i.checked=!!on[i.dataset.k]);
- all('[data-l]').forEach(e=>{const k=e.dataset.l;e.classList.toggle('hc-on',!!on[k]);if(e.dataset.t){e.setAttribute('aria-pressed',!!on[k]);e.setAttribute('aria-label',`${D[k].name} ${D[k].card?'카드 할인':'현금'} 최대 ${V[k]}만원${D[k].plus?' 더하기 추가혜택':''}`)}all('strong',e).forEach(s=>s.textContent=(e.dataset.t?'':'+최대 ')+V[k]+'만원')});
+ all('.hc-res').forEach(e=>e.classList.toggle('hc-zero',!n));
+ fold();all('input[data-k]').forEach(i=>i.checked=!!on[i.dataset.k]);
+ all('[data-l]').forEach(e=>{const k=e.dataset.l;e.classList.toggle('hc-on',!!on[k]);if(e.dataset.t){e.setAttribute('aria-pressed',!!on[k]);e.setAttribute('aria-label',`${D[k].name} ${D[k].card?'카드 할인':'현금'} 최대 ${V[k]}만원${D[k].plus?' 더하기 추가혜택':''}`)}all('strong',e).forEach(s=>s.textContent=V[k]+'만원')});
  all('.hc-bonus').forEach(e=>{e.classList.toggle('hc-on',!!L);e.classList.toggle('hc-one',n===1);e.style.setProperty('--lv',L);all('.hc-as u',e).forEach((u,j)=>u.classList.toggle('hc-lit',j<L))});
  $('pos').hidden=!on.p;if(!on.p){all('[name=hc-rev]').forEach(r=>r.checked=false);$('no').textContent=''}
  all('.hc-pa').forEach(e=>e.hidden=!bn);
@@ -2381,11 +2367,10 @@ C.onclick=shut;$('x').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Es
 for(const g of S.querySelectorAll('.hc-grab,h2')){g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);hold={c:e.clientY,y,t:performance.now()};sv=0;run()};
 g.onpointermove=e=>{if(!hold)return;let n=hold.y+(e.clientY-hold.c)/ht();if(n<0)n=-(-n*.45)/(1+.45*-n*4)*.5;const t=performance.now();sv=sv*.5+.5*(n-y)/(Math.max(t-hold.t,8)/1000);hold.t=t;y=n};
 g.onpointerup=g.onpointercancel=()=>{if(!hold)return;hold=null;if(y+sv*.18>.4)shut();run()}}
-const mode=m=>{S.classList.toggle('hc-water',m==='more');$('cond').hidden=$('next').hidden=m!=='cond';$('more').hidden=m!=='more';$('form').hidden=m!=='form';$('x').hidden=m==='more';$('sh').textContent={cond:'내 조건',more:'다른 상품 더하기',form:'내 경우 얼마인지 물어보기'}[m];$('msg').textContent='';if(m==='cond'){$('cond').innerHTML=condHTML();$('cond').scrollTop=0}};
+const mode=m=>{$('cond').hidden=$('next').hidden=m!=='cond';$('form').hidden=m!=='form';$('sh').textContent={cond:'내 조건',form:'내 경우 얼마인지 물어보기'}[m];$('msg').textContent='';if(m==='cond'){$('cond').innerHTML=condHTML();$('cond').scrollTop=0}};
 const foc=()=>matchMedia('(hover:hover)').matches&&$('tel').focus({preventScroll:true});
 $('see').onclick=e=>{HC.log('혜택계산누름','조건 자세히 · '+HC.secs()+'초');mode('cond');open(e.currentTarget);$('next').focus({preventScroll:true})};
-$('add').onclick=e=>{HC.log('혜택계산누름','다른 상품 · '+HC.secs()+'초');mode('more');open(e.currentTarget);$('picks').querySelector('input').focus({preventScroll:true})};
-$('done').onclick=shut;
+$('add').onclick=()=>{if(!wide)HC.log('혜택계산누름','다른 상품 · '+HC.secs()+'초');wide=!wide;fold()};
 $('next').onclick=()=>{if(HC.done()){shut();return HC.showDone()}mode('form');if(!calm)$('form').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});$('x').focus({preventScroll:true});foc()};
 $('ask').onclick=e=>{if(HC.done())return HC.showDone();mode('form');open(e.currentTarget);$('x').focus({preventScroll:true});foc()};
 $('tel').oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>7?d.slice(0,3)+'-'+d.slice(3,-4)+'-'+d.slice(-4):d.length>3?d.slice(0,3)+'-'+d.slice(3):d};
