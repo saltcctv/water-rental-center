@@ -841,6 +841,9 @@ body{padding-bottom:160px}
 .crd{margin:14px 0;padding:14px 14px 14px 52px;position:relative;border-radius:14px;background:#FFF8E1;border:3px solid #E65100;font-size:18px;line-height:1.55;font-weight:700;color:#3E2723;text-align:left;word-break:keep-all}
 .crd:before{content:"⚠";position:absolute;left:14px;top:10px;font-size:28px;line-height:1.2;color:#E65100}
 .crd b{display:block;font-weight:900;color:#BF360C}
+/* 첫 화면 칸을 둘로 나눔(2027-01-01): 노란 버튼까지 / 혜택 계산 칸 / 나머지. 바탕색은 앞 칸 끝과 뒤 칸 처음을 같게 이음 */
+.hero.hero-a{padding-bottom:10px;background:linear-gradient(180deg,#fff,#FCFEFD)}
+.hero.hero-b{padding-top:24px;background:linear-gradient(180deg,#FCFEFD,var(--green-l))}
 /* 설치 고객 후기 (2026-12-24) */
 .rvgo{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:12px 8px;border:5px solid #111;border-radius:18px;background:#FFE24A;color:var(--ink);text-align:center;text-decoration:none;box-shadow:0 6px 14px rgba(120,90,0,.2)}
 .rvgo[hidden]{display:none}
@@ -1172,10 +1175,27 @@ body.detail-mode #rv{display:none}
 <section id="detail"></section>
 
 <!-- 1. 첫 화면 -->
-<section class="hero">
+<section class="hero hero-a">
   <span class="eyebrow">현대렌탈케어 1월 행사 <b class="dday" id="dday"></b></span>
   <h1 class="hk hkbox"><span class="k1">정수기만 신청해도</span><span class="k2">현금 최대</span><span class="krow"><em>50만원</em><span class="k3">설치 당일<br>지급</span></span></h1>
   <a class="rvgo" id="rvgo" href="#rv" hidden></a>
+</section>
+
+<!-- 혜택 계산 (2027-01-01 노란 버튼 바로 아래로 옮김) -->
+<section class="hc hc-main" id="benefit-calc" aria-label="혜택 계산">
+<div class="hc-plan">
+ <h2>켜 보세요,<br> 혜택이 커집니다</h2>
+ <p class="hc-pr">하나만 하셔도 드립니다. 묶으면 더 커집니다</p>
+ <div class="hc-res hc-zero hc-boot"><p class="hc-ti">현금 최대</p><div class="hc-num"><span class="hc-amt">0</span><small>만원</small><small class="hc-pa" hidden>+α</small></div><p class="hc-br"></p><p class="hc-an"><span class="hc-at">모델과 약정에 따라 달라집니다.</span><button type="button" id="hc-see" aria-haspopup="dialog" aria-label="조건 자세히 보기">자세히</button></p><p class="hc-none"><span>받고 싶은 상품을 <span class="hc-nb">켜 보세요</span></span></p></div>
+ <div class="hc-show" id="hc-show" role="group" aria-label="상품 상자"></div>
+ <div class="hc-ctl"><div class="hc-sw"><div class="hc-keys" id="hc-keys"></div></div>
+ <div class="hc-acts"><button type="button" class="hc-btn hc-go js-apply" data-pos="혜택계산" id="hc-ask">내 경우 얼마인지 물어보러 가기<span class="hc-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button></div></div>
+</div>
+<p class="hc-sr" id="hc-live" role="status"></p>
+</section>
+
+<!-- 첫 화면 이어서 -->
+<section class="hero hero-b">
   <div class="m2">
     <a class="js-apply" data-pos="첫화면_모델_나노S" href="#apply"><small>더퓨어 나노 S</small><b>현금 33만원</b><span>월 20,900원</span></a>
     <a class="js-apply" data-pos="첫화면_모델_아이스플로" href="#apply"><small>더퓨어 아이스 플로</small><b>현금 50만원</b><span>월 53,900원</span></a>
@@ -1213,19 +1233,6 @@ body.detail-mode #rv{display:none}
   <p class="ease"><b>신청만으로 계약되지 않습니다.</b> 조건 들어 보고 결정하세요.<br>밤·주말에도 번호만 남기시면 다음 영업일 오전에 바로 연락드립니다.</p>
   <div class="chips"><span>✔ 현대렌탈케어 정품</span><span>✔ 기본 설치비 0원</span><span>✔ 현대렌탈케어와 직접 계약</span></div>
 
-</section>
-
-<!-- 혜택 계산 -->
-<section class="hc hc-main" id="benefit-calc" aria-label="혜택 계산">
-<div class="hc-plan">
- <h2>켜 보세요,<br> 혜택이 커집니다</h2>
- <p class="hc-pr">하나만 하셔도 드립니다. 묶으면 더 커집니다</p>
- <div class="hc-res hc-zero hc-boot"><p class="hc-ti">현금 최대</p><div class="hc-num"><span class="hc-amt">0</span><small>만원</small><small class="hc-pa" hidden>+α</small></div><p class="hc-br"></p><p class="hc-an"><span class="hc-at">모델과 약정에 따라 달라집니다.</span><button type="button" id="hc-see" aria-haspopup="dialog" aria-label="조건 자세히 보기">자세히</button></p><p class="hc-none"><span>받고 싶은 상품을 <span class="hc-nb">켜 보세요</span></span></p></div>
- <div class="hc-show" id="hc-show" role="group" aria-label="상품 상자"></div>
- <div class="hc-ctl"><div class="hc-sw"><div class="hc-keys" id="hc-keys"></div></div>
- <div class="hc-acts"><button type="button" class="hc-btn hc-go js-apply" data-pos="혜택계산" id="hc-ask">내 경우 얼마인지 물어보러 가기<span class="hc-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button></div></div>
-</div>
-<p class="hc-sr" id="hc-live" role="status"></p>
 </section>
 
 <!-- 설치 고객 후기 (고객이 올리면 바로 나옴) -->
